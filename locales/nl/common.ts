@@ -459,7 +459,7 @@ export const nl: Dictionary = {
         titleLine2: "de stad in.",
         description:
           "MOVRR start stad voor stad. Meld je aan en hoor als eerste wanneer jouw stad aan de beurt is.",
-        citiesLabel: "Lancering in 2026",
+        citiesLabel: "Steden in beeld",
         cities: ["Rotterdam", "Den Haag", "Amsterdam", "Utrecht"],
       },
       form: {

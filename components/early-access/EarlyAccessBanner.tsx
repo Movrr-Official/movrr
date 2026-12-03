@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { X, ArrowRight } from "lucide-react";
 import { useEarlyAccess } from "@/hooks/useEarlyAccess";
 import {
@@ -11,7 +12,7 @@ import {
 } from "@/lib/early-access/config";
 import type { EarlyAccessAudience } from "@/lib/early-access/types";
 import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
-import { withLocalePath } from "@/lib/i18n/routing";
+import { stripLocalePrefix, withLocalePath } from "@/lib/i18n/routing";
 
 interface EarlyAccessBannerProps {
   /**
@@ -24,6 +25,14 @@ interface EarlyAccessBannerProps {
    * "inline" renders in document flow — use inside a page section.
    */
   placement?: "fixed-top" | "inline";
+}
+
+export function GlobalEarlyAccessBanner() {
+  const pathname = usePathname();
+  if (stripLocalePrefix(pathname ?? "/").replace(/\/$/, "") === "/waitlist") {
+    return null;
+  }
+  return <EarlyAccessBanner audience="riders" placement="fixed-top" />;
 }
 
 export function EarlyAccessBanner({
@@ -71,7 +80,7 @@ export function EarlyAccessBanner({
           <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5 lg:px-12">
             {/* Badge — desktop only */}
             {config.badge && (
-              <span className="hidden shrink-0 rounded-full border border-movrr-text-inverse/15 px-2.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-movrr-text-inverse/50 lg:block">
+              <span className="hidden shrink-0 rounded-full border border-movrr-text-inverse/15 px-2.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-movrr-text-inverse/70 lg:block">
                 {config.badge}
               </span>
             )}

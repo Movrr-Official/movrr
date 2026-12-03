@@ -90,6 +90,17 @@ export function WaitlistForm({
   const currentAudience =
     audiences.find((a) => a.id === audience) ?? audiences[0];
 
+  useEffect(() => {
+    function selectCity(event: Event) {
+      const city = (event as CustomEvent<string>).detail;
+      if (typeof city === "string" && matchLaunchCity(city, launchCities)) {
+        setValue("city", city, { shouldDirty: true, shouldValidate: true });
+      }
+    }
+    window.addEventListener("movrr:waitlist-city", selectCity);
+    return () => window.removeEventListener("movrr:waitlist-city", selectCity);
+  }, [launchCities, setValue]);
+
   // Defer interactive fields until after mount so password-manager extensions
   // (e.g. attributes like data-sharkid / fdprocessedid) cannot mutate SSR HTML
   // before React hydrates.
@@ -235,24 +246,24 @@ export function WaitlistForm({
   });
 
   return (
-    <section className="border-b border-movrr-border-soft bg-movrr-bg-canvas">
+    <section id="signup" className="scroll-mt-24 border-b border-movrr-border-soft bg-movrr-bg-canvas">
       <div className="movrr-shell py-24 lg:py-32">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_1fr] lg:gap-28">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-24 xl:gap-32">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h2 className="mb-5 text-[clamp(1.8rem,3vw,2.8rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-movrr-text-brand">
+            <h2 className="mb-6 max-w-lg text-[clamp(2.5rem,4.5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-movrr-text-brand">
               {copy.heading}
             </h2>
 
-            <p className="mb-14 max-w-xs text-base leading-relaxed text-movrr-text-brand/50">
+            <p className="mb-12 max-w-md text-base leading-relaxed text-movrr-text-brand/85 lg:mb-16 lg:text-lg">
               {copy.introduction}
             </p>
 
-            <div className="space-y-6 border-t border-movrr-border-soft pt-10">
+            <div className="border-t border-movrr-text-brand/30">
               {benefits.map((b, i) => (
                 <motion.div
                   key={b.label}
@@ -264,14 +275,13 @@ export function WaitlistForm({
                     duration: 0.55,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="flex items-start gap-4"
+                  className="border-b border-movrr-border-soft py-5"
                 >
-                  <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-movrr-success" />
                   <div>
-                    <p className="text-sm font-semibold text-movrr-text-brand">
+                    <p className="text-base font-semibold tracking-[-0.01em] text-movrr-text-brand">
                       {b.label}
                     </p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-movrr-text-brand/40">
+                    <p className="mt-1 text-sm leading-relaxed text-movrr-text-brand/85">
                       {b.note}
                     </p>
                   </div>
@@ -298,17 +308,14 @@ export function WaitlistForm({
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   className="flex min-h-80 flex-col justify-center"
                 >
-                  <p className="mb-4 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-movrr-text-brand/30">
-                    {copy.success.eyebrow}
-                  </p>
                   <h3 className="mb-5 text-[clamp(3rem,7vw,5.5rem)] font-semibold leading-none tracking-[-0.04em] text-movrr-text-brand">
                     {copy.success.title}
                   </h3>
-                  <p className="mb-8 max-w-xs text-base leading-relaxed text-movrr-text-brand/50">
+                  <p className="mb-8 max-w-xs text-base leading-relaxed text-movrr-text-brand/85">
                     {copy.success.cityPrefix}{" "}
                     {submittedData?.city || copy.success.cityFallback}.
                   </p>
-                  <p className="text-xs text-movrr-text-brand/25">
+                  <p className="text-xs text-movrr-text-brand/85">
                     {copy.success.registeredAs}{" "}
                     {submittedData?.audience
                       ? copy.success.audienceNames[submittedData.audience]
@@ -316,13 +323,10 @@ export function WaitlistForm({
                     · {submittedData?.email}
                   </p>
                   <div className="mt-10 border-t border-movrr-border-soft pt-8">
-                    <p className="mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-brand/60">
-                      {copy.success.instagram.eyebrow}
-                    </p>
                     <h4 className="text-base font-semibold text-movrr-text-brand">
                       {copy.success.instagram.heading}
                     </h4>
-                    <p className="mb-6 mt-2 max-w-sm text-sm leading-relaxed text-movrr-text-brand/60">
+                    <p className="mb-6 mt-2 max-w-sm text-sm leading-relaxed text-movrr-text-brand/85">
                       {copy.success.instagram.body}
                     </p>
                     <a
@@ -334,7 +338,7 @@ export function WaitlistForm({
                     >
                       <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span className="flex-1">{copy.success.instagram.cta}</span>
-                      <span className="text-xs text-movrr-text-brand/50">@movrr.app</span>
+                      <span className="text-xs text-movrr-text-brand/85">@movrr.app</span>
                       <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
@@ -349,7 +353,7 @@ export function WaitlistForm({
                   transition={{ duration: 0.3 }}
                 >
                   <div className="mb-9">
-                    <p className="mb-4 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-movrr-text-brand/30">
+                    <p className="mb-4 text-sm font-semibold text-movrr-text-brand">
                       {copy.audienceLabel}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -357,6 +361,7 @@ export function WaitlistForm({
                         <button
                           key={a.id}
                           type="button"
+                          aria-pressed={audience === a.id}
                           onClick={() => {
                             setValue("audience", a.id, {
                               shouldValidate: true,
@@ -366,10 +371,10 @@ export function WaitlistForm({
                               audience: a.id,
                             });
                           }}
-                          className={`rounded-full border px-5 py-2 text-sm font-semibold transition-all duration-200 ${
+                          className={`min-h-11 rounded-full border px-5 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-movrr-text-brand ${
                             audience === a.id
                               ? "border-movrr-bg-secondary bg-movrr-bg-secondary text-movrr-text-inverse"
-                              : "border-movrr-border-soft text-movrr-text-brand/35 hover:border-movrr-text-brand/30 hover:text-movrr-text-brand/70"
+                              : "border-movrr-border-soft text-movrr-text-brand/85 hover:border-movrr-text-brand/30 hover:text-movrr-text-brand/85"
                           }`}
                         >
                           {a.label}
@@ -386,7 +391,7 @@ export function WaitlistForm({
                           duration: 0.25,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="mt-3 text-xs leading-relaxed text-movrr-text-brand/35"
+                        className="mt-3 text-xs leading-relaxed text-movrr-text-brand/85"
                       >
                         {currentAudience.description}
                       </motion.p>
@@ -398,7 +403,7 @@ export function WaitlistForm({
                       <div>
                         <label
                           htmlFor="wl-name"
-                          className="mb-2 block text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-brand/35"
+                          className="mb-2.5 block text-sm font-medium text-movrr-text-brand"
                         >
                           {copy.fields.name}
                         </label>
@@ -408,7 +413,7 @@ export function WaitlistForm({
                           autoComplete="name"
                           placeholder={currentAudience.namePlaceholder}
                           {...register("name")}
-                          className="w-full rounded-xl border border-movrr-border-soft bg-transparent px-4 py-3.5 text-sm text-movrr-text-brand placeholder:text-movrr-text-brand/25 outline-none transition-colors duration-200 focus:border-movrr-text-brand/40 focus-visible:outline-none"
+                          className="min-h-13 w-full rounded-xl border border-movrr-text-brand/25 bg-movrr-bg-canvas px-4 py-3.5 text-base text-movrr-text-brand placeholder:text-movrr-text-brand/70 transition-colors duration-200 focus:border-movrr-text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-movrr-text-brand"
                         />
                         {errors.name && (
                           <p className="mt-1.5 text-xs text-movrr-error">
@@ -419,7 +424,7 @@ export function WaitlistForm({
                       <div>
                         <label
                           htmlFor="wl-city"
-                          className="mb-2 block text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-brand/35"
+                          className="mb-2.5 block text-sm font-medium text-movrr-text-brand"
                         >
                           {copy.fields.city}
                         </label>
@@ -429,7 +434,7 @@ export function WaitlistForm({
                           autoComplete="address-level2"
                           placeholder={copy.fields.cityPlaceholder}
                           {...register("city")}
-                          className="w-full rounded-xl border border-movrr-border-soft bg-transparent px-4 py-3.5 text-sm text-movrr-text-brand placeholder:text-movrr-text-brand/25 outline-none transition-colors duration-200 focus:border-movrr-text-brand/40 focus-visible:outline-none"
+                          className="min-h-13 w-full rounded-xl border border-movrr-text-brand/25 bg-movrr-bg-canvas px-4 py-3.5 text-base text-movrr-text-brand placeholder:text-movrr-text-brand/70 transition-colors duration-200 focus:border-movrr-text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-movrr-text-brand"
                         />
                         {errors.city && (
                           <p className="mt-1.5 text-xs text-movrr-error">
@@ -442,7 +447,7 @@ export function WaitlistForm({
                     <div>
                       <label
                         htmlFor="wl-email"
-                        className="mb-2 block text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-brand/35"
+                        className="mb-2.5 block text-sm font-medium text-movrr-text-brand"
                       >
                         {copy.fields.email}
                       </label>
@@ -452,7 +457,7 @@ export function WaitlistForm({
                         autoComplete="email"
                         placeholder={copy.fields.emailPlaceholder}
                         {...register("email")}
-                        className="w-full rounded-xl border border-movrr-border-soft bg-transparent px-4 py-3.5 text-sm text-movrr-text-brand placeholder:text-movrr-text-brand/25 outline-none transition-colors duration-200 focus:border-movrr-text-brand/40 focus-visible:outline-none"
+                        className="min-h-13 w-full rounded-xl border border-movrr-text-brand/25 bg-movrr-bg-canvas px-4 py-3.5 text-base text-movrr-text-brand placeholder:text-movrr-text-brand/70 transition-colors duration-200 focus:border-movrr-text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-movrr-text-brand"
                       />
                       {errors.email && (
                         <p className="mt-1.5 text-xs text-movrr-error">
@@ -484,7 +489,7 @@ export function WaitlistForm({
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
                                 transition={{ duration: 0.2 }}
-                                className="text-xs text-movrr-text-brand/30 underline underline-offset-2 transition-colors duration-150 hover:text-movrr-text-brand/55"
+                                className="text-xs text-movrr-text-brand/85 underline underline-offset-2 transition-colors duration-150 hover:text-movrr-text-brand/85"
                               >
                                 {copy.fields.bikeQuestion} ({copy.fields.optional})
                               </motion.button>
@@ -499,9 +504,9 @@ export function WaitlistForm({
                                   ease: [0.22, 1, 0.36, 1],
                                 }}
                               >
-                                <p className="mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-brand/35">
+                                <p className="mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-brand/85">
                                   {copy.fields.bikeQuestion}
-                                  <span className="ml-1.5 font-normal normal-case tracking-normal text-movrr-text-brand/25">
+                                  <span className="ml-1.5 font-normal normal-case tracking-normal text-movrr-text-brand/85">
                                     {copy.fields.optional}
                                   </span>
                                 </p>
@@ -522,7 +527,7 @@ export function WaitlistForm({
                                       className={`rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 ${
                                         bikeOwnership === o.id
                                           ? "border-movrr-bg-secondary bg-movrr-bg-secondary text-movrr-text-inverse"
-                                          : "border-movrr-border-soft text-movrr-text-brand/35 hover:border-movrr-text-brand/30 hover:text-movrr-text-brand/70"
+                                          : "border-movrr-border-soft text-movrr-text-brand/85 hover:border-movrr-text-brand/30 hover:text-movrr-text-brand/85"
                                       }`}
                                     >
                                       {o.label}
@@ -552,14 +557,14 @@ export function WaitlistForm({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="w-full rounded-xl bg-movrr-bg-secondary py-4 text-sm font-semibold text-movrr-text-inverse transition-opacity duration-200 hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="min-h-13 w-full rounded-xl bg-movrr-bg-secondary px-5 py-4 text-sm font-semibold text-movrr-text-inverse transition-colors duration-200 hover:bg-movrr-bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-movrr-text-brand disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {isPending
                           ? copy.submitting
                           : currentAudience.submitLabel}
                       </motion.button>
                     </AnimatePresence>
-                    <p className="mt-4 text-xs text-movrr-text-brand/25">
+                    <p className="mt-4 text-xs text-movrr-text-brand/85">
                       {copy.noSpam}
                     </p>
                   </div>

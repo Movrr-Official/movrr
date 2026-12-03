@@ -1,32 +1,33 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
+import { ArrowDown } from "lucide-react";
 import type { WaitlistCopy } from "@/locales/types";
+import type { Locale } from "@/lib/i18n/config";
 
-export function WaitlistHero({ copy }: { copy: WaitlistCopy["hero"] }) {
-  const cities = copy.cities;
+export function WaitlistHero({
+  copy,
+  locale,
+}: {
+  copy: WaitlistCopy["hero"];
+  locale: Locale;
+}) {
   return (
-    <section className="relative flex min-h-svh flex-col justify-between gap-12 lg:gap-16 overflow-hidden bg-movrr-bg-primary pb-14 pt-36 lg:pb-16 lg:pt-52">
-      <motion.div
-        initial={{ scaleY: 0 }}
-        animate={{ scaleY: 1 }}
-        transition={{ delay: 0.6, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute right-12 top-0 hidden h-full w-px origin-top bg-movrr-text-inverse/6 lg:block"
+    <section className="relative isolate flex min-h-[min(48rem,90svh)] items-end overflow-hidden bg-movrr-bg-primary pt-36 text-movrr-text-inverse lg:min-h-[46rem] lg:pt-44">
+      <Image
+        src="/images/movrr-cyclist-urban-ride.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover object-center"
       />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-movrr-bg-ink/95 via-movrr-bg-ink/75 to-movrr-bg-ink/30" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-movrr-bg-ink/65 via-transparent to-movrr-bg-ink/20" />
 
       <div className="movrr-shell">
-        <div className="max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-10"
-          >
-            <span className="movrr-kicker border-movrr-text-inverse/30 text-movrr-text-inverse/70">
-              {copy.wave}
-            </span>
-          </motion.div>
-
+        <div className="max-w-4xl pb-20 lg:pb-28">
           <motion.h1
             initial={{ opacity: 1, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
@@ -35,11 +36,11 @@ export function WaitlistHero({ copy }: { copy: WaitlistCopy["hero"] }) {
               duration: 0.95,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="text-[clamp(3.2rem,8.5vw,9.5rem)] font-semibold leading-[0.9] tracking-[-0.04em] text-movrr-text-inverse"
+            className="text-[clamp(3rem,7.2vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-movrr-text-inverse"
           >
             {copy.titleLine1}
             <br />
-            <span className="text-movrr-text-inverse/50">
+            <span className="text-movrr-text-inverse/70">
               {copy.titleLine2}
             </span>
           </motion.h1>
@@ -56,31 +57,17 @@ export function WaitlistHero({ copy }: { copy: WaitlistCopy["hero"] }) {
           >
             {copy.description}
           </motion.p>
+          <a
+            href="#signup"
+            className="group mt-8 inline-flex h-12 items-center gap-3 rounded-xl bg-movrr-bg-surface px-6 text-sm font-semibold text-movrr-text-brand transition-colors hover:bg-movrr-bg-elevated focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            {locale === "nl" ? "Meld je aan" : "Join the waitlist"}
+            <ArrowDown
+              className="h-4 w-4 transition-transform group-hover:translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
         </div>
-      </div>
-
-      <div className="movrr-shell">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-movrr-text-inverse/70">
-            {copy.citiesLabel}
-          </p>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            {cities.map((city, index) => (
-              <span key={city} className="flex shrink-0 items-center gap-3">
-                <span className="whitespace-nowrap text-sm font-medium text-movrr-text-inverse/70">
-                  {city}
-                </span>
-                {index < cities.length - 1 && (
-                  <span aria-hidden="true" className="h-px w-3 shrink-0 bg-movrr-text-inverse/20" />
-                )}
-              </span>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

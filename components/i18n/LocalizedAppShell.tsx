@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { CookieConsentManager } from "@/components/consent/CookieConsentManager";
-import { EarlyAccessBanner } from "@/components/early-access/EarlyAccessBanner";
+import { GlobalEarlyAccessBanner } from "@/components/early-access/EarlyAccessBanner";
 import { CommonCopyProvider } from "@/components/i18n/CommonCopyProvider";
 import { DocumentLocale } from "@/components/i18n/DocumentLocale";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -24,7 +24,7 @@ export async function LocalizedAppShell({
       >
         {locale === "nl" ? "Ga naar de hoofdinhoud" : "Skip to main content"}
       </a>
-      <EarlyAccessBanner audience="riders" placement="fixed-top" />
+      <GlobalEarlyAccessBanner />
       {children}
       <CookieConsentManager />
     </CommonCopyProvider>

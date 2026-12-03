@@ -125,7 +125,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
             >
               <Image
                 src={
-                  !isMobileMenuOpen && (isScrolled || variant === "light")
+                  !isMobileMenuOpen && !isScrolled && variant === "light"
                     ? "/logo/icon-no-bg-green.png"
                     : "/logo/icon-no-bg-white.png"
                 }
@@ -139,7 +139,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
                   isMobileMenuOpen
                     ? "text-movrr-text-inverse"
                     : isScrolled
-                      ? "text-movrr-green-text"
+                      ? "text-movrr-text-inverse"
                       : variant === "light"
                         ? "text-movrr-text-brand"
                         : "text-movrr-text-inverse"
@@ -156,7 +156,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
                   href={withLocalePath(locale, item.href)}
                   className={`rounded-full px-3.5 py-2 text-[0.92rem] font-medium tracking-[-0.01em] transition-all duration-300 ${
                     isScrolled
-                      ? "text-movrr-green-text hover:bg-movrr-green-text/8"
+                      ? "text-movrr-text-inverse hover:bg-movrr-text-inverse/10"
                       : variant === "light"
                         ? "text-movrr-text-brand/60 hover:bg-movrr-text-brand/6 hover:text-movrr-text-brand"
                         : "text-movrr-text-inverse/68 hover:bg-movrr-text-inverse/8 hover:text-movrr-text-inverse"
@@ -173,7 +173,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
                 size="sm"
                 className={`h-10 rounded-xl px-4 text-sm font-medium transition-all duration-300 ${
                   isScrolled
-                    ? "text-movrr-green-text hover:bg-movrr-green-text/8 hover:text-movrr-green-text"
+                    ? "text-movrr-text-inverse hover:bg-movrr-text-inverse/10 hover:text-movrr-text-inverse"
                     : variant === "light"
                       ? "text-movrr-text-brand/60 hover:bg-movrr-text-brand/6 hover:text-movrr-text-brand"
                       : "text-movrr-text-inverse/76 hover:bg-movrr-text-inverse/8 hover:text-movrr-text-inverse"
@@ -217,7 +217,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
                   isMobileMenuOpen
                     ? "text-movrr-text-inverse"
                     : isScrolled
-                      ? "text-movrr-green-text"
+                      ? "text-movrr-text-inverse"
                       : variant === "light"
                         ? "text-movrr-text-brand"
                         : "text-movrr-text-inverse"

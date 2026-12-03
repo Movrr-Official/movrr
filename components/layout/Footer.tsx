@@ -169,7 +169,7 @@ export function Footer({ cta = true }: FooterProps) {
                   <li key={href}>
                     <Link
                       href={withLocalePath(locale, href)}
-                      className="text-sm text-movrr-text-inverse/50 hover:text-movrr-text-inverse transition-colors"
+                      className="text-sm text-movrr-text-inverse/75 hover:text-movrr-text-inverse transition-colors"
                     >
                       {label}
                     </Link>

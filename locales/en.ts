@@ -456,7 +456,7 @@ export const en = {
         titleLine2: "before the crowd.",
         description:
           "MOVRR launches city by city. Register and be first when your city opens.",
-        citiesLabel: "Cities launching 2026",
+        citiesLabel: "Cities in focus",
         cities: ["Rotterdam", "The Hague", "Amsterdam", "Utrecht"],
       },
       form: {

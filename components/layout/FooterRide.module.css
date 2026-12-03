@@ -1,0 +1,312 @@
+/*
+ * Ambient footer ride. The scene's bottom border IS the footer divider (road).
+ * The rider stays put; the street track scrolls behind them (rear projection).
+ */
+
+.scene {
+  /* fills the band reserved by FooterRide.tsx (height + divider live there) */
+  --u: 0.74px; /* street unit: buildings + letters scale with this */
+  --letters-h: 36px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  container-type: inline-size;
+  contain: layout paint;
+}
+
+@media (min-width: 640px) {
+  .scene {
+    --u: 0.88px;
+    --letters-h: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .scene {
+    --u: 1px;
+    --letters-h: 52px;
+  }
+}
+
+/* --- scrolling street ---------------------------------------------------- */
+
+.viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* scenery fades in/out at the ends of the road instead of hard-clipping */
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.track,
+.rider {
+  /* if a layer is added while on screen, it fades in instead of popping */
+  animation: footer-ride-fade-in 320ms ease-out backwards;
+}
+
+@keyframes footer-ride-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .rider {
+    animation: none;
+  }
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  width: max-content;
+  will-change: transform;
+}
+
+.tile {
+  display: flex;
+  align-items: flex-end;
+  flex: none;
+  /* a tile is never narrower than the road, so two copies loop seamlessly */
+  min-width: 100cqw;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+}
+
+.piece {
+  display: block;
+  flex: none;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  overflow: visible;
+}
+
+.house + .house {
+  margin-left: calc(-2 * var(--u)); /* canal houses share party walls */
+}
+
+.prop {
+  opacity: 0.8;
+}
+
+/* near layer: street furniture at fixed px (true scale beside the rider) */
+.nearProp {
+  --u: 1px;
+}
+
+.nearProp {
+  opacity: 1;
+}
+
+.nearProp .facade,
+.rack {
+  stroke: color-mix(in oklab, var(--movrr-text-inverse) 55%, transparent);
+}
+
+.nearProp .facade {
+  fill: var(--movrr-bg-ink);
+}
+
+.rack {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.gapN {
+  flex: none;
+}
+
+/* distant layer: fainter, flatter, moves at 40% speed (see FAR_SPEED) */
+.farTrack {
+  opacity: 0.45;
+}
+
+.midTrack {
+  opacity: 0.85;
+}
+
+.farTrack .facade {
+  fill: color-mix(in oklab, var(--movrr-text-inverse) 2.5%, var(--movrr-bg-ink));
+  stroke: color-mix(in oklab, var(--movrr-text-inverse) 15%, transparent);
+}
+
+.farPiece {
+  margin-left: calc(-1 * var(--u));
+}
+
+.sp {
+  flex: none;
+  width: calc(18 * var(--u));
+}
+
+.spWide {
+  flex: none;
+  width: calc(44 * var(--u));
+}
+
+.fill {
+  flex: 1 0 calc(60 * var(--u));
+}
+
+.facade {
+  fill: color-mix(in oklab, var(--movrr-text-inverse) 4%, var(--movrr-bg-ink));
+  stroke: color-mix(in oklab, var(--movrr-text-inverse) 24%, transparent);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.line {
+  fill: none;
+  stroke: color-mix(in oklab, var(--movrr-text-inverse) 18%, transparent);
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.cable,
+.stay {
+  fill: none;
+  stroke: color-mix(in oklab, var(--movrr-text-inverse) 20%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.stay {
+  stroke: color-mix(in oklab, var(--movrr-text-inverse) 30%, transparent);
+  stroke-width: 1.6;
+}
+
+.window {
+  fill: color-mix(in oklab, var(--movrr-text-inverse) 11%, transparent);
+}
+
+.letters {
+  display: block;
+  flex: none;
+  height: var(--letters-h);
+  width: calc(var(--letters-h) * var(--letters-ar, 4.6));
+  overflow: visible;
+}
+
+.letters text {
+  font-family: inherit;
+  font-size: 62px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lettersOutline {
+  fill: none;
+  stroke: color-mix(in oklab, var(--movrr-green-text) 75%, var(--movrr-bg-ink));
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.lettersFill {
+  fill: color-mix(in oklab, var(--movrr-text-inverse) 6%, var(--movrr-bg-ink));
+}
+
+/* --- rider (stationary) -------------------------------------------------- */
+
+.rider {
+  position: absolute;
+  left: clamp(16px, 26%, 360px);
+  bottom: 0;
+  z-index: 1;
+}
+
+.rider svg {
+  display: block;
+  overflow: visible;
+}
+
+/* Every rider stroke uses --sw so the halo underlay can thicken it. */
+.rider path,
+.rider circle {
+  stroke-width: var(--sw);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tyre {
+  --sw: 2;
+  fill: none;
+  stroke: color-mix(in oklab, var(--movrr-text-inverse) 85%, transparent);
+}
+
+.spokes path {
+  --sw: 0.9;
+  fill: none;
+  stroke: color-mix(in oklab, var(--movrr-text-inverse) 42%, transparent);
+}
+
+.hub {
+  --sw: 0;
+  fill: color-mix(in oklab, var(--movrr-text-inverse) 85%, transparent);
+}
+
+.frame {
+  --sw: 2;
+  fill: none;
+  stroke: var(--movrr-green-text);
+}
+
+.parts,
+.crank {
+  --sw: 1.6;
+  fill: none;
+  stroke: color-mix(in oklab, var(--movrr-text-inverse) 85%, transparent);
+}
+
+.ring {
+  --sw: 1.2;
+  fill: var(--movrr-bg-ink);
+  stroke: color-mix(in oklab, var(--movrr-text-inverse) 70%, transparent);
+}
+
+.body {
+  --sw: 4.2;
+  fill: none;
+  stroke: var(--movrr-text-inverse);
+}
+
+.limb {
+  --sw: 2.6;
+  fill: none;
+  stroke: var(--movrr-text-inverse);
+}
+
+.head {
+  --sw: 0;
+  fill: var(--movrr-text-inverse);
+}
+
+.far {
+  opacity: 0.5;
+}
+
+/* Ink-coloured underlay: same geometry, thicker, drawn beneath the rider. */
+.halo path,
+.halo circle {
+  stroke: var(--movrr-bg-ink);
+  stroke-width: calc(var(--sw) + 2.8);
+  opacity: 1;
+}
+
+.halo .ring,
+.halo .head {
+  fill: var(--movrr-bg-ink);
+}

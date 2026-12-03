@@ -10,6 +10,7 @@ import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
 import { withLocalePath } from "@/lib/i18n/routing";
 import { ViewSelector } from "@/app/features/machine-view/components/ViewSelector";
 import { TikTokIcon } from "@/components/icons/MovrrIcons";
+import { FooterRide } from "@/components/layout/FooterRide";
 
 interface FooterProps {
   cta?: boolean; // Whether to show the CTA strip
@@ -124,7 +125,7 @@ export function Footer({ cta = true }: FooterProps) {
 
       {/* Main Footer Content */}
       <div className="px-6 lg:px-12 pt-14 pb-9 lg:pt-16">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-12 pb-16 lg:pb-42 border-b border-movrr-text-inverse/10">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-12 pb-8 lg:pb-12">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <Link href={withLocalePath(locale, "/")} className="flex items-center gap-3 mb-5">
@@ -179,6 +180,8 @@ export function Footer({ cta = true }: FooterProps) {
             </nav>
           ))}
         </div>
+
+        <FooterRide />
 
         {/* Bottom Bar */}
         <div className="pt-7 flex flex-col md:flex-row justify-between items-center gap-4">

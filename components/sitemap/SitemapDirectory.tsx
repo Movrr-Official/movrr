@@ -37,7 +37,7 @@ export function SitemapDirectory() {
                   <p className="text-[clamp(1.1rem,1.6vw,1.4rem)] font-semibold tracking-[-0.03em] text-movrr-text-brand">
                     {section.category}
                   </p>
-                  <p className="mt-1.5 hidden text-xs leading-relaxed text-movrr-text-brand/35 lg:block">
+                  <p className="mt-1.5 hidden text-xs leading-relaxed text-movrr-text-brand/85 lg:block">
                     {section.description}
                   </p>
                 </div>
@@ -61,8 +61,8 @@ export function SitemapDirectory() {
                       href={withLocalePath(locale, link.href)}
                       className={`group flex items-center gap-2 py-2.5 text-sm transition-all duration-200 hover:text-movrr-text-brand ${
                         section.primary
-                          ? "font-medium text-movrr-text-brand/70"
-                          : "font-normal text-movrr-text-brand/40"
+                          ? "font-medium text-movrr-text-brand/85"
+                          : "font-normal text-movrr-text-brand/85"
                       }`}
                     >
                       <span

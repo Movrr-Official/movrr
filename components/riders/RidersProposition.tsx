@@ -30,7 +30,7 @@ export function RidersProposition() {
           <div className="flex items-center justify-between py-10">
             <h2 className="text-[clamp(1.25rem,1.8vw,1.75rem)] font-semibold leading-tight tracking-[-0.03em] text-movrr-text-brand ml-auto">
               {copy.titleLine1}{" "}
-              <span className="text-movrr-text-brand/40">{copy.titleLine2}</span>
+              <span className="text-movrr-text-brand/85">{copy.titleLine2}</span>
             </h2>
           </div>
         </div>
@@ -69,13 +69,13 @@ export function RidersProposition() {
 
                 {/* Text */}
                 <div className={index % 2 === 1 ? "lg:pl-4" : ""}>
-                  <span className="mb-5 block text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/25">
+                  <span className="mb-5 block text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/85">
                     0{index + 1}
                   </span>
                   <h3 className="text-[clamp(2rem,3.5vw,4rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-movrr-text-brand">
                     {prop.title}
                   </h3>
-                  <p className="mt-6 max-w-lg text-base leading-relaxed text-movrr-text-brand/50">
+                  <p className="mt-6 max-w-lg text-base leading-relaxed text-movrr-text-brand/85">
                     {prop.description}
                   </p>
                 </div>

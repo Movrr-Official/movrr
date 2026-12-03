@@ -32,7 +32,7 @@ export function PressHeader() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="text-sm font-medium text-movrr-text-brand/50 underline underline-offset-2 transition-colors duration-150 hover:text-movrr-text-brand lg:mb-2"
+            className="text-sm font-medium text-movrr-text-brand/85 underline underline-offset-2 transition-colors duration-150 hover:text-movrr-text-brand lg:mb-2"
           >
             press@movrr.nl
           </motion.a>
@@ -50,10 +50,10 @@ export function PressHeader() {
               key={fact.label}
               className="px-6 py-6 first:pl-0 lg:px-8 lg:py-7 lg:first:pl-0 lg:last:pr-0"
             >
-              <p className="mb-1 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-movrr-text-brand/30">
+              <p className="mb-1 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-movrr-text-brand/85">
                 {fact.label}
               </p>
-              <p className="text-sm font-semibold text-movrr-text-brand/70">
+              <p className="text-sm font-semibold text-movrr-text-brand/85">
                 {fact.value}
               </p>
             </div>

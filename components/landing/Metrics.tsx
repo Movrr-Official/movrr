@@ -30,9 +30,9 @@ export function Metrics({ copy }: { copy: HomeCopy["metrics"] }) {
           <h2 className="text-[clamp(2.5rem,4vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-movrr-text-brand">
             {copy.titleLine1}
             <br />
-            <span className="text-movrr-text-brand/40">{copy.titleLine2}</span>
+            <span className="text-movrr-text-brand/85">{copy.titleLine2}</span>
           </h2>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-movrr-text-brand/55">
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-movrr-text-brand/85">
             {copy.description}
           </p>
         </motion.div>

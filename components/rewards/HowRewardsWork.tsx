@@ -22,7 +22,7 @@ export function HowRewardsWork() {
             <h2 className="text-[clamp(2rem,3.5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-movrr-text-brand">
               {copy.titleLine1}
               <br />
-              <span className="text-movrr-text-brand/40">
+              <span className="text-movrr-text-brand/85">
                 {copy.titleLine2}
               </span>
             </h2>
@@ -36,7 +36,7 @@ export function HowRewardsWork() {
               duration: 0.65,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="self-end text-base leading-relaxed text-movrr-text-brand/55 lg:max-w-sm"
+            className="self-end text-base leading-relaxed text-movrr-text-brand/85 lg:max-w-sm"
           >
             {copy.description}
           </motion.p>
@@ -59,7 +59,7 @@ export function HowRewardsWork() {
             >
               {/* Number column */}
               <div className="flex items-center gap-5">
-                <span className="text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/25">
+                <span className="text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/85">
                   {item.number}
                 </span>
                 <div className="h-px flex-1 bg-movrr-success/25 lg:hidden" />
@@ -71,7 +71,7 @@ export function HowRewardsWork() {
               </h3>
 
               {/* Description */}
-              <p className="text-base leading-relaxed text-movrr-text-brand/50">
+              <p className="text-base leading-relaxed text-movrr-text-brand/85">
                 {item.description}
               </p>
             </motion.div>

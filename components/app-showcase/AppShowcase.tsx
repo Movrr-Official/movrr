@@ -60,7 +60,6 @@ export function AppShowcase({
         <section className={styles.hero} aria-labelledby="app-title">
           <div className={`movrr-shell ${styles.heroLayout}`}>
             <div className={styles.heroCopy}>
-              <p className={styles.eyebrow}>{c.eyebrow}</p>
               <h1 id="app-title">
                 {c.title[0]}
                 <br />

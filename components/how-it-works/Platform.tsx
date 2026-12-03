@@ -24,14 +24,14 @@ export function Platform() {
           >
             {copy.titleLine1}
             <br />
-            <span className="text-movrr-text-brand/40">{copy.titleLine2}</span>
+            <span className="text-movrr-text-brand/85">{copy.titleLine2}</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="self-end text-base leading-relaxed text-movrr-text-brand/50 lg:max-w-sm"
+            className="self-end text-base leading-relaxed text-movrr-text-brand/85 lg:max-w-sm"
           >
             {copy.description}
           </motion.p>
@@ -48,14 +48,14 @@ export function Platform() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col justify-between border-b border-movrr-border-soft pb-12 pt-2 lg:border-b-0 lg:pb-0 lg:pr-16 lg:pt-0"
           >
-            <span className="text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/20">
+            <span className="text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/85">
               {featured.number}
             </span>
             <div className="mt-24 lg:mt-0">
               <h3 className="text-[clamp(2.25rem,3.8vw,4.25rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-movrr-text-brand">
                 {featured.title}
               </h3>
-              <p className="mt-6 max-w-sm text-base leading-relaxed text-movrr-text-brand/45">
+              <p className="mt-6 max-w-sm text-base leading-relaxed text-movrr-text-brand/85">
                 {featured.description}
               </p>
             </div>
@@ -77,14 +77,14 @@ export function Platform() {
                 className="py-9"
               >
                 <div className="flex items-start gap-5">
-                  <span className="mt-0.5 shrink-0 text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/20">
+                  <span className="mt-0.5 shrink-0 text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/85">
                     {pillar.number}
                   </span>
                   <div>
                     <h3 className="text-[clamp(1.05rem,1.3vw,1.3rem)] font-semibold leading-snug tracking-[-0.02em] text-movrr-text-brand">
                       {pillar.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-[1.75] text-movrr-text-brand/45">
+                    <p className="mt-3 text-sm leading-[1.75] text-movrr-text-brand/85">
                       {pillar.description}
                     </p>
                   </div>

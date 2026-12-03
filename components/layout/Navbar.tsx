@@ -158,7 +158,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
                     isScrolled
                       ? "text-movrr-text-inverse hover:bg-movrr-text-inverse/10"
                       : variant === "light"
-                        ? "text-movrr-text-brand/60 hover:bg-movrr-text-brand/6 hover:text-movrr-text-brand"
+                        ? "text-movrr-text-brand/85 hover:bg-movrr-text-brand/6 hover:text-movrr-text-brand"
                         : "text-movrr-text-inverse/68 hover:bg-movrr-text-inverse/8 hover:text-movrr-text-inverse"
                   }`}
                 >
@@ -175,7 +175,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
                   isScrolled
                     ? "text-movrr-text-inverse hover:bg-movrr-text-inverse/10 hover:text-movrr-text-inverse"
                     : variant === "light"
-                      ? "text-movrr-text-brand/60 hover:bg-movrr-text-brand/6 hover:text-movrr-text-brand"
+                      ? "text-movrr-text-brand/85 hover:bg-movrr-text-brand/6 hover:text-movrr-text-brand"
                       : "text-movrr-text-inverse/76 hover:bg-movrr-text-inverse/8 hover:text-movrr-text-inverse"
                 }`}
                 asChild

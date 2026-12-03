@@ -25,7 +25,7 @@ export function BrandsReach() {
         >
           <h2 className="text-[clamp(1.25rem,1.8vw,1.75rem)] font-semibold leading-tight tracking-[-0.03em] text-movrr-text-brand ml-auto">
             {copy.titleLine1}{" "}
-            <span className="text-movrr-text-brand/40">{copy.titleLine2}</span>
+            <span className="text-movrr-text-brand/85">{copy.titleLine2}</span>
           </h2>
         </motion.div>
 
@@ -65,14 +65,14 @@ export function BrandsReach() {
               {/* Content */}
               <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-center lg:gap-20">
                 <div>
-                  <span className="mb-5 block text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/20">
+                  <span className="mb-5 block text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/85">
                     {item.number}
                   </span>
                   <h3 className="text-[clamp(2rem,4vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-movrr-text-brand">
                     {item.title}
                   </h3>
                 </div>
-                <p className="text-base leading-relaxed text-movrr-text-brand/50">
+                <p className="text-base leading-relaxed text-movrr-text-brand/85">
                   {item.description}
                 </p>
               </div>

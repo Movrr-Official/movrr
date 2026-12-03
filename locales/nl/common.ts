@@ -654,7 +654,7 @@ export const nl: Dictionary = {
         ridersTitleLine2: "meetellen.",
         ridersBody:
           "Verdien MOVRR Points met elke geverifieerde kilometer. Een campagne meenemen is altijd jouw keuze.",
-        ridersCta: "Meld je aan",
+        ridersCta: "Bekijk de app",
         brandsLabel: "Merken",
         brandsTitleLine1: "Breng je merk",
         brandsTitleLine2: "de stad in.",
@@ -738,7 +738,7 @@ export const nl: Dictionary = {
         titleLine2: "meetellen.",
         description:
           "Vanaf je eerste geverifieerde kilometer verdien je MOVRR Points.",
-        primary: "Meld je aan",
+        primary: "Bekijk de app",
         secondary: "Zo werkt het",
       },
     },
@@ -988,7 +988,7 @@ export const nl: Dictionary = {
         titleLine2: "meetellen.",
         description:
           "Verdien MOVRR Points met elke geverifieerde kilometer. Een campagne meenemen is altijd jouw keuze.",
-        primary: "Meld je aan",
+        primary: "Bekijk de app",
         secondary: "Bekijk de beloningen",
       },
     },
@@ -1040,9 +1040,9 @@ export const nl: Dictionary = {
       ctaLinks: [
         {
           audience: "Fietsers",
-          label: "Meld je aan",
-          description: "Krijg als eerste toegang",
-          href: "/riders",
+          label: "Bekijk de app",
+          description: "Ontdek MOVRR",
+          href: "/app",
         },
         {
           audience: "Merken",

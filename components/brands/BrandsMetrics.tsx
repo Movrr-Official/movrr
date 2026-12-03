@@ -45,7 +45,7 @@ export function BrandsMetrics() {
             </p>
 
             {/* Label */}
-            <p className="mb-10 text-[0.65rem] font-semibold uppercase tracking-widest text-movrr-text-brand/40">
+            <p className="mb-10 text-[0.65rem] font-semibold uppercase tracking-widest text-movrr-text-brand/85">
               {metric.label}
             </p>
 
@@ -53,7 +53,7 @@ export function BrandsMetrics() {
             <div className="min-h-6 flex-1" />
 
             {/* Description */}
-            <p className="text-base leading-[1.75] text-movrr-text-brand/50">
+            <p className="text-base leading-[1.75] text-movrr-text-brand/85">
               {metric.description}
             </p>
           </motion.div>

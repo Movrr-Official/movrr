@@ -23,7 +23,7 @@ export function SitemapHeader() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.22, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="pb-1 text-sm text-movrr-text-brand/40 lg:text-right"
+            className="pb-1 text-sm text-movrr-text-brand/85 lg:text-right"
           >
             {copy.description}
           </motion.p>

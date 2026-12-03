@@ -12,17 +12,6 @@ export function AboutBeliefs() {
     <section className="border-b border-movrr-text-inverse/10 bg-movrr-bg-primary py-32 lg:py-44">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
 
-        {/* Quiet section identifier */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-20 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-inverse/30 lg:mb-24"
-        >
-          {copy.beliefsLabel}
-        </motion.p>
-
         {/* Belief rows */}
         <div className="divide-y divide-movrr-text-inverse/10">
           {beliefs.map((belief, index) => (

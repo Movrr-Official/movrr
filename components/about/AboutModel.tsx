@@ -26,14 +26,14 @@ export function AboutModel() {
           >
             {copy.titleLine1}
             <br />
-            <span className="text-movrr-text-brand/40">{copy.titleLine2}</span>
+            <span className="text-movrr-text-brand/85">{copy.titleLine2}</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 max-w-lg text-base leading-relaxed text-movrr-text-brand/50"
+            className="mt-6 max-w-lg text-base leading-relaxed text-movrr-text-brand/85"
           >
             {copy.description}
           </motion.p>
@@ -50,15 +50,15 @@ export function AboutModel() {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col pt-10 lg:pr-16 lg:pt-0"
           >
-            <p className="mb-6 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-brand/40">
+            <p className="mb-6 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-brand/85">
               {copy.ridersLabel}
             </p>
-            <p className="max-w-sm text-base leading-[1.8] text-movrr-text-brand/60">
+            <p className="max-w-sm text-base leading-[1.8] text-movrr-text-brand/85">
               {copy.ridersBody}
             </p>
             <Link
               href={withLocalePath(locale, "/riders")}
-              className="group mt-10 inline-flex items-center gap-2 text-sm font-medium text-movrr-text-brand/60 transition-colors duration-200 hover:text-movrr-text-brand"
+              className="group mt-10 inline-flex items-center gap-2 text-sm font-medium text-movrr-text-brand/85 transition-colors duration-200 hover:text-movrr-text-brand"
             >
               {copy.ridersCta}
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
@@ -73,15 +73,15 @@ export function AboutModel() {
             transition={{ delay: 0.1, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col pt-10 lg:pl-16 lg:pt-0"
           >
-            <p className="mb-6 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-brand/40">
+            <p className="mb-6 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-brand/85">
               {copy.brandsLabel}
             </p>
-            <p className="max-w-sm text-base leading-[1.8] text-movrr-text-brand/60">
+            <p className="max-w-sm text-base leading-[1.8] text-movrr-text-brand/85">
               {copy.brandsBody}
             </p>
             <Link
               href={withLocalePath(locale, "/brands")}
-              className="group mt-10 inline-flex items-center gap-2 text-sm font-medium text-movrr-text-brand/60 transition-colors duration-200 hover:text-movrr-text-brand"
+              className="group mt-10 inline-flex items-center gap-2 text-sm font-medium text-movrr-text-brand/85 transition-colors duration-200 hover:text-movrr-text-brand"
             >
               {copy.brandsCta}
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />

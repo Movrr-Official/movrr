@@ -23,12 +23,12 @@ export function ForRiders() {
             <h2 className="text-[clamp(2rem,3.5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-movrr-text-brand">
               {copy.titleLine1}
               <br />
-              <span className="text-movrr-text-brand/40">
+              <span className="text-movrr-text-brand/85">
                 {copy.titleLine2}
               </span>
             </h2>
           </div>
-          <p className="max-w-xs text-base leading-relaxed text-movrr-text-brand/55 lg:pb-1">
+          <p className="max-w-xs text-base leading-relaxed text-movrr-text-brand/85 lg:pb-1">
             {copy.description}
           </p>
         </motion.div>
@@ -59,7 +59,7 @@ export function ForRiders() {
               </h3>
 
               {/* Description */}
-              <p className="text-base leading-relaxed text-movrr-text-brand/50">
+              <p className="text-base leading-relaxed text-movrr-text-brand/85">
                 {step.description}
               </p>
             </motion.div>

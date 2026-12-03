@@ -54,12 +54,12 @@ export function BrandFormats() {
                 className={`text-[0.62rem] font-semibold tabular-nums tracking-widest ${
                   format.dark
                     ? "text-movrr-text-inverse/25"
-                    : "text-movrr-text-brand/25"
+                    : "text-movrr-text-brand/85"
                 }`}
               >
                 {format.index}
               </span>
-              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-success">
+              <span className={`text-[0.65rem] font-semibold uppercase tracking-[0.14em] ${format.dark ? "text-movrr-success" : "text-movrr-text-brand/85"}`}>
                 {format.tag}
               </span>
             </div>
@@ -79,7 +79,7 @@ export function BrandFormats() {
                   className={
                     format.dark
                       ? "text-movrr-text-inverse/40"
-                      : "text-movrr-text-brand/35"
+                      : "text-movrr-text-brand/85"
                   }
                 >
                   {format.nameBottom}
@@ -92,7 +92,7 @@ export function BrandFormats() {
                   className={`mb-10 text-base leading-relaxed ${
                     format.dark
                       ? "text-movrr-text-inverse/50"
-                      : "text-movrr-text-brand/50"
+                      : "text-movrr-text-brand/85"
                   }`}
                 >
                   {format.description}
@@ -102,7 +102,7 @@ export function BrandFormats() {
                   className={`mb-10 text-[0.65rem] font-semibold uppercase tracking-[0.14em] ${
                     format.dark
                       ? "text-movrr-text-inverse/30"
-                      : "text-movrr-text-brand/30"
+                      : "text-movrr-text-brand/85"
                   }`}
                 >
                   {format.useCases.join(" · ")}

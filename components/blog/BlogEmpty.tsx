@@ -19,7 +19,7 @@ export function BlogEmpty() {
           <h2 className="text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-movrr-text-brand">
             {empty.title}
           </h2>
-          <p className="mt-5 text-sm leading-relaxed text-movrr-text-brand/65">
+          <p className="mt-5 text-sm leading-relaxed text-movrr-text-brand/85">
             {empty.description}
           </p>
         </motion.div>

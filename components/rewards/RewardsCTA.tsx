@@ -7,7 +7,6 @@ import { usePageCopy } from "@/components/i18n/PageCopyProvider";
 import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
 import type { RewardsCopy } from "@/locales/types";
 import { withLocalePath } from "@/lib/i18n/routing";
-import { waitlistHref } from "@/lib/waitlist/prefill";
 
 export function RewardsCTA() {
   const copy = usePageCopy<RewardsCopy>().cta;
@@ -24,14 +23,14 @@ export function RewardsCTA() {
         >
           {copy.titleLine1}
           <br />
-          <span className="text-movrr-text-brand/40">{copy.titleLine2}</span>
+          <span className="text-movrr-text-brand/85">{copy.titleLine2}</span>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.12, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-8 max-w-sm text-base leading-relaxed text-movrr-text-brand/55"
+          className="mx-auto mt-8 max-w-sm text-base leading-relaxed text-movrr-text-brand/85"
         >
           {copy.description}
         </motion.p>
@@ -43,7 +42,7 @@ export function RewardsCTA() {
           className="mt-10 flex flex-wrap justify-center gap-3"
         >
           <Link
-            href={waitlistHref(locale, "rider")}
+            href={withLocalePath(locale, "/app")}
             className="group inline-flex h-12 items-center gap-2.5 rounded-xl border border-movrr-text-brand/25 bg-movrr-bg-primary px-7 text-sm font-semibold text-movrr-text-inverse transition-colors duration-200 hover:bg-movrr-bg-secondary"
           >
             {copy.primary}

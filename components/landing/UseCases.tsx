@@ -25,9 +25,9 @@ export function UseCases({ copy }: { copy: HomeCopy["useCases"] }) {
           <h2 className="max-w-2xl text-[clamp(2rem,3.5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-movrr-text-brand">
             {copy.titleLine1}
             <br />
-            <span className="text-movrr-text-brand/40">{copy.titleLine2}</span>
+            <span className="text-movrr-text-brand/85">{copy.titleLine2}</span>
           </h2>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-movrr-text-brand/60">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-movrr-text-brand/85">
             {copy.description}
           </p>
         </motion.div>
@@ -71,7 +71,7 @@ export function UseCases({ copy }: { copy: HomeCopy["useCases"] }) {
               <h3 className="text-base font-semibold text-movrr-text-brand mb-2 leading-snug">
                 {useCase.title}
               </h3>
-              <p className="text-sm text-movrr-text-brand/55 leading-relaxed">
+              <p className="text-sm text-movrr-text-brand/85 leading-relaxed">
                 {useCase.description}
               </p>
             </motion.article>

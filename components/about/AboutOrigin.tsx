@@ -19,7 +19,7 @@ export function AboutOrigin() {
         >
           {copy.titleLine1}
           <br />
-          <span className="text-movrr-text-brand/40">{copy.titleLine2}</span>
+          <span className="text-movrr-text-brand/85">{copy.titleLine2}</span>
         </motion.h2>
 
         {/* Wide editorial paragraph — no columns, no grid */}
@@ -28,7 +28,7 @@ export function AboutOrigin() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-3xl text-[clamp(1.05rem,1.4vw,1.3rem)] leading-[1.8] text-movrr-text-brand/60"
+          className="max-w-3xl text-[clamp(1.05rem,1.4vw,1.3rem)] leading-[1.8] text-movrr-text-brand/85"
         >
           {copy.body}
         </motion.p>

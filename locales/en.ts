@@ -690,7 +690,7 @@ export const en = {
           audience: "Riders",
           label: "Get the app",
           description: "Start earning today",
-          href: "/riders",
+          href: "/app",
         },
         {
           audience: "Brands",

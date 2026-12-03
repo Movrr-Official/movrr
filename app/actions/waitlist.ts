@@ -17,7 +17,6 @@ import { classifyAcquisitionChannel } from "@/lib/attribution";
 import { normalizeLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = "MOVRR <hello@movrr.nl>";
 const NOTIFY_TO = process.env.MOVRR_NOTIFY_EMAIL ?? "team@movrr.nl";
 
@@ -41,49 +40,58 @@ export async function submitWaitlist(
   const geo = await getGeoFromHeaders();
 
   // Persist to database
-  const supabase = await createSupabaseServerClient();
-  const { error: dbError } = await supabase.from("waitlist").insert({
-    // User-provided
-    name: data.name,
-    email: data.email,
-    city: data.city, // exact user-entered text; never overwritten by geo
-    bike_ownership: data.bikeOwnership ?? null,
-    audience: data.audience,
-    source: "movrr_website",
-    // Geo enrichment — server-derived, clearly prefixed to avoid semantic confusion
-    country_code: geo.country_code,
-    geo_region_code: geo.geo_region_code, // ISO 3166-2 subdivision code, e.g. "NH"
-    geo_city: geo.geo_city, // IP-derived city; distinct from user-entered city
-    timezone: geo.timezone,
-    geo_source: geo.geo_source,
-    // UTM attribution
-    utm_source: data.utm_source ?? null,
-    utm_medium: data.utm_medium ?? null,
-    utm_campaign: data.utm_campaign ?? null,
-    utm_content: data.utm_content ?? null,
-    utm_term: data.utm_term ?? null,
-    // Request context
-    referrer: data.referrer ?? null,
-    landing_path: data.landing_path ?? null,
-    acquisition_channel: classifyAcquisitionChannel(
-      data.utm_medium,
-      data.utm_source,
-      data.referrer,
-    ),
-  });
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { error: dbError } = await supabase.from("waitlist").insert({
+      // User-provided
+      name: data.name,
+      email: data.email,
+      city: data.city, // exact user-entered text; never overwritten by geo
+      bike_ownership: data.bikeOwnership ?? null,
+      audience: data.audience,
+      source: "movrr_website",
+      // Geo enrichment — server-derived, clearly prefixed to avoid semantic confusion
+      country_code: geo.country_code,
+      geo_region_code: geo.geo_region_code, // ISO 3166-2 subdivision code, e.g. "NH"
+      geo_city: geo.geo_city, // IP-derived city; distinct from user-entered city
+      timezone: geo.timezone,
+      geo_source: geo.geo_source,
+      // UTM attribution
+      utm_source: data.utm_source ?? null,
+      utm_medium: data.utm_medium ?? null,
+      utm_campaign: data.utm_campaign ?? null,
+      utm_content: data.utm_content ?? null,
+      utm_term: data.utm_term ?? null,
+      // Request context
+      referrer: data.referrer ?? null,
+      landing_path: data.landing_path ?? null,
+      acquisition_channel: classifyAcquisitionChannel(
+        data.utm_medium,
+        data.utm_source,
+        data.referrer,
+      ),
+    });
 
-  if (dbError) {
-    // 23505 = unique_violation — email already registered
-    if (dbError.code === "23505") {
-      return { success: false, error: messages.duplicate };
+    if (dbError) {
+      // 23505 = unique_violation — email already registered
+      if (dbError.code === "23505") {
+        return { success: false, error: messages.duplicate };
+      }
+      console.error("[waitlist] db insert failed:", dbError.message);
+      return { success: false, error: messages.generic };
     }
-    console.error("[waitlist] db insert failed:", dbError.message);
+  } catch (error) {
+    console.error(
+      "[waitlist] database unavailable:",
+      error instanceof Error ? error.message : "unknown error",
+    );
     return { success: false, error: messages.generic };
   }
 
   // Send emails — failure is non-blocking; DB write is the source of truth
   try {
-    await Promise.all([
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const results = await Promise.all([
       resend.emails.send({
         from: FROM,
         to: data.email,
@@ -102,6 +110,14 @@ export async function submitWaitlist(
         text: waitlistNotificationText({ data, geo }),
       }),
     ]);
+    for (const result of results) {
+      if (result.error) {
+        console.error(
+          "[waitlist] email delivery failed:",
+          result.error.message,
+        );
+      }
+    }
   } catch (emailErr) {
     console.error("[waitlist] email delivery failed:", emailErr);
   }

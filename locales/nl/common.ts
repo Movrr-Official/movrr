@@ -534,6 +534,12 @@ export const nl: Dictionary = {
           cityPrefix: "Je krijgt bericht zodra MOVRR start in",
           cityFallback: "jouw stad",
           registeredAs: "Geregistreerd als",
+          instagram: {
+            eyebrow: "Blijf op de hoogte",
+            heading: "Volg ons op Instagram.",
+            body: "Volg @movrr.app voor nieuws over de lancering en een kijkje achter de schermen.",
+            cta: "Volg ons op Instagram",
+          },
           audienceNames: {
             rider: "fietser",
             brand: "merk",

@@ -5,6 +5,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { track } from "@vercel/analytics";
+import { ArrowRight, Instagram } from "lucide-react";
 import { createWaitlistSchema, type WaitlistInput } from "@/lib/waitlist/schema";
 import { submitWaitlist } from "@/app/actions/waitlist";
 import {
@@ -314,6 +315,29 @@ export function WaitlistForm({
                       : ""}{" "}
                     · {submittedData?.email}
                   </p>
+                  <div className="mt-10 border-t border-movrr-border-soft pt-8">
+                    <p className="mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-movrr-text-brand/60">
+                      {copy.success.instagram.eyebrow}
+                    </p>
+                    <h4 className="text-base font-semibold text-movrr-text-brand">
+                      {copy.success.instagram.heading}
+                    </h4>
+                    <p className="mb-6 mt-2 max-w-sm text-sm leading-relaxed text-movrr-text-brand/60">
+                      {copy.success.instagram.body}
+                    </p>
+                    <a
+                      href="https://www.instagram.com/movrr.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => track("Waitlist Success Instagram Follow Clicked", { locale })}
+                      className="group inline-flex w-full items-center gap-3 rounded-xl border border-movrr-border-soft px-5 py-3.5 text-sm font-medium text-movrr-text-brand transition-colors hover:bg-movrr-bg-soft"
+                    >
+                      <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="flex-1">{copy.success.instagram.cta}</span>
+                      <span className="text-xs text-movrr-text-brand/50">@movrr.app</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  </div>
                 </motion.div>
               ) : (
                 <motion.form

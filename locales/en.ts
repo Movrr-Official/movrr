@@ -531,6 +531,12 @@ export const en = {
           cityPrefix: "We'll reach out when MOVRR opens in",
           cityFallback: "your city",
           registeredAs: "Registered as a",
+          instagram: {
+            eyebrow: "Stay connected",
+            heading: "Follow the journey.",
+            body: "Follow @movrr.app for launch updates and a look behind the scenes.",
+            cta: "Follow on Instagram",
+          },
           audienceNames: {
             rider: "rider",
             brand: "brand",

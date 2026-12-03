@@ -256,6 +256,7 @@ export interface WaitlistCopy {
       cityPrefix: string;
       cityFallback: string;
       registeredAs: string;
+      instagram: { eyebrow: string; heading: string; body: string; cta: string };
       audienceNames: Record<"rider" | "brand" | "partner", string>;
     };
     errors: {

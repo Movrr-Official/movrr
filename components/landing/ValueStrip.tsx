@@ -79,7 +79,7 @@ export function ValueStrip({ copy }: { copy: HomeCopy["valueStrip"] }) {
               className="group flex min-h-96 flex-col justify-between bg-movrr-bg-card-dark px-8 py-8 transition-colors duration-500 hover:bg-movrr-bg-tertiary md:col-span-2 lg:col-span-1 lg:row-span-2 lg:min-h-176 lg:px-10 lg:py-10"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-movrr-text-inverse/8 transition-colors duration-500 group-hover:bg-movrr-text-inverse/13">
-                <VerifiedIcon className="h-4 w-4 text-movrr-success-soft" strokeWidth={1.5} />
+                <VerifiedIcon className="h-6 w-6 text-movrr-success-soft" strokeWidth={1.5} />
               </div>
               <div className="max-w-64 pt-20 lg:pt-24">
                 <h3 className="mb-4 text-[0.65rem] font-semibold uppercase leading-snug tracking-[0.12em] text-movrr-success-soft/75">
@@ -100,7 +100,7 @@ export function ValueStrip({ copy }: { copy: HomeCopy["valueStrip"] }) {
               className="group flex min-h-96 flex-col justify-between bg-movrr-bg-card-dark px-8 py-8 transition-colors duration-500 hover:bg-movrr-bg-tertiary lg:min-h-88 lg:px-10 lg:py-10"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-movrr-text-inverse/8 transition-colors duration-500 group-hover:bg-movrr-text-inverse/13">
-                <BroadcastIcon className="h-4 w-4 text-movrr-success-soft" strokeWidth={1.5} />
+                <BroadcastIcon className="h-6 w-6 text-movrr-success-soft" strokeWidth={1.5} />
               </div>
               <div className="max-w-64 pt-20 lg:pt-24">
                 <h3 className="mb-4 text-[0.65rem] font-semibold uppercase leading-snug tracking-[0.12em] text-movrr-success-soft/75">
@@ -121,7 +121,7 @@ export function ValueStrip({ copy }: { copy: HomeCopy["valueStrip"] }) {
               className="group flex min-h-96 flex-col justify-between bg-movrr-bg-card-dark px-8 py-8 transition-colors duration-500 hover:bg-movrr-bg-tertiary lg:min-h-88 lg:px-10 lg:py-10"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-movrr-text-inverse/8 transition-colors duration-500 group-hover:bg-movrr-text-inverse/13">
-                <UrbanIcon className="h-4 w-4 text-movrr-success-soft" strokeWidth={1.5} />
+                <UrbanIcon className="h-6 w-6 text-movrr-success-soft" strokeWidth={1.5} />
               </div>
               <div className="max-w-64 pt-20 lg:pt-24">
                 <h3 className="mb-4 text-[0.65rem] font-semibold uppercase leading-snug tracking-[0.12em] text-movrr-success-soft/75">

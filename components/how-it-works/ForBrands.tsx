@@ -2,9 +2,9 @@
 
 import { motion } from "framer-motion";
 import {
-  VerifiedIcon,
+  CompassIcon,
   BroadcastIcon,
-  UrbanIcon,
+  LiveRouteIcon,
 } from "@/components/icons/MovrrIcons";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
 import type { HowItWorksCopy } from "@/locales/types";
@@ -14,7 +14,7 @@ export function ForBrands() {
   const copy = usePageCopy<HowItWorksCopy>().brands;
   const steps = copy.steps.map((step, index) => ({
     ...step,
-    icon: [BroadcastIcon, UrbanIcon, VerifiedIcon][index],
+    icon: [CompassIcon, BroadcastIcon, LiveRouteIcon][index],
   }));
   return (
     <section className="border-b border-movrr-text-inverse/10 bg-movrr-bg-primary py-32 lg:py-44">
@@ -84,7 +84,7 @@ export function ForBrands() {
 
                 {/* Icon */}
                 <step.icon
-                  className="mb-7 h-5 w-5 text-movrr-success-soft/50"
+                  className="mb-7 h-9 w-9 text-movrr-success-soft/85"
                   strokeWidth={1.25}
                 />
 

@@ -2,7 +2,14 @@
 
 import { motion } from "framer-motion";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider"; import type { BrandsCopy } from "@/locales/types";
+import {
+  OdometerIcon,
+  OptInIcon,
+  TargetIcon,
+} from "@/components/icons/MovrrIcons";
 
+// Define your campaign (zone) · Riders opt in (switch on) · Track in real time (live kilometres)
+const stepIcons = [TargetIcon, OptInIcon, OdometerIcon];
 
 export function BrandsCampaign() {
   const copy = usePageCopy<BrandsCopy>().campaign; const steps = copy.steps;
@@ -52,7 +59,9 @@ export function BrandsCampaign() {
           />
 
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-3 lg:gap-10">
-            {steps.map((step, index) => (
+            {steps.map((step, index) => {
+              const StepIcon = stepIcons[index % stepIcons.length];
+              return (
               <motion.div
                 key={step.number}
                 initial={{ opacity: 0, y: 24 }}
@@ -72,8 +81,11 @@ export function BrandsCampaign() {
                   </span>
                 </div>
 
-                {/* Accent line */}
-                <div className="mb-8 h-px w-8 bg-movrr-success/35" />
+                {/* Icon */}
+                <StepIcon
+                  className="mb-7 h-9 w-9 text-movrr-success-soft/85"
+                  strokeWidth={1.25}
+                />
 
                 {/* Title */}
                 <h3 className="mb-5 text-[clamp(1.5rem,2vw,2rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-movrr-text-inverse">
@@ -85,7 +97,8 @@ export function BrandsCampaign() {
                   {step.description}
                 </p>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

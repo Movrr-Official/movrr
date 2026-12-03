@@ -42,21 +42,17 @@ export function AppPreview({ copy }: { copy: HomeCopy["appPreview"] }) {
               className="h-9 w-9 text-movrr-success-soft"
               fill="none"
             >
-              <path
-                d="M18 6
-                   C13 6 8 10 8 16
-                   C8 19.5 9.5 22.5 12 24.5
-                   C12 24.5 12 27 12 28
-                   C14 27 15.5 26 18 26
-                   C20.5 26 22 27 24 28
-                   C24 27 24 24.5 24 24.5
-                   C26.5 22.5 28 19.5 28 16
-                   C28 10 23 6 18 6 Z"
+              {/* Tour loop drawn as the MOVRR mark: start/finish point + direction of travel */}
+              <g
                 stroke="currentColor"
                 strokeWidth="1.4"
                 strokeLinejoin="round"
                 strokeLinecap="round"
-              />
+              >
+                <path d="M29.39 9.91L31.41 20.48A5.22 5.22 0 0 1 28.57 26.14L21.21 29.73A8.98 8.98 0 0 1 10.32 27.34L5.68 21.67A5.22 5.22 0 0 1 7.19 13.80L21.17 6.06A5.61 5.61 0 0 1 29.39 9.91Z" />
+                <path d="M14.54 13.16L15.71 9.08L11.63 7.91" />
+              </g>
+              <circle cx="15.76" cy="28.54" r="2.5" fill="currentColor" />
             </svg>
           </div>
 

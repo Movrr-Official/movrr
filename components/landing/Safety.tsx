@@ -152,7 +152,7 @@ export function Safety({ copy }: { copy: HomeCopy["safety"] }) {
                     {point.description}
                   </p>
                   <point.icon
-                    className="h-6 w-6 shrink-0 text-movrr-success-soft/45 transition-colors duration-500 group-hover:text-movrr-success-soft"
+                    className="h-9 w-9 shrink-0 text-movrr-success-soft/75 transition-colors duration-500 group-hover:text-movrr-success-soft"
                     strokeWidth={1.25}
                   />
                 </div>

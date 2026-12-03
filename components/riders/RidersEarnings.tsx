@@ -3,13 +3,16 @@
 import { motion } from "framer-motion";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
 import type { RidersCopy } from "@/locales/types";
+import { BoostIcon, GroupRideIcon, RideIcon } from "@/components/icons/MovrrIcons";
 
 
 export function RidersEarnings() {
   const copy = usePageCopy<RidersCopy>().earnings;
   const earnings = copy.items.map((item, index) => ({
     ...item,
-    accentWidth: ["w-8", "w-16", "w-24"][index],
+    // Just ride · Carry a brand (boost) · Join a campaign ride — icons escalate with the ladder
+    icon: [RideIcon, BoostIcon, GroupRideIcon][index],
+    iconSize: ["h-8 w-8", "h-10 w-10", "h-12 w-12"][index],
     headingSize: [
       "text-[clamp(1.75rem,2.5vw,2.5rem)]",
       "text-[clamp(2rem,3vw,3.25rem)]",
@@ -49,30 +52,28 @@ export function RidersEarnings() {
               }}
               className={`grid grid-cols-1 gap-6 lg:grid-cols-[auto_1fr_minmax(0,24rem)] lg:items-center lg:gap-14 ${item.py}`}
             >
-              {/* Escalating accent line — draws in on scroll */}
-              <div
-                className={`hidden shrink-0 overflow-hidden lg:block ${item.accentWidth}`}
+              {/* Escalating icon — grows with each rung of the ladder */}
+              <motion.div
+                className="flex w-12 shrink-0 items-center"
+                initial={{ opacity: 0, scale: 0.85 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                style={{ transformOrigin: "left center" }}
+                transition={{
+                  delay: index * 0.12,
+                  duration: 0.7,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
               >
-                <motion.div
-                  className="h-px w-full bg-movrr-success/40"
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  style={{ transformOrigin: "left" }}
-                  transition={{
-                    delay: index * 0.12,
-                    duration: 0.7,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
+                <item.icon
+                  className={`${item.iconSize} text-movrr-success-soft/85`}
+                  strokeWidth={1.25}
                 />
-              </div>
+              </motion.div>
 
               {/* Title + label */}
               <div>
                 <div className="mb-4 flex items-center gap-4">
-                  <div
-                    className={`h-px bg-movrr-success/40 lg:hidden ${item.accentWidth}`}
-                  />
                   <span className="text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-movrr-success-soft/55">
                     {item.label}
                   </span>

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import {
   VerifiedIcon,
-  BroadcastIcon,
+  OptInIcon,
   UrbanIcon,
 } from "@/components/icons/MovrrIcons";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider"; import type { BrandsCopy } from "@/locales/types";
@@ -11,7 +11,7 @@ import { usePageCopy } from "@/components/i18n/PageCopyProvider"; import type { 
 
 export function BrandsReach() {
   const copy = usePageCopy<BrandsCopy>().reach;
-  const reach = copy.items.map((item, index) => ({ ...item, icon: [UrbanIcon, VerifiedIcon, BroadcastIcon][index] }));
+  const reach = copy.items.map((item, index) => ({ ...item, icon: [UrbanIcon, VerifiedIcon, OptInIcon][index] }));
   return (
     <section className="border-b border-movrr-border-soft bg-movrr-bg-canvas py-32 lg:py-44">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">

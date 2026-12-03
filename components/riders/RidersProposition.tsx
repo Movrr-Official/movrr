@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import {
   VerifiedIcon,
   PrivacyIcon,
-  SafeIcon,
+  OptInIcon,
 } from "@/components/icons/MovrrIcons";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
 import type { RidersCopy } from "@/locales/types";
@@ -14,7 +14,7 @@ export function RidersProposition() {
   const copy = usePageCopy<RidersCopy>().proposition;
   const props = copy.items.map((item, index) => ({
     ...item,
-    icon: [VerifiedIcon, SafeIcon, PrivacyIcon][index],
+    icon: [VerifiedIcon, OptInIcon, PrivacyIcon][index],
   }));
   return (
     <section className="border-b border-movrr-border-soft bg-movrr-bg-canvas">
@@ -61,7 +61,7 @@ export function RidersProposition() {
                 {index % 2 === 1 && (
                   <div className="flex h-36 w-36 shrink-0 items-center justify-center rounded-3xl bg-movrr-success/8 lg:h-44 lg:w-44">
                     <prop.icon
-                      className="h-14 w-14 text-movrr-success-strong/60"
+                      className="h-18 w-18 text-movrr-success-strong/90 lg:h-22 lg:w-22"
                       strokeWidth={1.25}
                     />
                   </div>
@@ -84,7 +84,7 @@ export function RidersProposition() {
                 {index % 2 === 0 && (
                   <div className="flex h-36 w-36 shrink-0 items-center justify-center rounded-3xl bg-movrr-success/8 lg:h-44 lg:w-44">
                     <prop.icon
-                      className="h-14 w-14 text-movrr-success-strong/60"
+                      className="h-18 w-18 text-movrr-success-strong/90 lg:h-22 lg:w-22"
                       strokeWidth={1.25}
                     />
                   </div>

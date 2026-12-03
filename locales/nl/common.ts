@@ -230,7 +230,7 @@ export const nl: Dictionary = {
       careers: {
         title: "Werken bij",
         description:
-          "Werk mee aan een platform dat fietsen in de stad meer waard maakt. Bekijk onze vacatures.",
+          "Lees meer over werken bij MOVRR en stuur ons een open sollicitatie.",
       },
       contact: {
         title: "Contact",
@@ -1324,7 +1324,7 @@ export const nl: Dictionary = {
         titleLine1: "Bouw mee aan",
         titleLine2: "de stad op de fiets.",
         description:
-          "MOVRR staat aan het begin. Wat we nu kiezen, bepaalt wat het platform straks kan. Daarom zoeken we mensen die verder kijken dan de volgende release.",
+          "MOVRR staat aan het begin. Wat we nu kiezen, bepaalt wat het platform straks kan. Ontdek hoe we werken en wat ons drijft.",
       },
       valuesLabel: "Hoe we werken",
       values: [
@@ -1346,40 +1346,16 @@ export const nl: Dictionary = {
       ],
       rolesTitle: "Openstaande vacatures",
       positionsOpen: "vacatures open",
+      noOpenRoles: "Op dit moment hebben we geen openstaande vacatures.",
       roles: [
-        {
-          department: "Engineering",
-          title: "Senior Full-Stack Engineer",
-          location: "Rotterdam / op afstand",
-          type: "Fulltime",
-        },
-        {
-          department: "Engineering",
-          title: "Mobile Engineer (React Native)",
-          location: "Rotterdam / op afstand",
-          type: "Fulltime",
-        },
-        {
-          department: "Product",
-          title: "Product Designer",
-          location: "Rotterdam / op afstand",
-          type: "Fulltime",
-        },
-        {
-          department: "Operations",
-          title: "Community Lead Fietsers",
-          location: "Rotterdam",
-          type: "Fulltime",
-        },
-        {
-          department: "Growth",
-          title: "Manager Merkpartnerschappen",
-          location: "Rotterdam / Amsterdam",
-          type: "Fulltime",
-        },
+        { department: "Engineering", title: "Senior Full-Stack Engineer", location: "Rotterdam / op afstand", type: "Fulltime" },
+        { department: "Engineering", title: "Mobile Engineer (React Native)", location: "Rotterdam / op afstand", type: "Fulltime" },
+        { department: "Product", title: "Product Designer", location: "Rotterdam / op afstand", type: "Fulltime" },
+        { department: "Operations", title: "Community Lead Fietsers", location: "Rotterdam", type: "Fulltime" },
+        { department: "Growth", title: "Manager Merkpartnerschappen", location: "Rotterdam / Amsterdam", type: "Fulltime" },
       ],
-      openApplication: "Staat jouw rol er niet bij?",
-      openApplicationCta: "Stuur een open sollicitatie",
+      openApplication: "Wil je toch graag bij MOVRR werken?",
+      openApplicationCta: "Stuur een open sollicitatie naar careers@movrr.nl.",
     },
     contact: {
       header: {
@@ -1574,7 +1550,7 @@ export const nl: Dictionary = {
         {
           id: "02",
           category: "Bedrijf",
-          description: "Het team, verhaal en vacatures",
+          description: "Het team, verhaal en werken bij MOVRR",
           primary: true,
           links: [
             { label: "Over ons", href: "/about" },

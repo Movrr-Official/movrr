@@ -5,10 +5,12 @@ import { ArrowRight } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
 import type { CareersCopy } from "@/locales/types";
 
+// Set to true only after the listed roles have been reviewed and are actually open.
+const SHOW_OPEN_ROLES = false;
 
 export function CareersRoles() {
   const copy = usePageCopy<CareersCopy>();
-  const roles = copy.roles;
+  const roles = SHOW_OPEN_ROLES ? copy.roles : [];
   return (
     <section className="border-b border-movrr-border-soft bg-movrr-bg-soft py-32 lg:py-44">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
@@ -30,16 +32,16 @@ export function CareersRoles() {
             transition={{ delay: 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="text-sm text-movrr-text-brand/75"
           >
-            {roles.length} {copy.positionsOpen}
+            {roles.length > 0 ? `${roles.length} ${copy.positionsOpen}` : copy.noOpenRoles}
           </motion.p>
         </div>
 
         {/* Role rows — clean list, no cards */}
-        <div className="divide-y divide-movrr-border-soft border-y border-movrr-border-soft">
+        {roles.length > 0 && <div className="divide-y divide-movrr-border-soft border-y border-movrr-border-soft">
           {roles.map((role, index) => (
             <motion.a
               key={index}
-              href="mailto:hello@movrr.nl"
+              href="mailto:careers@movrr.nl"
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -62,7 +64,7 @@ export function CareersRoles() {
               <ArrowRight className="hidden h-4 w-4 text-movrr-text-brand/25 transition-all duration-200 group-hover:translate-x-1 group-hover:text-movrr-text-brand/60 lg:block" />
             </motion.a>
           ))}
-        </div>
+        </div>}
 
         {/* Don't see your role */}
         <motion.p
@@ -74,7 +76,7 @@ export function CareersRoles() {
         >
           {copy.openApplication}{" "}
           <a
-            href="mailto:hello@movrr.nl"
+            href="mailto:careers@movrr.nl"
             className="text-movrr-text-brand underline underline-offset-2 transition-opacity duration-150 hover:opacity-75"
           >
             {copy.openApplicationCta}

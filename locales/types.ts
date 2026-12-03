@@ -287,6 +287,7 @@ export interface CareersCopy {
   values: Array<{ title: string; description: string }>;
   rolesTitle: string;
   positionsOpen: string;
+  noOpenRoles: string;
   roles: Array<{
     department: string;
     title: string;

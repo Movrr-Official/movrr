@@ -230,7 +230,7 @@ export const en = {
       careers: {
         title: "Careers",
         description:
-          "Join the team building the platform cities move on. Open roles at MOVRR.",
+          "Learn about working at MOVRR and get in touch about future opportunities.",
       },
       contact: {
         title: "Contact",
@@ -768,7 +768,7 @@ export const en = {
         titleLine1: "We're building the platform",
         titleLine2: "cities move on.",
         description:
-          "MOVRR is early. The decisions made now shape what MOVRR becomes. We're looking for people who take the long view.",
+          "MOVRR is early. The decisions made now shape what MOVRR becomes. Learn about how we work and stay in touch for future opportunities.",
       },
       valuesLabel: "How we work",
       values: [
@@ -790,6 +790,7 @@ export const en = {
       ],
       rolesTitle: "Open roles",
       positionsOpen: "positions open",
+      noOpenRoles: "There are currently no open roles at MOVRR.",
       roles: [
         { department: "Engineering", title: "Senior Full-Stack Engineer", location: "Rotterdam / Remote", type: "Full-time" },
         { department: "Engineering", title: "Mobile Engineer (React Native)", location: "Rotterdam / Remote", type: "Full-time" },
@@ -797,8 +798,8 @@ export const en = {
         { department: "Operations", title: "Rider Community Lead", location: "Rotterdam", type: "Full-time" },
         { department: "Growth", title: "Brand Partnerships Manager", location: "Rotterdam / Amsterdam", type: "Full-time" },
       ],
-      openApplication: "Don't see what you're looking for?",
-      openApplicationCta: "Send us a note anyway.",
+      openApplication: "Interested in future opportunities?",
+      openApplicationCta: "Email careers@movrr.nl.",
     },
     contact: {
       header: {
@@ -880,7 +881,7 @@ export const en = {
       description: "All pages on movrr.nl",
       sections: [
         { id: "01", category: "Platform", description: "How MOVRR works and who it's for", primary: true, links: [{ label: "How it works", href: "/how-it-works" }, { label: "Rewards", href: "/rewards" }, { label: "Brands", href: "/brands" }, { label: "Riders", href: "/riders" }] },
-        { id: "02", category: "Company", description: "The team, story, and open roles", primary: true, links: [{ label: "About", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Press & Media", href: "/press" }, { label: "Partners", href: "/partners" }, { label: "Journal", href: "/blog" }] },
+        { id: "02", category: "Company", description: "The team, story, and careers", primary: true, links: [{ label: "About", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Press & Media", href: "/press" }, { label: "Partners", href: "/partners" }, { label: "Journal", href: "/blog" }] },
         { id: "03", category: "Support", description: "Help and ways to get in touch", primary: false, links: [{ label: "Help centre", href: "/help" }, { label: "Contact", href: "/contact" }] },
         { id: "04", category: "Legal", description: "Policies, terms, and your rights", primary: false, links: [{ label: "Privacy Policy", href: "/privacy" }, { label: "Terms of Service", href: "/terms" }, { label: "Cookie Policy", href: "/cookies" }, { label: "Accessibility", href: "/accessibility" }] },
       ],

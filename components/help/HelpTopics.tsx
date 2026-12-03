@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
 import type { HelpCopy } from "@/locales/types";
 import { SectionNavigation } from "@/components/navigation/SectionNavigation";
@@ -35,16 +34,15 @@ function Accordion({
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={id}
-        className="flex w-full items-start justify-between gap-6 py-6 text-left transition-opacity duration-150 hover:opacity-70"
+        className="flex w-full cursor-pointer items-start justify-between gap-6 py-6 text-left transition-opacity duration-150 hover:opacity-70"
       >
         <span className="text-sm font-medium text-movrr-text-brand">
           {faq.q}
         </span>
-        {open ? (
-          <Minus className="mt-0.5 h-3.5 w-3.5 shrink-0 text-movrr-text-brand/40" />
-        ) : (
-          <Plus className="mt-0.5 h-3.5 w-3.5 shrink-0 text-movrr-text-brand/40" />
-        )}
+        <span aria-hidden="true" className="relative h-6 w-6 shrink-0 text-movrr-text-brand">
+          <span className="absolute left-0 top-1/2 h-px w-full bg-current" />
+          <span className={`absolute left-1/2 top-0 h-full w-px bg-current transition-transform duration-300 ${open ? "rotate-90" : ""}`} />
+        </span>
       </button>
       <motion.div
         id={id}
@@ -54,7 +52,7 @@ function Accordion({
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className="overflow-hidden"
       >
-        <p className="pb-6 pr-8 text-sm leading-relaxed text-movrr-text-brand/50">
+        <p className="pb-6 pr-8 text-sm leading-relaxed text-movrr-text-brand/85">
           {faq.a}
         </p>
       </motion.div>

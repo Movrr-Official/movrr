@@ -750,8 +750,11 @@ export const en = {
         { id: "earning-rewards", category: "Earning rewards", faqs: [
           { q: "How are rewards calculated?", a: "Rewards are earned per verified kilometre. The base rate applies to eligible movement. Sponsored campaigns and community rides can pay an elevated rate." },
           { q: "What counts as a verified kilometre?", a: "Movement is verified through the MOVRR app. Rides must meet speed and duration thresholds. Stationary time and trips outside eligible zones do not count." },
-          { q: "When do rewards hit my account?", a: "Pending rewards appear after each ride. Once a campaign closes, rewards are confirmed for redemption, usually within 24–72 hours." },
-          { q: "Is there a minimum to cash out?", a: "Yes. The minimum redemption threshold is €5.00. Smaller balances accumulate until the threshold is reached." },
+          { q: "When will my ride rewards be confirmed?", a: "After a ride, the app shows its verification and reward status. Some rides may need further review before a reward can be confirmed." },
+          { q: "How can I use my MOVRR Points?", a: "Available rewards and their terms are shown in the app when redemption is available. If you have a question about an existing redemption, contact support@movrr.nl." },
+          { q: "Why is my ride pending or under review?", a: "MOVRR checks ride information before confirming a reward. Some rides need additional verification. Check your ride summary for its status, or contact support@movrr.nl if you need help." },
+          { q: "What if I lose connection during a ride?", a: "The app can keep ride information on your device while you are offline and sync it when a connection returns. Keep the app installed and check your ride status after reconnecting." },
+          { q: "How do I report a problem with a ride or points?", a: "Contact support@movrr.nl and describe what happened. Include the relevant ride or transaction details so the team can investigate." },
         ] },
         { id: "community-rides", category: "Community rides", faqs: [
           { q: "What are community rides?", a: "Community rides are group routes organised by approved MOVRR riders. They use the same verification rules and can carry elevated campaign rates." },
@@ -766,6 +769,14 @@ export const en = {
         { id: "for-brands", category: "For brands", faqs: [
           { q: "How does MOVRR work for brands?", a: "Brands fund campaigns tied to routes, zones, or behaviours and pay for verified engagement rather than estimated impressions." },
           { q: "What reporting do brands receive?", a: "Campaign dashboards show verified reach, route coverage, and engagement by zone in real time and after the campaign." },
+          { q: "How can my brand discuss a campaign?", a: "Contact hello@movrr.nl with your goals and the cities you are interested in. The MOVRR team can discuss the available options with you." },
+          { q: "How do team members get dashboard access?", a: "Organisation access is managed through invitations and permissions. Contact your organisation administrator or the MOVRR team if you need access." },
+        ] },
+        { id: "for-partners", category: "For partners", faqs: [
+          { q: "How can my business become a MOVRR partner?", a: "Email partners@movrr.nl and tell us about your business and how you would like to work with MOVRR. Our team can discuss the next steps." },
+          { q: "What kinds of partnerships does MOVRR support?", a: "MOVRR explores partnerships with businesses and organisations connected to mobility, rewards and urban communities. Availability and arrangements depend on the opportunity." },
+          { q: "How do I get access to the partner dashboard?", a: "Dashboard access depends on your organisation and onboarding. If you are an existing partner, contact your organisation administrator or email partners@movrr.nl." },
+          { q: "Who can help with an existing partner reward?", a: "Email partners@movrr.nl with the relevant details. Avoid including customer payment information or other sensitive details in your message." },
         ] },
       ],
     },

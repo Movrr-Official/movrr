@@ -1264,12 +1264,24 @@ export const nl: Dictionary = {
               a: "De MOVRR-app controleert of je rit voldoet aan de voorwaarden voor snelheid, duur en gebied. Stilstand en kilometers buiten actieve zones tellen niet mee.",
             },
             {
-              q: "Wanneer zie ik mijn MOVRR Points?",
-              a: "Na je rit verschijnen de punten eerst als ‘in behandeling’. Meestal zijn ze binnen 24 tot 72 uur definitief.",
+              q: "Wanneer zijn mijn punten definitief?",
+              a: "Na je rit zie je in de app de status van de verificatie en je beloning. Sommige ritten hebben extra controle nodig voordat een beloning kan worden bevestigd.",
             },
             {
-              q: "Geldt er een minimumbedrag voor inwisselen?",
-              a: "Ja. Je kunt je saldo inwisselen vanaf € 5,00. Een lager saldo blijft gewoon staan tot je de grens bereikt.",
+              q: "Waar kan ik mijn MOVRR Points voor gebruiken?",
+              a: "Zodra inwisselen beschikbaar is, zie je in de app welke beloningen je kunt kiezen en welke voorwaarden gelden. Heb je een vraag over een bestaande verzilvering? Mail dan support@movrr.nl.",
+            },
+            {
+              q: "Waarom is mijn rit nog in behandeling of in controle?",
+              a: "MOVRR controleert je ritgegevens voordat een beloning wordt bevestigd. Soms is extra verificatie nodig. Bekijk de status in je ritoverzicht of mail support@movrr.nl als je hulp nodig hebt.",
+            },
+            {
+              q: "Wat gebeurt er als ik onderweg mijn verbinding verlies?",
+              a: "De app kan ritgegevens op je telefoon bewaren wanneer je offline bent en synchroniseren zodra je weer verbinding hebt. Laat de app op je telefoon staan en controleer daarna de status van je rit.",
+            },
+            {
+              q: "Hoe meld ik een probleem met een rit of mijn punten?",
+              a: "Mail support@movrr.nl en vertel wat er is gebeurd. Vermeld om welke rit of transactie het gaat, zodat we je vraag kunnen onderzoeken.",
             },
           ],
         },
@@ -1320,6 +1332,36 @@ export const nl: Dictionary = {
             {
               q: "Welke resultaten krijgen merken te zien?",
               a: "Het campagnedashboard toont gereden kilometers, dekking per zone, deelname en onderbouwd bereik tijdens en na de campagne.",
+            },
+            {
+              q: "Hoe bespreek ik een campagne voor mijn merk?",
+              a: "Mail hello@movrr.nl en vertel wat je wilt bereiken en in welke steden je actief wilt zijn. We bespreken graag de mogelijkheden.",
+            },
+            {
+              q: "Hoe krijgen collega's toegang tot het dashboard?",
+              a: "Toegang voor je organisatie wordt geregeld met uitnodigingen en rechten. Vraag je organisatiebeheerder of neem contact op met MOVRR als je toegang nodig hebt.",
+            },
+          ],
+        },
+        {
+          id: "voor-partners",
+          category: "Voor partners",
+          faqs: [
+            {
+              q: "Hoe wordt mijn bedrijf partner van MOVRR?",
+              a: "Mail partners@movrr.nl en vertel ons over je bedrijf en hoe je met MOVRR wilt samenwerken. We bespreken graag de volgende stappen.",
+            },
+            {
+              q: "Met wat voor partners werkt MOVRR samen?",
+              a: "MOVRR verkent samenwerkingen met bedrijven en organisaties op het gebied van mobiliteit, beloningen en het leven in de stad. De mogelijkheden en afspraken verschillen per samenwerking.",
+            },
+            {
+              q: "Hoe krijg ik toegang tot het partnerdashboard?",
+              a: "Toegang hangt af van je organisatie en de inrichting van je samenwerking. Ben je al partner? Vraag je organisatiebeheerder of mail partners@movrr.nl.",
+            },
+            {
+              q: "Bij wie kan ik terecht met een vraag over een bestaande partnerbeloning?",
+              a: "Mail partners@movrr.nl met de informatie die nodig is om je vraag te beantwoorden. Stuur geen betaalgegevens van klanten of andere gevoelige gegevens mee.",
             },
           ],
         },

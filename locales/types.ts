@@ -46,6 +46,7 @@ export interface CommonDictionary {
     closeMenu: string;
   };
   footer: {
+    backToTop: string;
     ctaTitle: string;
     ctaBody: string;
     startEarning: string;

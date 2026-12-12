@@ -48,6 +48,7 @@ export const en = {
       closeMenu: "Close navigation menu",
     },
     footer: {
+      backToTop: "Back to top",
       ctaTitle: "Ready to move with MOVRR?",
       ctaBody: "The streets are waiting.",
       startEarning: "Start earning",

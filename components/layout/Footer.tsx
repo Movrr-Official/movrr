@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Instagram, Linkedin, ArrowRight } from "lucide-react";
+import { Instagram, Linkedin, ArrowRight, ArrowUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
@@ -11,6 +11,7 @@ import { withLocalePath } from "@/lib/i18n/routing";
 import { ViewSelector } from "@/app/features/machine-view/components/ViewSelector";
 import { TikTokIcon } from "@/components/icons/MovrrIcons";
 import { FooterRide } from "@/components/layout/FooterRide";
+import scrollStyles from "@/components/ui/scroll-cue.module.css";
 
 interface FooterProps {
   cta?: boolean; // Whether to show the CTA strip
@@ -180,6 +181,16 @@ export function Footer({ cta = true }: FooterProps) {
               </ul>
             </nav>
           ))}
+        </div>
+
+        <div className="flex justify-end">
+          <a
+            href="#page-top"
+            aria-label={copy.footer.backToTop}
+            className={`${scrollStyles.cue} ${scrollStyles.outline}`}
+          >
+            <ArrowUp size={18} aria-hidden="true" />
+          </a>
         </div>
 
         <FooterRide />

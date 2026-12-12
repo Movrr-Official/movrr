@@ -1,0 +1,47 @@
+.cue {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 0.875rem;
+  background: color-mix(in srgb, var(--movrr-bg-primary) 76%, transparent);
+  color: var(--movrr-text-inverse);
+  backdrop-filter: blur(8px);
+  transition: background-color 200ms;
+}
+
+.cue:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.cue:is(:hover, :focus-visible) {
+  background: var(--movrr-bg-primary);
+}
+
+.outline {
+  --cue-arrow-shift: -3px;
+  border: 1px solid color-mix(in srgb, var(--movrr-text-inverse) 40%, transparent);
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.outline:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--movrr-text-inverse) 10%, transparent);
+}
+
+@media (width >= 64rem) {
+  .cue {
+    width: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cue svg {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cue:is(:hover, :focus-visible) svg {
+    transform: translateY(var(--cue-arrow-shift, 3px));
+  }
+}

@@ -164,7 +164,7 @@ export function MachineViewPage({
 
           <pre
             id="markdown-document"
-            className="m-0 overflow-x-auto whitespace-pre-wrap break-words px-4 py-5 font-mono text-[0.78rem] leading-6 text-[#c8d2ce] selection:bg-[#72e09a] selection:text-[#07110b] sm:px-5 sm:text-[0.84rem] sm:leading-7"
+            className="m-0 overflow-x-auto whitespace-pre-wrap break-words px-4 py-5 font-mono text-[0.78rem] leading-6 text-[#c8d2ce] sm:px-5 sm:text-[0.84rem] sm:leading-7"
             dangerouslySetInnerHTML={{ __html: tintedMarkdown }}
           />
         </section>

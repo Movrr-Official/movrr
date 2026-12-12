@@ -1,0 +1,46 @@
+.entrance {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entrance {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    overflow: hidden;
+    place-items: center;
+    background: var(--movrr-bg-primary);
+    animation: open 950ms cubic-bezier(0.65, 0, 0.3, 1) both;
+  }
+
+  .mark {
+    width: clamp(7rem, 13vw, 11rem);
+    height: auto;
+    animation: mark 705ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :global(body:focus-within) .entrance,
+  :global(body:has(:target)) .entrance {
+    visibility: hidden !important;
+  }
+}
+
+@keyframes open {
+  0%, 28% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-12%);
+    visibility: hidden;
+  }
+}
+
+@keyframes mark {
+  0% { opacity: 0; transform: translateY(10px) scale(0.9); }
+  31%, 57% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-10px) scale(1.05); }
+}

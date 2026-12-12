@@ -19,20 +19,20 @@
   }
 
   .line {
-    animation: rise 850ms cubic-bezier(0.22, 1, 0.36, 1) 85ms both;
+    animation: rise 850ms cubic-bezier(0.22, 1, 0.36, 1) calc(85ms + var(--hero-reveal-delay, 0ms)) both;
   }
 
   .lineMask + .lineMask .line {
-    animation-delay: 165ms;
+    animation-delay: calc(165ms + var(--hero-reveal-delay, 0ms));
   }
 
   .description,
   .actions {
-    animation: settle 650ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+    animation: settle 650ms cubic-bezier(0.22, 1, 0.36, 1) calc(240ms + var(--hero-reveal-delay, 0ms)) both;
   }
 
   .actions {
-    animation-delay: 330ms;
+    animation-delay: calc(330ms + var(--hero-reveal-delay, 0ms));
   }
 
   .actions:focus-within {

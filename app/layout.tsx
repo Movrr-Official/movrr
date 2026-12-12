@@ -11,6 +11,8 @@ import Script from "next/script";
 import { legacySignupRedirectScript } from "@/lib/waitlist/legacy-signup-redirect";
 import { ReducedMotionProvider } from "@/components/motion/ReducedMotionProvider";
 import { MarketingPageTransition } from "@/components/motion/MarketingPageTransition";
+import { SiteEntrance } from "@/components/motion/SiteEntrance";
+import { stripLocalePrefix } from "@/lib/i18n/routing";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { buildStructuredData } from "@/lib/seo/structured-data";
 import {
@@ -135,6 +137,8 @@ export default async function RootLayout({
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: legacySignupRedirectScript() }}
         />
+        <div id="page-top" tabIndex={-1} />
+        {stripLocalePrefix(pathname) === "/" && <SiteEntrance />}
         <JsonLd data={structuredData} />
         <ReducedMotionProvider>{children}</ReducedMotionProvider>
         <MarketingPageTransition />

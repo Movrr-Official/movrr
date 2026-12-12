@@ -48,6 +48,7 @@ export const nl: Dictionary = {
       closeMenu: "Navigatiemenu sluiten",
     },
     footer: {
+      backToTop: "Terug naar boven",
       ctaTitle: "Laat elke rit meetellen.",
       ctaBody: "Voor fietsers, merken en de stad.",
       startEarning: "Download de app",

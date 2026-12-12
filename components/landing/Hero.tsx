@@ -9,6 +9,7 @@ import type { HomeCopy } from "@/locales/types";
 import type { Locale } from "@/lib/i18n/config";
 import { withLocalePath } from "@/lib/i18n/routing";
 import styles from "./hero.module.css";
+import scrollStyles from "@/components/ui/scroll-cue.module.css";
 
 export function Hero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Locale }) {
   const imageOptions = {
@@ -95,7 +96,7 @@ export function Hero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Locale 
         </div>
       </div>
 
-      <a className={styles.scrollNudge} href="#movement-benefits" aria-label={copy.scrollNudge}>
+      <a className={`${styles.scrollNudge} ${scrollStyles.cue}`} href="#movement-benefits" aria-label={copy.scrollNudge}>
         <ArrowDown size={18} aria-hidden="true" />
       </a>
     </section>

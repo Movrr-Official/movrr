@@ -257,11 +257,6 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
-
-  ::selection {
-    background: var(--movrr-success-soft);
-    color: var(--movrr-green-dark);
-  }
 }
 
 @utility movrr-shell {

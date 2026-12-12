@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import type { Locale } from "@/lib/i18n/config";
 import { withLocalePath } from "@/lib/i18n/routing";
 import type { AppShowcaseCopy } from "@/lib/app-showcase/copy";
+import { CTAReveal, HeroHeadline } from "@/components/motion/MarketingMotion";
 import { StoreBadges } from "./StoreBadges";
 import styles from "./app-showcase.module.css";
 
@@ -59,16 +60,12 @@ export function AppShowcase({
         <section className={styles.hero} aria-labelledby="app-title">
           <div className={`movrr-shell ${styles.heroLayout}`}>
             <div className={styles.heroCopy}>
-              <h1 id="app-title">
-                {c.title[0]}
-                <br />
-                <span>{c.title[1]}</span>
-              </h1>
+              <HeroHeadline id="app-title" secondClassName="text-movrr-success-soft" first={c.title[0]} second={c.title[1]} />
               <p className={styles.intro}>{c.intro}</p>
               <div className={styles.actions}>
                 <StoreBadges copy={c.download} />
                 <a className={styles.secondary} href="#ride-map">
-                  {c.secondary}
+                  <CTAReveal>{c.secondary}</CTAReveal>
                   <ArrowDown aria-hidden="true" size={16} />
                 </a>
               </div>

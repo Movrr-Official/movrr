@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { MenuToggle } from "@/components/layout/MenuToggle";
@@ -192,7 +193,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
                 asChild
               >
                 <Link href={withLocalePath(locale, "/app")}>
-                  {copy.navigation.getStarted}
+                  <CTAReveal>{copy.navigation.getStarted}</CTAReveal>
                 </Link>
               </Button>
             </div>
@@ -285,7 +286,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="ml-auto inline-flex items-center rounded-full border border-movrr-text-inverse/20 px-5 py-2.5 text-sm font-semibold text-movrr-text-inverse transition-colors duration-150 hover:bg-movrr-text-inverse/10"
                 >
-                  {copy.navigation.getStarted}
+                  <CTAReveal>{copy.navigation.getStarted}</CTAReveal>
                 </Link>
               </motion.div>
             </div>

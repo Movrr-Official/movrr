@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { CTAReveal, HeroHeadline } from "@/components/motion/MarketingMotion";
 import { ArrowRight } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
 import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
@@ -15,16 +16,12 @@ export function HowItWorksHero() {
     <section className="border-b border-movrr-text-inverse/10 bg-movrr-bg-primary pb-0 pt-44 lg:pt-56">
       {/* Heading block */}
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <motion.h1
-          initial={{ opacity: 1, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        <HeroHeadline
           className="text-[clamp(3rem,8vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-movrr-text-inverse"
-        >
-          {copy.titleLine1}
-          <br />
-          <span className="text-movrr-text-inverse/45">{copy.titleLine2}</span>
-        </motion.h1>
+          first={copy.titleLine1}
+          second={copy.titleLine2}
+          secondClassName="text-movrr-text-inverse/45"
+        />
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -53,7 +50,7 @@ export function HowItWorksHero() {
               {copy.riders}
             </p>
             <span className="text-lg font-semibold tracking-[-0.02em] text-movrr-text-inverse">
-              {copy.forRiders}
+              <CTAReveal>{copy.forRiders}</CTAReveal>
             </span>
           </div>
           <ArrowRight className="h-5 w-5 text-movrr-text-inverse/25 transition-all duration-300 group-hover:translate-x-1 group-hover:text-movrr-text-inverse/60" />
@@ -69,7 +66,7 @@ export function HowItWorksHero() {
               {copy.brands}
             </p>
             <span className="text-lg font-semibold tracking-[-0.02em] text-movrr-text-inverse">
-              {copy.forBrands}
+              <CTAReveal>{copy.forBrands}</CTAReveal>
             </span>
           </div>
           <ArrowRight className="h-5 w-5 text-movrr-text-inverse/25 transition-all duration-300 group-hover:translate-x-1 group-hover:text-movrr-text-inverse/60" />

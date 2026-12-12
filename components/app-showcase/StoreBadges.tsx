@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { AppShowcaseCopy } from "@/lib/app-showcase/copy";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import styles from "./app-showcase.module.css";
 
 const stores = [
@@ -33,7 +34,7 @@ export function StoreBadges({ copy }: { copy: AppShowcaseCopy["download"] }) {
           <span className={`${styles.storeMark} ${store.iconStyle}`}>
             <Image src={store.icon} alt="" width={18} height={18} unoptimized />
           </span>
-          <span>{store.name}</span>
+          <CTAReveal>{store.name}</CTAReveal>
           <ArrowUpRight className={styles.storeArrow} size={16} aria-hidden="true" />
         </a>
       ))}

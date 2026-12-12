@@ -283,6 +283,7 @@ export const nl: Dictionary = {
         titleLine2: "telt.",
         description:
           "Fiets door de stad en verdien met elke kilometer. Merken bereiken mensen waar ze echt onderweg zijn.",
+        scrollNudge: "Scroll naar de voordelen",
         riderCta: "Download de app",
         brandCta: "Bekijk de mogelijkheden",
       },

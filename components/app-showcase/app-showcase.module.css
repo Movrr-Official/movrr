@@ -76,9 +76,6 @@
   letter-spacing: -0.055em;
   font-weight: 600;
 }
-.hero h1 span {
-  color: var(--movrr-success-soft);
-}
 .hero .intro {
   max-width: 29rem;
   margin-top: 32px;

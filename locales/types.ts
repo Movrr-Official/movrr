@@ -155,6 +155,7 @@ export interface HomeCopy {
     titleLine1: string;
     titleLine2: string;
     description: string;
+    scrollNudge: string;
     riderCta: string;
     brandCta: string;
   };

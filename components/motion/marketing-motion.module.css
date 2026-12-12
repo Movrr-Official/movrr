@@ -1,0 +1,79 @@
+.lineMask,
+.line {
+  display: block;
+}
+
+.label {
+  display: inline-grid;
+  min-inline-size: 0;
+  vertical-align: middle;
+}
+
+.label > [aria-hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lineMask {
+    clip-path: inset(-0.15em -100vw);
+  }
+
+  .line {
+    animation: rise 850ms cubic-bezier(0.22, 1, 0.36, 1) 85ms both;
+  }
+
+  .lineMask + .lineMask .line {
+    animation-delay: 165ms;
+  }
+
+  .description,
+  .actions {
+    animation: settle 650ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+  }
+
+  .actions {
+    animation-delay: 330ms;
+  }
+
+  .actions:focus-within {
+    animation: none;
+  }
+
+  .label {
+    clip-path: inset(-0.125em -0.15em);
+  }
+
+  .label > span {
+    grid-area: 1 / 1;
+    transform: translateY(var(--cta-label-offset, 0%));
+    transition: transform 390ms cubic-bezier(0.25, 0.7, 0.3, 1);
+  }
+
+  .label > [aria-hidden] {
+    display: block;
+    user-select: none;
+    transform: translateY(var(--cta-copy-offset, 120%));
+  }
+
+  :is(a[href], button:enabled):focus-visible .label {
+    --cta-label-offset: -120%;
+    --cta-copy-offset: 0%;
+  }
+
+  @media (hover: hover) {
+    :is(a[href], button:enabled):hover .label {
+      --cta-label-offset: -120%;
+      --cta-copy-offset: 0%;
+    }
+  }
+}
+
+@keyframes rise {
+  from { transform: translateY(calc(100% + 0.2em)); }
+  to { transform: translateY(0); }
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

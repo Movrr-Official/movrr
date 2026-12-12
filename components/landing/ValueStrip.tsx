@@ -18,7 +18,7 @@ export function ValueStrip({ copy }: { copy: HomeCopy["valueStrip"] }) {
     <section className="border-b border-movrr-text-inverse/10 bg-movrr-bg-primary py-32 lg:py-44">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         {/* Section header */}
-        <div className="mb-20 grid gap-12 lg:mb-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
+        <div id="movement-benefits" tabIndex={-1} className="mb-20 grid scroll-mt-28 gap-12 lg:mb-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

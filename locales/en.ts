@@ -283,6 +283,7 @@ export const en = {
         titleLine2: "rewarded.",
         description:
           "Ride the city. Earn with every kilometre. For brands, it's reach that actually moves people.",
+        scrollNudge: "Scroll to the benefits",
         riderCta: "Get the app",
         brandCta: "Advertise with MOVRR",
       },

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { CTAReveal, HeroHeadline } from "@/components/motion/MarketingMotion";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
@@ -19,22 +20,12 @@ export function RidersHero() {
         {/* Text column */}
         <div className="flex flex-col justify-between px-6 pb-10 pt-36 md:pb-20 md:pt-44 lg:px-12 lg:pb-16 lg:pt-52">
           <div>
-            <motion.h1
-              initial={{ opacity: 1, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: 0.1,
-                duration: 0.8,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+            <HeroHeadline
               className="text-[clamp(3rem,6vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-movrr-text-inverse"
-            >
-              {copy.titleLine1}
-              <br />
-              <span className="text-movrr-text-inverse/45">
-                {copy.titleLine2}
-              </span>
-            </motion.h1>
+              first={copy.titleLine1}
+              second={copy.titleLine2}
+              secondClassName="text-movrr-text-inverse/45"
+            />
           </div>
 
           <motion.div
@@ -55,14 +46,14 @@ export function RidersHero() {
                 href={withLocalePath(locale, "/app")}
                 className="group inline-flex h-12 items-center gap-2.5 rounded-xl border border-movrr-text-inverse/30 bg-movrr-bg-glass px-7 text-sm font-semibold text-movrr-text-brand transition-colors duration-200 hover:bg-movrr-bg-elevated"
               >
-                {copy.primary}
+                <CTAReveal>{copy.primary}</CTAReveal>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
               </Link>
               <Link
                 href={withLocalePath(locale, "/rewards")}
                 className="inline-flex h-12 items-center rounded-xl border border-movrr-text-inverse/15 bg-transparent px-7 text-sm font-medium text-movrr-text-inverse/75 transition-colors duration-200 hover:bg-movrr-text-inverse/8 hover:text-movrr-text-inverse"
               >
-                {copy.secondary}
+                <CTAReveal>{copy.secondary}</CTAReveal>
               </Link>
             </div>
           </motion.div>

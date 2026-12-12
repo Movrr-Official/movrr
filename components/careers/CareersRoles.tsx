@@ -1,5 +1,6 @@
 "use client";
 
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
@@ -56,7 +57,7 @@ export function CareersRoles() {
                 {role.department}
               </p>
               <h3 className="text-base font-semibold tracking-[-0.01em] text-movrr-text-brand">
-                {role.title}
+                <CTAReveal>{role.title}</CTAReveal>
               </h3>
               <p className="text-sm text-movrr-text-brand/75">
                 {role.location}

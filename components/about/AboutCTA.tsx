@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
@@ -53,7 +54,7 @@ export function AboutCTA() {
                     {link.audience}
                   </p>
                   <span className="text-lg font-semibold tracking-[-0.02em] text-movrr-text-inverse">
-                    {link.label}
+                    <CTAReveal>{link.label}</CTAReveal>
                   </span>
                 </div>
                 <div className="flex items-center gap-4">

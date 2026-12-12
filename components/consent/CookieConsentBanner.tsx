@@ -1,5 +1,6 @@
 "use client";
 
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
@@ -61,7 +62,7 @@ export function CookieConsentBanner({
                   onClick={onAcceptAll}
                   className={`w-full rounded-xl bg-movrr-bg-primary px-2 text-[0.8rem] font-semibold text-movrr-text-inverse transition-opacity duration-150 hover:opacity-85 ${isHome ? "min-h-11" : "py-2.5"}`}
                 >
-                  {copy.consent.acceptAll}
+                  <CTAReveal>{copy.consent.acceptAll}</CTAReveal>
                 </button>
                 <button
                   onClick={onRejectAll}

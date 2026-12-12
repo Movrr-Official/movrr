@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
 import { Instagram, Linkedin, ArrowRight, ArrowUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -106,7 +107,7 @@ export function Footer({ cta = true }: FooterProps) {
                   asChild
                 >
                   <Link href={withLocalePath(locale, "/app")}>
-                    {copy.footer.startEarning}
+                    <CTAReveal>{copy.footer.startEarning}</CTAReveal>
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
                   </Link>
                 </Button>
@@ -116,7 +117,7 @@ export function Footer({ cta = true }: FooterProps) {
                   asChild
                 >
                   <Link href={withLocalePath(locale, "/contact")}>
-                    {copy.footer.talkToSales}
+                    <CTAReveal>{copy.footer.talkToSales}</CTAReveal>
                   </Link>
                 </Button>
               </div>

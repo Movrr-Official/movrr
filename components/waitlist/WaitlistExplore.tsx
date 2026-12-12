@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState } from "react";
@@ -161,7 +162,7 @@ export function WaitlistExplore({
                     onClick={() => chooseCity(city)}
                     className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-medium hover:bg-white hover:text-black"
                   >
-                    {labels.cityCta}
+                    <CTAReveal>{labels.cityCta}</CTAReveal>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -293,7 +294,7 @@ export function WaitlistExplore({
             href={withLocalePath(locale, "/help")}
             className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-movrr-text-brand underline underline-offset-4"
           >
-            {labels.help}
+            <CTAReveal>{labels.help}</CTAReveal>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

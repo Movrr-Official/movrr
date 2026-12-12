@@ -323,7 +323,7 @@ export function AppShowcase({
                 className={styles.contact}
                 href={withLocalePath(locale, "/contact")}
               >
-                {c.closing.secondary}
+                <CTAReveal>{c.closing.secondary}</CTAReveal>
                 <ArrowRight aria-hidden="true" size={16} />
               </Link>
             </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { headers } from "next/headers";
@@ -33,7 +34,7 @@ export default async function NotFound() {
         </h1>
         <p className="mt-8 max-w-sm text-base leading-relaxed text-movrr-text-inverse/50">{copy.notFound.description}</p>
         <Link href={withLocalePath(locale, "/")} className="group mt-10 inline-flex h-12 items-center gap-2.5 rounded-xl border border-movrr-text-inverse/20 bg-movrr-text-inverse/5 px-7 text-sm font-semibold text-movrr-text-inverse transition-colors duration-200 hover:bg-movrr-text-inverse/10">
-          {copy.notFound.backHome}<ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
+          <CTAReveal>{copy.notFound.backHome}</CTAReveal><ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
         </Link>
       </div>
     </main>

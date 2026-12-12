@@ -1,5 +1,6 @@
 "use client";
 
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -333,7 +334,7 @@ export function WaitlistForm({
                       className="group inline-flex w-full items-center gap-3 rounded-xl border border-movrr-border-soft px-5 py-3.5 text-sm font-medium text-movrr-text-brand transition-colors hover:bg-movrr-bg-soft"
                     >
                       <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span className="flex-1">{copy.success.instagram.cta}</span>
+                      <span className="flex-1"><CTAReveal>{copy.success.instagram.cta}</CTAReveal></span>
                       <span className="text-xs text-movrr-text-brand/85">@movrr.app</span>
                       <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </a>
@@ -555,9 +556,7 @@ export function WaitlistForm({
                         transition={{ duration: 0.2 }}
                         className="min-h-13 w-full rounded-xl bg-movrr-bg-secondary px-5 py-4 text-sm font-semibold text-movrr-text-inverse transition-colors duration-200 hover:bg-movrr-bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-movrr-text-brand disabled:cursor-not-allowed disabled:opacity-50"
                       >
-                        {isPending
-                          ? copy.submitting
-                          : currentAudience.submitLabel}
+                        <CTAReveal>{isPending ? copy.submitting : currentAudience.submitLabel}</CTAReveal>
                       </motion.button>
                     </AnimatePresence>
                     <p className="mt-4 text-xs text-movrr-text-brand/85">

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
@@ -63,7 +64,7 @@ export function ContactPaths() {
                       href={path.href}
                       className="group inline-flex items-center gap-2 text-sm font-semibold text-movrr-text-brand transition-opacity duration-200 hover:opacity-55"
                     >
-                      {path.action}
+                      <CTAReveal>{path.action}</CTAReveal>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
                     </Link>
                     <p className="mt-3 text-xs text-movrr-text-brand/75">

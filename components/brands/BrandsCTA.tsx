@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider"; import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
@@ -50,14 +51,14 @@ export function BrandsCTA() {
               href={withLocalePath(locale, "/contact")}
               className="group inline-flex h-12 items-center gap-2.5 rounded-xl border border-movrr-text-inverse/30 bg-movrr-bg-glass px-7 text-sm font-semibold text-movrr-text-brand transition-colors duration-200 hover:bg-movrr-bg-elevated"
             >
-              {copy.primary}
+              <CTAReveal>{copy.primary}</CTAReveal>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
             </Link>
             <Link
               href={withLocalePath(locale, "/how-it-works")}
               className="inline-flex h-12 items-center rounded-xl border border-movrr-text-inverse/15 bg-transparent px-7 text-sm font-medium text-movrr-text-inverse/75 transition-colors duration-200 hover:bg-movrr-text-inverse/8 hover:text-movrr-text-inverse"
             >
-              {copy.secondary}
+              <CTAReveal>{copy.secondary}</CTAReveal>
             </Link>
           </motion.div>
         </div>

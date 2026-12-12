@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
@@ -45,14 +46,14 @@ export function RewardsCTA() {
             href={withLocalePath(locale, "/app")}
             className="group inline-flex h-12 items-center gap-2.5 rounded-xl border border-movrr-text-brand/25 bg-movrr-bg-primary px-7 text-sm font-semibold text-movrr-text-inverse transition-colors duration-200 hover:bg-movrr-bg-secondary"
           >
-            {copy.primary}
+            <CTAReveal>{copy.primary}</CTAReveal>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
           </Link>
           <Link
             href={withLocalePath(locale, "/how-it-works")}
             className="inline-flex h-12 items-center rounded-xl border border-movrr-text-brand/20 bg-transparent px-7 text-sm font-medium text-movrr-text-brand/70 transition-colors duration-200 hover:bg-movrr-text-brand/5 hover:text-movrr-text-brand"
           >
-            {copy.secondary}
+            <CTAReveal>{copy.secondary}</CTAReveal>
           </Link>
         </motion.div>
       </div>

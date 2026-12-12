@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import { ArrowRight } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
 import type { PartnersCopy } from "@/locales/types";
@@ -57,7 +58,7 @@ export function PartnerTypes() {
                 href={featured.href}
                 className="group inline-flex items-center gap-2 text-sm font-semibold text-movrr-text-brand transition-opacity duration-200 hover:opacity-55 lg:justify-end"
               >
-                {featured.cta}
+                <CTAReveal>{featured.cta}</CTAReveal>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
               </a>
             </div>
@@ -92,7 +93,7 @@ export function PartnerTypes() {
                 href={type.href}
                 className="group flex items-center gap-1.5 text-sm font-medium text-movrr-text-brand/85 transition-colors duration-150 hover:text-movrr-text-brand lg:justify-end"
               >
-                {type.cta}
+                <CTAReveal>{type.cta}</CTAReveal>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
               </a>
             </motion.div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -97,7 +98,7 @@ export function EarlyAccessBanner({
               className="group flex shrink-0 items-center gap-1.5 text-[0.8rem] font-semibold text-movrr-text-inverse transition-opacity duration-200 hover:opacity-70"
               aria-label={`${variant.cta} — ${copy.earlyAccess.ctaAriaSuffix}`}
             >
-              <span className="hidden sm:block">{variant.cta}</span>
+              <span className="hidden sm:block"><CTAReveal>{variant.cta}</CTAReveal></span>
               <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
             </Link>
 

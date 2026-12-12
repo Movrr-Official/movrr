@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
 import {
   VerifiedIcon,
@@ -36,7 +37,7 @@ export function ValueStrip({ copy }: { copy: HomeCopy["valueStrip"] }) {
               href={withLocalePath(locale, "/how-it-works")}
               className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-movrr-success-soft transition-colors duration-200 hover:text-movrr-success"
             >
-              {copy.learnMore}
+              <CTAReveal>{copy.learnMore}</CTAReveal>
               <svg
                 className="h-3.5 w-3.5"
                 fill="none"

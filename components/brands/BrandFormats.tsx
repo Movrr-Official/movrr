@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
@@ -146,7 +147,7 @@ export function BrandFormats() {
                       format.dark ? "text-movrr-text-inverse" : "text-movrr-text-brand"
                     }`}
                   >
-                    {format.cta}
+                    <CTAReveal>{format.cta}</CTAReveal>
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                 </div>

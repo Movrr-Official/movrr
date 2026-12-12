@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
@@ -60,7 +61,7 @@ export function AboutModel() {
               href={withLocalePath(locale, "/riders")}
               className="group mt-10 inline-flex items-center gap-2 text-sm font-medium text-movrr-text-brand/85 transition-colors duration-200 hover:text-movrr-text-brand"
             >
-              {copy.ridersCta}
+              <CTAReveal>{copy.ridersCta}</CTAReveal>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
             </Link>
           </motion.div>
@@ -83,7 +84,7 @@ export function AboutModel() {
               href={withLocalePath(locale, "/brands")}
               className="group mt-10 inline-flex items-center gap-2 text-sm font-medium text-movrr-text-brand/85 transition-colors duration-200 hover:text-movrr-text-brand"
             >
-              {copy.brandsCta}
+              <CTAReveal>{copy.brandsCta}</CTAReveal>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
             </Link>
           </motion.div>

@@ -180,7 +180,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
                 asChild
               >
                 <Link href="https://app.movrr.nl/auth/signin">
-                  {copy.navigation.signIn}
+                  <CTAReveal>{copy.navigation.signIn}</CTAReveal>
                 </Link>
               </Button>
               <Button

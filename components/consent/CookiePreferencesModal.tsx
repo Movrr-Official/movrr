@@ -1,5 +1,6 @@
 "use client";
 
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -190,13 +191,13 @@ export function CookiePreferencesModal({
                 onClick={() => onSave(draft)}
                 className="w-full rounded-xl border border-movrr-border-soft bg-movrr-bg-canvas px-5 py-2.5 text-sm font-semibold text-movrr-text-brand transition-colors duration-150 hover:bg-movrr-bg-soft sm:w-auto"
               >
-                {copy.consent.save}
+                <CTAReveal>{copy.consent.save}</CTAReveal>
               </button>
               <button
                 onClick={onAcceptAll}
                 className="w-full rounded-xl bg-movrr-bg-primary px-5 py-2.5 text-sm font-semibold text-movrr-text-inverse transition-opacity duration-150 hover:opacity-85 sm:w-auto"
               >
-                {copy.consent.acceptAll}
+                <CTAReveal>{copy.consent.acceptAll}</CTAReveal>
               </button>
             </div>
           </motion.div>

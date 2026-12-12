@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
@@ -63,7 +64,7 @@ export function WaitlistHero({
             href="#signup"
             className="group mt-8 inline-flex h-12 items-center gap-3 rounded-xl bg-movrr-bg-surface px-6 text-sm font-semibold text-movrr-text-brand transition-colors hover:bg-movrr-bg-elevated focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            {locale === "nl" ? "Meld je aan" : "Sign up for updates"}
+            <CTAReveal>{locale === "nl" ? "Meld je aan" : "Sign up for updates"}</CTAReveal>
             <ArrowDown
               className="h-4 w-4 transition-transform group-hover:translate-y-0.5"
               aria-hidden="true"
@@ -73,7 +74,7 @@ export function WaitlistHero({
             href={withLocalePath(locale, "/app")}
             className="ml-0 mt-4 inline-flex min-h-12 items-center rounded-xl border border-movrr-text-inverse/30 px-6 text-sm font-medium hover:bg-movrr-text-inverse/8 sm:ml-3"
           >
-            {locale === "nl" ? "Download de app" : "Get the app"}
+            <CTAReveal>{locale === "nl" ? "Download de app" : "Get the app"}</CTAReveal>
           </Link>
         </div>
       </div>

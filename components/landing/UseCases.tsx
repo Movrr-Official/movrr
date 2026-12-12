@@ -6,7 +6,7 @@ import type { HomeCopy } from "@/locales/types";
 
 const images = [
   "/images/movrr-usecase-rider-rewards.webp",
-  "/images/movrr-usecase-brand-activations.webp",
+  "/images/movrr-usecase-brand-activations.webp?v=917b31edacbc",
   "/images/movrr-usecase-urban-partnerships.webp",
 ];
 

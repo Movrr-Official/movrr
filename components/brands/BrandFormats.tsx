@@ -24,9 +24,9 @@ const formatPhotos: Partial<Record<string, {
     className: "max-w-lg lg:max-w-none",
   },
   "02": {
-    src: "/images/movrr-brand-activations-swarm.webp",
-    width: 1536,
-    height: 2048,
+    src: "/images/movrr-brand-activations-swarm.webp?v=917b31edacbc",
+    width: 864,
+    height: 1152,
     sizes: "(min-width: 1024px) 448px, (min-width: 640px) 384px, 288px",
     className: "max-w-72 justify-self-end sm:max-w-sm lg:max-w-md",
   },

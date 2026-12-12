@@ -15,7 +15,7 @@ export function ValueStrip({ copy }: { copy: HomeCopy["valueStrip"] }) {
   const { locale } = useCommonCopy();
   const values = copy.values;
   return (
-    <section className="border-y border-movrr-text-inverse/10 bg-movrr-bg-primary py-32 lg:py-44">
+    <section className="border-b border-movrr-text-inverse/10 bg-movrr-bg-primary py-32 lg:py-44">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         {/* Section header */}
         <div className="mb-20 grid gap-12 lg:mb-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">

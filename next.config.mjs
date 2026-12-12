@@ -12,6 +12,14 @@ const nextConfig = {
     localPatterns: [
       { pathname: "/**", search: "" },
       {
+        pathname: "/images/movrr-brand-activations-swarm.webp",
+        search: "?v=917b31edacbc",
+      },
+      {
+        pathname: "/images/movrr-usecase-brand-activations.webp",
+        search: "?v=917b31edacbc",
+      },
+      {
         pathname: "/images/movrr-app-preview-handlebar-v2.webp",
         search: "?v=5805fa560c67",
       },

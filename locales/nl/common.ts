@@ -278,7 +278,7 @@ export const nl: Dictionary = {
     app: appShowcaseCopy.nl,
     home: {
       hero: {
-        imageAlt: "Fietsers onderweg door de stad",
+        imageAlt: "Een fietser met een MOVRR-campagnepaneel rijdt langs bakstenen panden",
         titleLine1: "Elke rit",
         titleLine2: "telt.",
         description:

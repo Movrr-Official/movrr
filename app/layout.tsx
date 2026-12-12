@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import Script from "next/script";
 import { legacySignupRedirectScript } from "@/lib/waitlist/legacy-signup-redirect";
 import { ReducedMotionProvider } from "@/components/motion/ReducedMotionProvider";
+import { MarketingPageTransition } from "@/components/motion/MarketingPageTransition";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { buildStructuredData } from "@/lib/seo/structured-data";
 import {
@@ -136,6 +137,7 @@ export default async function RootLayout({
         />
         <JsonLd data={structuredData} />
         <ReducedMotionProvider>{children}</ReducedMotionProvider>
+        <MarketingPageTransition />
       </body>
     </html>
   );

@@ -278,7 +278,7 @@ export const en = {
     app: appShowcaseCopy.en,
     home: {
       hero: {
-        imageAlt: "Cyclists in motion through an urban environment",
+        imageAlt: "A cyclist carries a MOVRR campaign panel along a brick-lined city street",
         titleLine1: "Movement,",
         titleLine2: "rewarded.",
         description:

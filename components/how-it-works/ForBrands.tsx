@@ -7,6 +7,7 @@ import {
   LiveRouteIcon,
 } from "@/components/icons/MovrrIcons";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
+import { EditorialImage } from "@/components/ui/editorial-image";
 import type { HowItWorksCopy } from "@/locales/types";
 
 
@@ -17,15 +18,16 @@ export function ForBrands() {
     icon: [CompassIcon, BroadcastIcon, LiveRouteIcon][index],
   }));
   return (
-    <section className="border-b border-movrr-text-inverse/10 bg-movrr-bg-primary py-32 lg:py-44">
+    <section className="border-b border-movrr-text-inverse/10 bg-movrr-bg-primary py-20 lg:py-44">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         {/* Section header */}
-        <div className="mb-20 grid gap-12 lg:mb-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
+        <div className="mb-12 grid gap-8 lg:mb-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="grid gap-6 lg:col-start-2 lg:row-start-1"
           >
             <h2 className="text-[clamp(2rem,3.5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-movrr-text-inverse">
               {copy.titleLine1}
@@ -34,20 +36,18 @@ export function ForBrands() {
                 {copy.titleLine2}
               </span>
             </h2>
+            <p className="max-w-sm text-base leading-relaxed text-movrr-text-inverse/50">
+              {copy.description}
+            </p>
           </motion.div>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              delay: 0.1,
-              duration: 0.65,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="self-end text-base leading-relaxed text-movrr-text-inverse/50 lg:max-w-sm"
-          >
-            {copy.description}
-          </motion.p>
+          <EditorialImage
+            src="/images/movrr-brands-hero.webp"
+            alt={copy.imageAlt}
+            width={2752}
+            height={1536}
+            sizes="(min-width: 1280px) 644px, (min-width: 1024px) 52vw, (min-width: 560px) 512px, calc(100vw - 48px)"
+            className="max-w-lg lg:col-start-1 lg:row-start-1 lg:max-w-none"
+          />
         </div>
 
         {/* Horizontal connected timeline */}
@@ -61,7 +61,7 @@ export function ForBrands() {
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           />
 
-          <div className="grid grid-cols-1 gap-16 lg:grid-cols-3 lg:gap-10">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-10">
             {steps.map((step, index) => (
               <motion.div
                 key={step.number}

@@ -569,6 +569,7 @@ export const nl: Dictionary = {
         titleLine2: "MOVRR telt mee.",
         description:
           "Elke geverifieerde kilometer levert MOVRR Points op. Meedoen aan een merkcampagne is altijd jouw keuze.",
+        imageAlt: "De ritkaart van MOVRR op een telefoon aan het fietsstuur",
         steps: [
           {
             number: "01",
@@ -595,6 +596,7 @@ export const nl: Dictionary = {
         titleLine2: "naar de straat.",
         description:
           "Bereik actieve stadsfietsers met een campagne waarvoor ze bewust kiezen.",
+        imageAlt: "Een fietser met een MOVRR-campagnepaneel op een straat in de stad",
         steps: [
           {
             number: "01",
@@ -702,7 +704,7 @@ export const nl: Dictionary = {
           },
         ],
       },
-      imageAlt: "Fietser verdient MOVRR Points met geverifieerde kilometers",
+      imageAlt: "Een fietser kijkt op haar telefoon naast haar geparkeerde fiets",
       tiers: {
         titleLine1: "Drie manieren",
         titleLine2: "om punten te verdienen.",
@@ -784,6 +786,7 @@ export const nl: Dictionary = {
           nameBottom: "Ride",
           description:
             "Je merk reist mee op dagelijkse fietsroutes. Buurt voor buurt, dag na dag.",
+          imageAlt: "Een fietser op een stadsfiets met een MOVRR-campagnepaneel naast het achterwiel",
           useCases: [
             "Langdurige aanwezigheid",
             "Lokaal bereik",
@@ -799,6 +802,7 @@ export const nl: Dictionary = {
           nameBottom: "Campagne",
           description:
             "Een groep fietsers trekt tegelijk door de stad. Eén route, één moment, volop zichtbaar.",
+          imageAlt: "Een groep fietsers met dezelfde MOVRR-campagnepanelen op een kruispunt",
           useCases: [
             "Productintroducties",
             "Winkelopeningen",
@@ -956,6 +960,7 @@ export const nl: Dictionary = {
       earnings: {
         titleLine1: "Drie manieren",
         titleLine2: "om punten te verdienen.",
+        imageAlt: "Een fietser bekijkt MOVRR op een telefoon naast een fiets",
         items: [
           {
             number: "01",

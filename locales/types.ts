@@ -362,8 +362,8 @@ export interface SitemapCopy {
 
 export interface HowItWorksCopy {
   hero: { titleLine1: string; titleLine2: string; description: string; riders: string; forRiders: string; brands: string; forBrands: string };
-  riders: { titleLine1: string; titleLine2: string; description: string; steps: Array<{ number: string; title: string; description: string }> };
-  brands: { titleLine1: string; titleLine2: string; description: string; steps: Array<{ number: string; title: string; description: string }> };
+  riders: { titleLine1: string; titleLine2: string; description: string; imageAlt: string; steps: Array<{ number: string; title: string; description: string }> };
+  brands: { titleLine1: string; titleLine2: string; description: string; imageAlt: string; steps: Array<{ number: string; title: string; description: string }> };
   platform: { titleLine1: string; titleLine2: string; description: string; pillars: Array<{ number: string; title: string; description: string }> };
   cta: {
     ridersLabel: string; ridersTitleLine1: string; ridersTitleLine2: string; ridersBody: string; ridersCta: string;
@@ -382,7 +382,7 @@ export interface RewardsCopy {
 export interface RidersCopy {
   hero: { titleLine1: string; titleLine2: string; description: string; primary: string; secondary: string; imageAlt: string };
   proposition: { titleLine1: string; titleLine2: string; items: Array<{ title: string; description: string }> };
-  earnings: { titleLine1: string; titleLine2: string; items: Array<RewardRow & { note: string }> };
+  earnings: { titleLine1: string; titleLine2: string; imageAlt: string; items: Array<RewardRow & { note: string }> };
   cta: { titleLine1: string; titleLine2: string; description: string; primary: string; secondary: string };
 }
 export interface BlogPost { category: string; date: string; readTime: string; title: string; excerpt?: string; href?: string }
@@ -406,7 +406,7 @@ export interface PressCopy {
 export interface BrandsCopy {
   hero: { titleLine1: string; titleLine2: string; description: string; primary: string; secondary: string; imageAlt: string };
   reach: { titleLine1: string; titleLine2: string; items: Array<{ number: string; title: string; description: string }> };
-  formats: Array<{ index: string; tag: string; nameTop: string; nameBottom: string; description: string; useCases: string[]; cta: string; dark: boolean }>;
+  formats: Array<{ index: string; tag: string; nameTop: string; nameBottom: string; description: string; imageAlt: string; useCases: string[]; cta: string; dark: boolean }>;
   campaign: { titleLine1: string; titleLine2: string; description: string; steps: Array<{ number: string; title: string; description: string }> };
   metrics: Array<{ value: string; label: string; description: string }>;
   cta: { titleLine1: string; titleLine2: string; description: string; primary: string; secondary: string };

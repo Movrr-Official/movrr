@@ -17,7 +17,7 @@ export function RidersHero() {
       {/* Full-viewport grid — text left, image right */}
       <div className="grid min-h-[88vh] grid-cols-1 lg:grid-cols-[1fr_minmax(0,40vw)]">
         {/* Text column */}
-        <div className="flex flex-col justify-between px-6 pb-20 pt-44 lg:px-12 lg:pb-16 lg:pt-52">
+        <div className="flex flex-col justify-between px-6 pb-10 pt-36 md:pb-20 md:pt-44 lg:px-12 lg:pb-16 lg:pt-52">
           <div>
             <motion.h1
               initial={{ opacity: 1, y: 24 }}
@@ -45,7 +45,7 @@ export function RidersHero() {
               duration: 0.65,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-16"
+            className="mt-12 md:mt-16"
           >
             <p className="max-w-sm text-base leading-relaxed text-movrr-text-inverse/55">
               {copy.description}
@@ -68,26 +68,25 @@ export function RidersHero() {
           </motion.div>
         </div>
 
-        {/* Image column — fills full height, desktop only */}
+        {/* Full portrait on phones, full-height image in the desktop split. */}
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative hidden lg:block"
+          className="relative flex items-center justify-end px-6 pb-14 md:hidden lg:block lg:p-0"
         >
           <Image
             src="/images/movrr-cyclist-rotterdam.webp"
             alt={copy.imageAlt}
-            fill
+            width={1792}
+            height={2400}
             quality={90}
-            sizes="40vw"
-            className="object-cover object-center"
+            sizes="(min-width: 1024px) 40vw, (min-width: 768px) 1px, (min-width: 336px) 288px, calc(100vw - 48px)"
+            className="h-auto w-full max-w-72 lg:absolute lg:inset-0 lg:h-full lg:max-w-none lg:object-cover lg:object-center"
             priority
           />
-          {/* Fade to left — blends image into dark bg */}
-          <div className="absolute inset-0 bg-linear-to-r from-movrr-bg-primary/60 via-transparent to-transparent" />
-          {/* Fade to bottom */}
-          <div className="absolute inset-0 bg-linear-to-t from-movrr-bg-primary/20 via-transparent to-transparent" />
+          <div className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-movrr-bg-primary/60 via-transparent to-transparent lg:block" />
+          <div className="pointer-events-none absolute inset-0 hidden bg-linear-to-t from-movrr-bg-primary/20 via-transparent to-transparent lg:block" />
         </motion.div>
       </div>
     </section>

@@ -1,9 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { ReactNode } from "react";
 import type { RewardsCopy } from "@/locales/types";
 
-export function EarningTiers({ copy }: { copy: RewardsCopy["tiers"] }) {
+export function EarningTiers({
+  copy,
+  photo,
+}: {
+  copy: RewardsCopy["tiers"];
+  photo?: ReactNode;
+}) {
   const tiers = copy.items.map((item, index) => ({
     ...item,
     accentWidth: ["w-8", "w-16", "w-24"][index],
@@ -13,17 +20,22 @@ export function EarningTiers({ copy }: { copy: RewardsCopy["tiers"] }) {
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
 
         {/* Heading */}
-        <motion.h2
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-16 text-[clamp(2rem,3.5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-movrr-text-inverse lg:mb-20"
+          className={photo
+            ? "mb-16 grid items-center gap-8 lg:mb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16"
+            : "mb-16 lg:mb-20"}
         >
-          {copy.titleLine1}
-          <br />
-          <span className="text-movrr-text-inverse/45">{copy.titleLine2}</span>
-        </motion.h2>
+          <h2 className="text-[clamp(2rem,3.5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-movrr-text-inverse">
+            {copy.titleLine1}
+            <br />
+            <span className="text-movrr-text-inverse/45">{copy.titleLine2}</span>
+          </h2>
+          {photo}
+        </motion.div>
 
         {/* Tier rows */}
         <div className="divide-y divide-movrr-text-inverse/8">

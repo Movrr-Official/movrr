@@ -705,7 +705,7 @@ export const nl: Dictionary = {
       imageAlt: "Fietser verdient MOVRR Points met geverifieerde kilometers",
       tiers: {
         titleLine1: "Drie manieren",
-        titleLine2: "om meer te verdienen.",
+        titleLine2: "om punten te verdienen.",
         items: [
           {
             number: "01",

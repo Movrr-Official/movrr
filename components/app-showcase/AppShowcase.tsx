@@ -108,8 +108,10 @@ export function AppShowcase({
               <ol className={styles.mapSteps}>
                 {c.map.steps.slice(0, 2).map((step, i) => (
                   <li key={step.title}>
-                    <span className={styles.index}>0{i + 1}</span>
-                    <h3>{step.title}</h3>
+                    <div className={styles.mapStepHeading}>
+                      <span className={styles.index}>0{i + 1}</span>
+                      <h3>{step.title}</h3>
+                    </div>
                     <p>{step.body}</p>
                   </li>
                 ))}
@@ -123,8 +125,10 @@ export function AppShowcase({
                 <figcaption>{c.map.caption}</figcaption>
               </figure>
               <div className={styles.mapAfter}>
-                <span className={styles.index}>03</span>
-                <h3>{c.map.steps[2].title}</h3>
+                <div className={styles.mapStepHeading}>
+                  <span className={styles.index}>03</span>
+                  <h3>{c.map.steps[2].title}</h3>
+                </div>
                 <p>{c.map.steps[2].body}</p>
                 <details className={styles.heatmap}>
                   <summary>

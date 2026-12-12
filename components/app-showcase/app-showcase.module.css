@@ -218,7 +218,7 @@
   font-weight: 600;
   opacity: 0.85;
 }
-.mapSteps h3 {
+.mapStepHeading h3 {
   margin-top: 8px;
 }
 .page li p {
@@ -240,9 +240,6 @@
     var(--movrr-bg-canvas)
   );
   margin-top: 16px;
-}
-.mapAfter h3 {
-  margin-top: 8px;
 }
 .mapAfter > p {
   margin-top: 12px;
@@ -683,11 +680,7 @@
   .mapSteps {
     display: contents;
   }
-  .mapSteps li {
-    display: none;
-  }
   .mapSteps li:first-child {
-    display: block;
     grid-row: 1;
   }
   .mapCapture {
@@ -696,26 +689,31 @@
     width: 100%;
     justify-self: center;
   }
-  .mapSteps li:nth-child(2),
-  .mapSteps li:nth-child(3) {
-    display: block;
-  }
   .mapSteps li:nth-child(2) {
     grid-row: 3;
   }
-  .mapSteps li:nth-child(3) {
-    grid-row: 4;
+  .mapStepHeading {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
   }
-  .mapSteps .index {
-    display: inline;
-    margin-right: 10px;
+  .mapStepHeading .index {
+    flex: 0 0 2ch;
+    font-variant-numeric: tabular-nums;
   }
-  .mapSteps h3 {
-    display: inline;
+  .mapStepHeading h3 {
+    margin-top: 0;
   }
   .mapAfter {
     grid-column: 1;
     grid-row: 4;
+    max-width: none;
+    justify-self: stretch;
+  }
+  .mapAfter > p {
+    margin-top: 10px;
+  }
+  .mapAfter .heatmap {
     max-width: 290px;
   }
   .wallet {

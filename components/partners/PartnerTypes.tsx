@@ -5,6 +5,8 @@ import { ArrowRight } from "lucide-react";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
 import type { PartnersCopy } from "@/locales/types";
 
+const partnerTitleClass =
+  "text-[clamp(1.25rem,1.8vw,1.6rem)] font-semibold leading-tight tracking-[-0.03em] text-movrr-text-brand";
 
 
 export function PartnerTypes() {
@@ -43,7 +45,7 @@ export function PartnerTypes() {
                   {featured.fit}
                 </span>
               </div>
-              <h3 className="text-[clamp(2rem,3.5vw,4rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-movrr-text-brand">
+              <h3 className={partnerTitleClass}>
                 {featured.title}
               </h3>
             </div>
@@ -80,7 +82,7 @@ export function PartnerTypes() {
               <span className="text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/85">
                 {type.index}
               </span>
-              <h3 className="text-[clamp(1rem,1.4vw,1.25rem)] font-semibold leading-snug tracking-[-0.02em] text-movrr-text-brand">
+              <h3 className={partnerTitleClass}>
                 {type.title}
               </h3>
               <p className="text-sm leading-relaxed text-movrr-text-brand/85">

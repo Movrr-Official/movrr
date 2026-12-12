@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { usePageCopy } from "@/components/i18n/PageCopyProvider";
 import type { HowItWorksCopy } from "@/locales/types";
 
+const pillarTitleClass =
+  "text-[clamp(1.25rem,1.8vw,1.6rem)] font-semibold leading-tight tracking-[-0.03em] text-movrr-text-brand";
 
 
 export function Platform() {
@@ -51,8 +53,8 @@ export function Platform() {
             <span className="text-[0.62rem] font-semibold tabular-nums tracking-widest text-movrr-text-brand/85">
               {featured.number}
             </span>
-            <div className="mt-24 lg:mt-0">
-              <h3 className="text-[clamp(2.25rem,3.8vw,4.25rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-movrr-text-brand">
+            <div className="mt-5 lg:mt-0">
+              <h3 className={pillarTitleClass}>
                 {featured.title}
               </h3>
               <p className="mt-6 max-w-sm text-base leading-relaxed text-movrr-text-brand/85">
@@ -81,7 +83,7 @@ export function Platform() {
                     {pillar.number}
                   </span>
                   <div>
-                    <h3 className="text-[clamp(1.05rem,1.3vw,1.3rem)] font-semibold leading-snug tracking-[-0.02em] text-movrr-text-brand">
+                    <h3 className={pillarTitleClass}>
                       {pillar.title}
                     </h3>
                     <p className="mt-3 text-sm leading-[1.75] text-movrr-text-brand/85">

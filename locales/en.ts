@@ -605,8 +605,8 @@ export const en = {
         { index: "01", tag: "Always on", nameTop: "Destination", nameBottom: "Ride", description: "Your brand threaded into the daily routes cyclists already take. Neighbourhood by neighbourhood, day after day.", useCases: ["Month-long presence", "Local presence", "Commuter routes"], cta: "Launch a Destination Ride", dark: true },
         { index: "02", tag: "All at once", nameTop: "Swarm", nameBottom: "Campaign", description: "A synchronised fleet moves together, on your signal. One moment. One city. Impossible to miss.", useCases: ["Product launches", "Store openings", "Brand events"], cta: "Plan a Swarm", dark: false },
       ],
-      campaign: { titleLine1: "Set up.", titleLine2: "Hit the streets.", description: "From brief to live in days. Your campaign travels through the city, carried by cyclists who chose your brand.", steps: [
-        { number: "01", title: "Define your campaign", description: "Your city. Your zone. Your window. Brief to live in minutes." },
+      campaign: { titleLine1: "Set up.", titleLine2: "Hit the streets.", description: "Your campaign travels through the city, carried by cyclists who chose your brand.", steps: [
+        { number: "01", title: "Define your campaign", description: "Choose your city, campaign zone and dates." },
         { number: "02", title: "Riders opt in", description: "Cyclists choose to carry your brand. Every one real. Every one verified." },
         { number: "03", title: "Track in real time", description: "Live kilometres, verified reach. Watch your campaign move through the city." },
       ] },
@@ -632,7 +632,7 @@ export const en = {
         { title: "Your choice, always", description: "Carrying a brand is entirely your call. Choose it when you want more. Ride clean when you don't. As your ride history builds, higher-value campaigns become available." },
         { title: "Your tracking choices", description: "You control your tracking mode. Our Privacy Policy explains ride data, campaign reporting and who receives information." },
       ] },
-      earnings: { titleLine1: "Three ways", titleLine2: "to earn more.", items: [
+      earnings: { titleLine1: "Three ways", titleLine2: "to earn.", items: [
         { number: "01", label: "Base", title: "Just ride", description: "Kilometres earn MOVRR Points the moment you ride. No targets, no minimums. Just verified movement.", note: "Every rider, from day one" },
         { number: "02", label: "Boosted", title: "Carry a brand", description: "Pick a campaign and carry it through the city. Every verified kilometre with it multiplies your points above the base rate.", note: "Your call, every time" },
         { number: "03", label: "Campaign", title: "Join a campaign ride", description: "Join city or brand-sponsored routes in your area. As your ride history builds, you unlock higher-value campaigns.", note: "Open to all · or invite-only as you build history" },

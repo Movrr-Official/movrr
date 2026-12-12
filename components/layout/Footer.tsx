@@ -62,6 +62,7 @@ export function Footer({ cta = true }: FooterProps) {
         [copy.footer.help, "/help"],
         [copy.footer.blog, "/blog"],
         [copy.footer.partners, "/partners"],
+        [locale === "nl" ? "Updates voor jouw stad" : "City updates", "/waitlist"],
       ],
     },
     {
@@ -103,7 +104,7 @@ export function Footer({ cta = true }: FooterProps) {
                   className="group h-12 rounded-lg border border-movrr-text-inverse/30 bg-movrr-bg-glass px-7 text-sm font-semibold text-movrr-text-brand hover:bg-movrr-bg-elevated"
                   asChild
                 >
-                  <Link href={withLocalePath(locale, "/waitlist")}>
+                  <Link href={withLocalePath(locale, "/app")}>
                     {copy.footer.startEarning}
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
                   </Link>

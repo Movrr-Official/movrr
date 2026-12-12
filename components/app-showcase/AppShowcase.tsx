@@ -5,8 +5,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import type { Locale } from "@/lib/i18n/config";
 import { withLocalePath } from "@/lib/i18n/routing";
-import { waitlistHref } from "@/lib/waitlist/prefill";
 import type { AppShowcaseCopy } from "@/lib/app-showcase/copy";
+import { StoreBadges } from "./StoreBadges";
 import styles from "./app-showcase.module.css";
 
 const asset = (name: string) => `/images/app/${name}.webp`;
@@ -52,7 +52,6 @@ export function AppShowcase({
   locale: Locale;
   copy: AppShowcaseCopy;
 }) {
-  const joinHref = waitlistHref(locale, "rider");
   return (
     <>
       <Navbar />
@@ -67,10 +66,7 @@ export function AppShowcase({
               </h1>
               <p className={styles.intro}>{c.intro}</p>
               <div className={styles.actions}>
-                <Link className={styles.primary} href={joinHref}>
-                  {c.primary}
-                  <ArrowRight aria-hidden="true" size={17} />
-                </Link>
+                <StoreBadges copy={c.download} />
                 <a className={styles.secondary} href="#ride-map">
                   {c.secondary}
                   <ArrowDown aria-hidden="true" size={16} />
@@ -199,18 +195,31 @@ export function AppShowcase({
                 alt={c.campaigns.alt}
                 sizes="(min-width: 1024px) 270px, (min-width: 640px) 240px, 180px"
               />
+              <figcaption className={styles.campaignCaption}>{c.campaigns.caption}</figcaption>
             </figure>
-            <figure className={styles.campaignStudio}>
-              <Image
-                src={asset("studio-campaign")}
-                alt={c.campaigns.studioAlt}
-                fill
-                sizes="(min-width: 1024px) 38vw, (min-width: 640px) 55vw, 100vw"
-                quality={88}
-              />
+          </div>
+        </section>
+
+        <section className={styles.campaignDetails} aria-labelledby="campaign-details-title">
+          <div className={`movrr-shell ${styles.campaignDetailsLayout}`}>
+            <header className={styles.campaignDetailsHeader}>
+              <h2 id="campaign-details-title">{c.campaignDetails.title}</h2>
+              <p className={styles.body}>{c.campaignDetails.body}</p>
+            </header>
+            <figure className={styles.campaignDetailsFigure}>
+              <div className={styles.campaignStudio}>
+                <Image
+                  src={asset("studio-campaign")}
+                  alt={c.campaignDetails.studioAlt}
+                  fill
+                  sizes="(min-width: 1280px) 550px, (min-width: 768px) 48vw, 100vw"
+                  quality={88}
+                />
+              </div>
+              <figcaption className={styles.campaignCaption}>{c.campaignDetails.caption}</figcaption>
             </figure>
             <div className={styles.campaignTopics}>
-              {c.campaigns.topics.map((topic, i) => (
+              {c.campaignDetails.topics.map((topic, i) => (
                 <details key={topic.title} open={i === 0}>
                   <summary>
                     {topic.title}
@@ -220,7 +229,6 @@ export function AppShowcase({
                 </details>
               ))}
             </div>
-            <p className={styles.campaignCaption}>{c.campaigns.caption}</p>
           </div>
         </section>
 
@@ -309,10 +317,7 @@ export function AppShowcase({
             </div>
             <div>
               <p className={styles.body}>{c.closing.body}</p>
-              <Link className={styles.primary} href={joinHref}>
-                {c.primary}
-                <ArrowRight aria-hidden="true" size={17} />
-              </Link>
+              <StoreBadges copy={c.download} />
               <Link
                 className={styles.contact}
                 href={withLocalePath(locale, "/contact")}

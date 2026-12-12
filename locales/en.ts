@@ -43,7 +43,7 @@ export const en = {
       brands: "Brands",
       riders: "Riders",
       signIn: "Sign in",
-      getStarted: "Get started",
+      getStarted: "Get the app",
       openMenu: "Open navigation menu",
       closeMenu: "Close navigation menu",
     },
@@ -183,9 +183,9 @@ export const en = {
           "Turn movement into value. MOVRR connects verified real-world movement with measurable impact for riders, brands, and cities.",
       },
       waitlist: {
-        title: "Join the waitlist",
+        title: "City updates",
         description:
-          "MOVRR launches city by city. Register as a rider, brand, or partner and be first when your city goes live.",
+          "Get MOVRR updates for your city. Sign up as a rider, or register your interest in a brand campaign or partnership.",
       },
       howItWorks: {
         title: "How it works",
@@ -283,7 +283,7 @@ export const en = {
         titleLine2: "rewarded.",
         description:
           "Ride the city. Earn with every kilometre. For brands, it's reach that actually moves people.",
-        riderCta: "Become a rider",
+        riderCta: "Get the app",
         brandCta: "Advertise with MOVRR",
       },
       valueStrip: {
@@ -451,30 +451,30 @@ export const en = {
     },
     waitlist: {
       hero: {
-        wave: "Wave 01",
-        titleLine1: "Movement starts",
-        titleLine2: "before the crowd.",
+        wave: "City updates",
+        titleLine1: "Your city.",
+        titleLine2: "What's next.",
         description:
-          "MOVRR launches city by city. Register and be first when your city opens.",
+          "Get updates on riding with MOVRR, brand campaigns and partnerships in your city.",
         citiesLabel: "Cities in focus",
         cities: ["Rotterdam", "The Hague", "Amsterdam", "Utrecht"],
       },
       form: {
-        heading: "Register early.",
+        heading: "Stay in the loop.",
         introduction:
-          "MOVRR opens city by city. Register early and get priority access when your city launches.",
+          "Tell us where you ride or where you want to work with MOVRR. We’ll use your city to send relevant updates.",
         benefits: [
           {
-            label: "Priority notification",
-            note: "You hear first when your city opens.",
+            label: "City updates",
+            note: "Hear what’s happening with MOVRR in your city.",
           },
           {
-            label: "Priority access",
-            note: "Early access shapes what MOVRR becomes in your city.",
+            label: "Ways to take part",
+            note: "Hear about riding, campaigns or partnerships based on your interests.",
           },
           {
             label: "No commitment",
-            note: "Registration holds your place. Nothing more.",
+            note: "Sign up for updates and unsubscribe at any time.",
           },
         ],
         audienceLabel: "I am a",
@@ -483,8 +483,8 @@ export const en = {
             id: "rider",
             label: "Rider",
             description:
-              "You cycle, scoot, or walk city routes and want to earn from every trip.",
-            submitLabel: "Register as a rider",
+              "You cycle around the city and want to hear what’s happening for riders.",
+            submitLabel: "Get rider updates",
             namePlaceholder: "Your name",
           },
           {
@@ -526,15 +526,15 @@ export const en = {
         submitting: "Registering…",
         noSpam: "No spam. Unsubscribe any time.",
         success: {
-          eyebrow: "You're in the first wave.",
+          eyebrow: "Thanks for signing up.",
           title: "You're in.",
-          cityPrefix: "We'll reach out when MOVRR opens in",
+          cityPrefix: "We'll keep you posted about MOVRR in",
           cityFallback: "your city",
           registeredAs: "Registered as a",
           instagram: {
             eyebrow: "Stay connected",
             heading: "Follow the journey.",
-            body: "Follow @movrr.app for launch updates and a look behind the scenes.",
+            body: "Follow @movrr.app for city news and a look behind the scenes.",
             cta: "Follow on Instagram",
           },
           audienceNames: {
@@ -618,15 +618,15 @@ export const en = {
       cta: { titleLine1: "Your brand,", titleLine2: "in motion.", description: "Tell us where you want your brand to go. We'll show you what that looks like in the city.", primary: "Talk to sales", secondary: "How it works" },
       estimator: {
         label: "Reach estimator", titleLine1: "See your brand move", titleLine2: "through the city.", description: "Select a city and campaign scale to preview estimated reach before we talk.",
-        notes: ["Reach figures grounded in verified movement data, not estimated impressions.", "Every rider is a real person who chose to carry your brand.", "Projections are replaced by actuals once your city is live."],
-        cityQuestion: "Which city are you activating in?", changeCity: "Change city", statuses: { live: "Live", upcoming: "Launching soon", planned: "Coming soon" }, country: "Netherlands", theHague: "The Hague",
+        notes: ["Use these estimates to plan a campaign.", "Riders choose whether to carry your brand.", "Campaign reporting uses verified ride data."],
+        cityQuestion: "Which city are you activating in?", changeCity: "Change city", statuses: { live: "Live", upcoming: "In preparation", planned: "Planned" }, country: "Netherlands", theHague: "The Hague",
         scaleQuestionBefore: "How broad should the", scaleQuestionAfter: "activation be?", scales: { focused: { label: "Focused", description: "Targeted reach across selected city zones." }, "city-wide": { label: "City-wide", description: "Full coverage across all active city zones." }, "multi-city": { label: "Multi-city", description: "Coordinated activation across multiple cities." } },
-        reachLabel: "estimated monthly reach", riders: "Riders", zones: "City zones", window: "Campaign window", weeks: "weeks", monthlyKm: "Est. monthly km", talk: "Talk to the team", reset: "Start over", disclaimer: "Projections based on pre-launch estimates. Live data replaces projections post-launch.",
-        methodology: "How we calculate this", participation: "Rider participation", impressions: "Impressions model", campaignWindow: "Campaign window", multiplier: "Multi-city multiplier", dataBasis: "Data basis", activeRidersSuffix: "of active riders", impressionsSuffix: "estimated impressions per rider per day", activationSuffix: "week standard activation", multiplierSuffix: "applied for cross-city network effects", dataBasisValue: "Pre-launch projections. Replaced by verified data post-launch.",
+        reachLabel: "estimated monthly reach", riders: "Riders", zones: "City zones", window: "Campaign window", weeks: "weeks", monthlyKm: "Est. monthly km", talk: "Talk to the team", reset: "Start over", disclaimer: "Planning estimates depend on rider participation, campaign locations and timing.",
+        methodology: "How we calculate this", participation: "Rider participation", impressions: "Impressions model", campaignWindow: "Campaign window", multiplier: "Multi-city multiplier", dataBasis: "Data basis", activeRidersSuffix: "of active riders", impressionsSuffix: "estimated impressions per rider per day", activationSuffix: "week standard activation", multiplierSuffix: "applied for cross-city network effects", dataBasisValue: "Planning assumptions for rider participation, distance and campaign duration.",
       },
     },
     riders: {
-      hero: { titleLine1: "Ride the city.", titleLine2: "Own the reward.", description: "Every verified kilometre earns MOVRR Points — redeemable for cycling gear, food, vouchers, and more. Carry a brand when you want to multiply them.", primary: "Get started", secondary: "See rewards", imageAlt: "Cyclist riding with MOVRR" },
+      hero: { titleLine1: "Ride the city.", titleLine2: "Own the reward.", description: "Every verified kilometre earns MOVRR Points — redeemable for cycling gear, food, vouchers, and more. Carry a brand when you want to multiply them.", primary: "Get the app", secondary: "See rewards", imageAlt: "Cyclist riding with MOVRR" },
       proposition: { titleLine1: "Your ride.", titleLine2: "Your terms.", items: [
         { title: "Verified, not estimated", description: "Every ride authenticated. Your rewards are tied to real, verified kilometres. Not guesses." },
         { title: "Your choice, always", description: "Carrying a brand is entirely your call. Choose it when you want more. Ride clean when you don't. As your ride history builds, higher-value campaigns become available." },
@@ -723,7 +723,7 @@ export const en = {
     },
     press: {
       title: "Press & Media",
-      facts: [{ label: "Founded", value: "2024" }, { label: "Headquartered", value: "Rotterdam, Netherlands" }, { label: "Category", value: "Movement-based rewards" }, { label: "Markets", value: "Europe — launching" }],
+      facts: [{ label: "Founded", value: "2024" }, { label: "Headquartered", value: "Rotterdam, Netherlands" }, { label: "Category", value: "Movement-based rewards" }, { label: "Rider app", value: "Available on iOS and Android" }],
       coverageTitle: "Coverage", selectedCoverage: "Selected coverage",
       coverage: [
         { outlet: "TechCrunch", date: "Mar 2025", headline: "MOVRR wants to turn every bike ride into a brand touchpoint. Without the noise.", type: "Feature", href: "#" },
@@ -744,8 +744,8 @@ export const en = {
       topics: [
         { id: "getting-started", category: "Getting started", faqs: [
           { q: "What is MOVRR?", a: "MOVRR is a movement-based rewards platform. You earn rewards when you ride within supported city zones. Brands fund rewards for verified reach among active urban commuters." },
-          { q: "How do I join MOVRR?", a: "Download the MOVRR app and create an account. Once verified, start riding and earn from your first kilometre." },
-          { q: "Which cities is MOVRR available in?", a: "MOVRR is launching across Europe, starting with Rotterdam and The Hague. New cities are announced before they go live." },
+          { q: "How do I join MOVRR?", a: "Download the MOVRR app and create an account. Track your rides and earn MOVRR Points for eligible, verified cycling." },
+          { q: "Which cities is MOVRR available in?", a: "You can download MOVRR on iOS and Android. Campaigns, community rides and rewards can vary by location. Check the app for what’s available to you, or sign up for city updates." },
         ] },
         { id: "earning-rewards", category: "Earning rewards", faqs: [
           { q: "How are rewards calculated?", a: "Rewards are earned per verified kilometre. The base rate applies to eligible movement. Sponsored campaigns and community rides can pay an elevated rate." },

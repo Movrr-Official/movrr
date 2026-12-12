@@ -4,7 +4,7 @@ const llmsText = `# MOVRR
 
 > MOVRR is a movement-based rewards platform. It rewards riders for verified cycling and gives brands and cities measurable, consent-based reach in the real world.
 
-MOVRR serves riders, brands, mobility partners, and cities. The company is based in Rotterdam, Netherlands, and is launching city by city, beginning with Rotterdam and The Hague. English is the default website language; Dutch pages are available under /nl.
+MOVRR serves riders, brands, mobility partners, and cities. The company is based in Rotterdam, Netherlands. The MOVRR rider app is available on the App Store and Google Play. English is the default website language; Dutch pages are available under /nl.
 
 ## Machine-readable website
 
@@ -14,6 +14,7 @@ MOVRR serves riders, brands, mobility partners, and cities. The company is based
 
 ## Core product
 
+- [The MOVRR rider app](${SITE_URL}/app): Download links, ride tracking, MOVRR Points, campaigns, and community rides.
 - [How MOVRR works](${SITE_URL}/how-it-works): The rider, brand, and verification model.
 - [For riders](${SITE_URL}/riders): How cyclists ride, earn MOVRR Points, and choose whether to join campaigns.
 - [Rewards](${SITE_URL}/rewards): How verified kilometres and campaign participation create rewards.
@@ -25,7 +26,7 @@ MOVRR serves riders, brands, mobility partners, and cities. The company is based
 - [About MOVRR](${SITE_URL}/about): Company positioning, principles, and operating model.
 - [Help centre](${SITE_URL}/help): Product, reward, verification, account, privacy, and brand answers.
 - [Contact](${SITE_URL}/contact): Sales, rider support, and press contacts.
-- [Waitlist](${SITE_URL}/waitlist): City launch registration for riders, brands, and partners.
+- [City updates](${SITE_URL}/waitlist): Updates for riders and a way for brands and partners to register their interest.
 
 ## Policies and preferred references
 

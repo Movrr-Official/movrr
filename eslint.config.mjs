@@ -5,6 +5,7 @@ export default defineConfig([
   ...nextVitals,
   globalIgnores([
     ".next/**",
+    ".tmp/**",
     "node_modules/**",
     "public/**",
     "next-env.d.ts",

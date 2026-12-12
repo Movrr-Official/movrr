@@ -473,8 +473,8 @@ for (const [route, notice] of [
 
 for (const asset of [
   ["/manifest.webmanifest", "application/manifest+json"],
-  ["/icon", "image/png"],
-  ["/apple-icon", "image/png"],
+  ["/icon.png", "image/png"],
+  ["/apple-icon.png", "image/png"],
   ["/opengraph-image", "image/png"],
 ]) {
   const response = await fetch(`${baseUrl}${asset[0]}`, { redirect: "manual" });

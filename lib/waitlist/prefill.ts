@@ -1,5 +1,4 @@
-import type { Locale } from "@/lib/i18n/config";
-import { stripLocalePrefix, withLocalePath } from "@/lib/i18n/routing";
+import { stripLocalePrefix } from "@/lib/i18n/routing";
 
 export type WaitlistAudience = "rider" | "brand" | "partner";
 
@@ -16,6 +15,7 @@ export type WaitlistDraft = {
   name?: string;
   email?: string;
   city?: string;
+  citySource?: "entered";
 };
 
 export function parseAudience(
@@ -89,14 +89,6 @@ export function audienceFromPath(pathname: string): WaitlistAudience | null {
   return null;
 }
 
-export function waitlistHref(
-  locale: Locale,
-  audience?: WaitlistAudience,
-): string {
-  const base = withLocalePath(locale, "/waitlist");
-  return audience ? `${base}?audience=${audience}` : base;
-}
-
 export function readWaitlistDraft(): WaitlistDraft | null {
   if (typeof window === "undefined") return null;
   try {
@@ -108,6 +100,7 @@ export function readWaitlistDraft(): WaitlistDraft | null {
       name: typeof parsed.name === "string" ? parsed.name.slice(0, 100) : "",
       email: typeof parsed.email === "string" ? parsed.email.slice(0, 200) : "",
       city: typeof parsed.city === "string" ? parsed.city.slice(0, 100) : "",
+      citySource: parsed.citySource === "entered" ? "entered" : undefined,
     };
   } catch {
     return null;

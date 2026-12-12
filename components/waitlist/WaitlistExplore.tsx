@@ -44,21 +44,21 @@ export function WaitlistExplore({
         nextImage: "Volgende afbeelding",
         cityTitle: "Stad voor stad.",
         cityBody:
-          "We bouwen aan MOVRR in de Randstad. Kies een stad om die alvast in te vullen bij je aanmelding.",
+          "Kies de stad waar je fietst of met MOVRR wilt samenwerken. We vullen die alvast voor je in.",
         cityCta: "Kies deze stad",
         faq: "Vragen? Wij geven antwoord.",
         questions: [
           [
             "Wat gebeurt er na mijn aanmelding?",
-            "Je staat op de wachtlijst. We houden je per e-mail op de hoogte van nieuws en mogelijkheden in jouw stad.",
+            "We bevestigen je aanmelding per e-mail en houden je op de hoogte van nieuws en mogelijkheden in jouw stad.",
           ],
           [
-            "Wanneer start MOVRR in mijn stad?",
-            "MOVRR start stad voor stad. Zodra de planning voor jouw stad bekend is, laten we het je weten.",
+            "Hoe zie ik wat er in mijn stad beschikbaar is?",
+            "Kijk in de app welke campagnes, groepsritten en beloningen voor jou beschikbaar zijn. Met stadsupdates hoor je ook wat er aankomt.",
           ],
           [
             "Zit ik ergens aan vast?",
-            "Nee. Aanmelden voor de wachtlijst is vrijblijvend.",
+            "Nee. Je kunt je op elk moment afmelden voor de updates.",
           ],
           [
             "Kan ik me aanmelden als merk of partner?",
@@ -91,21 +91,21 @@ export function WaitlistExplore({
         nextImage: "Next image",
         cityTitle: "City by city.",
         cityBody:
-          "We’re building MOVRR in the Randstad. Choose a city to prefill it in your registration.",
+          "Choose the city where you ride or want to work with MOVRR. We’ll fill it in for you.",
         cityCta: "Choose this city",
         faq: "Questions? Answered.",
         questions: [
           [
             "What happens after I join?",
-            "You’re on the waitlist. We’ll email you with news and opportunities in your city.",
+            "We’ll confirm your registration by email and keep you posted about news and opportunities in your city.",
           ],
           [
-            "When will MOVRR launch in my city?",
-            "MOVRR is launching city by city. We’ll let you know when the plans for your city are confirmed.",
+            "How do I see what’s available in my city?",
+            "Check the app for campaigns, community rides and rewards available to you. City updates let you know what’s coming.",
           ],
           [
             "Am I committing to anything?",
-            "No. Joining the waitlist is entirely optional.",
+            "No. You can unsubscribe from updates at any time.",
           ],
           [
             "Can I register as a brand or partner?",

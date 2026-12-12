@@ -193,7 +193,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
                 }`}
                 asChild
               >
-                <Link href={withLocalePath(locale, "/waitlist")}>
+                <Link href={withLocalePath(locale, "/app")}>
                   {copy.navigation.getStarted}
                 </Link>
               </Button>
@@ -278,12 +278,12 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
                 <Link
                   href="https://app.movrr.nl/auth/signin"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-sm font-medium text-movrr-text-inverse/40 transition-opacity duration-150 hover:opacity-70"
+                  className="text-sm font-medium text-movrr-text-inverse/75 transition-colors duration-150 hover:text-movrr-text-inverse"
                 >
                   {copy.navigation.signIn}
                 </Link>
                 <Link
-                  href={withLocalePath(locale, "/waitlist")}
+                  href={withLocalePath(locale, "/app")}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="ml-auto inline-flex items-center rounded-full border border-movrr-text-inverse/20 px-5 py-2.5 text-sm font-semibold text-movrr-text-inverse transition-colors duration-150 hover:bg-movrr-text-inverse/10"
                 >

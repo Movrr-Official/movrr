@@ -189,7 +189,6 @@ export function buildMachineDocument(
     branding: dictionary.common.branding,
     navigation: dictionary.common.navigation,
     footer: dictionary.common.footer,
-    earlyAccess: dictionary.common.earlyAccess,
     consent: dictionary.common.consent,
     systemStatus: dictionary.common.systemStatus,
   };
@@ -221,8 +220,8 @@ export function buildMachineDocument(
             type: "table",
             headers:
               locale === "nl"
-                ? ["Lancering", "Steden"]
-                : ["Launch", "Cities"],
+                ? ["Stadsupdates", "Steden"]
+                : ["City updates", "Cities"],
             rows: [
               [
                 dictionary.pages.waitlist.hero.citiesLabel,

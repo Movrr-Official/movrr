@@ -1,5 +1,6 @@
 // Install optional QA tooling in ignored storage; see docs/app-showcase/README.md.
 import { createRequire } from "node:module";
+import assert from "node:assert/strict";
 import path from "node:path";
 import { mkdir, writeFile } from "node:fs/promises";
 const toolingRoot = process.env.APP_QA_TOOLS_DIR;
@@ -26,7 +27,7 @@ const report = [];
 for (const route of ["/app", "/nl/app"]) {
   for (const width of [320, 390, 768, 1024, 1440]) {
     const context = await browser.newContext({
-      viewport: { width, height: 900 },
+      viewport: { width, height: width === 320 ? 568 : 900 },
       reducedMotion: "reduce",
     });
     const page = await context.newPage();
@@ -44,10 +45,19 @@ for (const route of ["/app", "/nl/app"]) {
     });
     const reject = page.getByRole("button", {
       name:
-        route === "/app" ? "Reject non-essential" : "Niet-essentiële weigeren",
+        route === "/app" ? "Reject non-essential" : "Alleen noodzakelijk",
       exact: true,
     });
     if (await reject.count()) await reject.click();
+    const heroStores = page.locator("main > section").first().locator(
+      'a[href*="apps.apple.com"], a[href*="play.google.com"]',
+    );
+    const storesAboveFold = await heroStores.evaluateAll((links) =>
+      links.length === 2 && links.every((link) => {
+        const { top, bottom, width, height } = link.getBoundingClientRect();
+        return top >= 0 && bottom <= innerHeight && width >= 44 && height >= 44;
+      }),
+    );
     for (const section of await page.locator("main > section").all()) {
       await section.scrollIntoViewIfNeeded();
     }
@@ -111,6 +121,26 @@ for (const route of ["/app", "/nl/app"]) {
         summary: n.failureSummary,
       })),
     }));
+    if (width === 320) {
+      const menu = page.locator("header button[aria-expanded]");
+      await menu.click();
+      const nav = page.getByRole("navigation", {
+        name: route === "/app" ? "Mobile primary navigation" : "Mobiele hoofdnavigatie",
+      });
+      await nav.waitFor();
+      const overlay = nav.locator("..");
+      const mobileApp = overlay.locator(`a[href="${route}"]`);
+      await mobileApp.click({ trial: true });
+      const mobileCTA = await mobileApp.boundingBox();
+      assert.ok(
+        mobileCTA && mobileCTA.y >= 0 && mobileCTA.y + mobileCTA.height <= 568,
+        `Mobile download link is outside the viewport: ${JSON.stringify(mobileCTA)}`,
+      );
+      assert.equal(await overlay.locator('a[href="https://app.movrr.nl/auth/signin"]').count(), 1);
+      await mobileApp.click();
+      await nav.waitFor({ state: "hidden" });
+      assert.equal(new URL(page.url()).pathname, route);
+    }
     if ([390, 768, 1440].includes(width)) {
       await page.evaluate(() => scrollTo(0, 0));
       await page.screenshot({
@@ -119,6 +149,7 @@ for (const route of ["/app", "/nl/app"]) {
       });
     }
     if (route === "/app" && [390, 1440].includes(width)) {
+      await heroStores.last().screenshot({ path: `${dir}/google-play-${width}.png` });
       for (const section of await page.locator("main > section").all()) {
         await section.screenshot({
           path: `${dir}/${width}-${await section.getAttribute("aria-labelledby")}.png`,
@@ -134,6 +165,12 @@ for (const route of ["/app", "/nl/app"]) {
       await img.decode();
       return img.naturalWidth > 0;
     });
+    const campaignTopic = page.locator('[aria-labelledby="campaign-details-title"] summary').last();
+    await campaignTopic.focus();
+    await page.keyboard.press("Enter");
+    const campaignOpened = await campaignTopic.evaluate((el) => el.parentElement.open);
+    await page.keyboard.press("Space");
+    const campaignClosed = await campaignTopic.evaluate((el) => !el.parentElement.open);
     const result = {
       route,
       width,
@@ -143,6 +180,9 @@ for (const route of ["/app", "/nl/app"]) {
       issues,
       heatmapOpened,
       heatmapLoaded,
+      storesAboveFold,
+      campaignOpened,
+      campaignClosed,
     };
     report.push(result);
     console.log(
@@ -155,6 +195,8 @@ for (const route of ["/app", "/nl/app"]) {
         errors: result.errors,
         issues: result.issues.map((v) => ({ id: v.id, count: v.nodes.length })),
         heatmapOpened,
+        storesAboveFold,
+        campaignDisclosure: campaignOpened && campaignClosed,
       }),
     );
     await context.close();
@@ -173,10 +215,40 @@ console.log(
 );
 await plain.screenshot({ path: `${dir}/no-js.png`, fullPage: true });
 await noJS.close();
+const cityContext = await browser.newContext({
+  viewport: { width: 390, height: 844 },
+  reducedMotion: "reduce",
+});
+const cityPage = await cityContext.newPage();
+const cityField = cityPage.locator("#wl-city");
+await cityPage.route("**/api/geo", (request) => request.fulfill({ json: {} }));
+await cityPage.goto(`${baseUrl}/waitlist`);
+await cityPage.evaluate(() => sessionStorage.setItem(
+  "movrr-waitlist-draft", JSON.stringify({ city: "Oost-Souburg" }),
+));
+await cityPage.reload();
+await cityPage.waitForFunction(() =>
+  JSON.parse(sessionStorage.getItem("movrr-waitlist-draft"))?.city === "",
+);
+assert.equal(await cityField.inputValue(), "");
+await cityField.fill("Eindhoven");
+await cityPage.waitForFunction(() => {
+  const draft = JSON.parse(sessionStorage.getItem("movrr-waitlist-draft"));
+  return draft?.city === "Eindhoven" && draft.citySource === "entered";
+});
+await cityPage.reload();
+await cityPage.waitForFunction(() => document.querySelector("#wl-city")?.value === "Eindhoven");
+await cityPage.goto(`${baseUrl}/nl/waitlist?audience=brand&city=Den%20Haag`);
+await cityPage.waitForFunction(() => document.querySelector("#wl-city")?.value === "Den Haag");
+await cityContext.close();
+console.log("City Updates draft, locale and explicit city checks passed");
 const motion = await browser.newContext({
   viewport: { width: 1440, height: 900 },
 });
 const mp = await motion.newPage();
+const explore = mp.locator('main a[href="#ride-map"]');
+const store = mp.locator('main a[href*="apps.apple.com"]').first();
+const play = mp.locator('main a[href*="play.google.com"]').first();
 await mp.goto(`${baseUrl}/app`, { waitUntil: "networkidle" });
 const rejectMotion = mp.getByRole("button", {
   name: "Reject non-essential",
@@ -184,7 +256,9 @@ const rejectMotion = mp.getByRole("button", {
 });
 if (await rejectMotion.count()) await rejectMotion.click();
 for (const link of [
-  mp.locator("main a").first(),
+  store,
+  play,
+  explore,
   mp.locator("main a[href*=contact]"),
 ]) {
   await link.hover();
@@ -214,15 +288,11 @@ for (const link of [
     throw new Error("CTA keyboard arrow effect missing");
 }
 await mp.emulateMedia({ reducedMotion: "reduce" });
-await mp.locator("main a").first().hover();
-if (
-  await mp
-    .locator("main a")
-    .first()
-    .locator("svg")
-    .evaluate((el) => getComputedStyle(el).transform !== "none")
-)
-  throw new Error("CTA arrow ignores reduced motion");
+for (const link of [store, play, explore]) {
+  await link.hover();
+  if (await link.locator("svg").evaluate((el) => getComputedStyle(el).transform !== "none"))
+    throw new Error("CTA arrow ignores reduced motion");
+}
 await mp.screenshot({ path: `${dir}/standard-motion.png` });
 await motion.close();
 await writeFile(`${dir}/report.json`, JSON.stringify(report, null, 2));
@@ -244,14 +314,17 @@ if (
       r.phoneFrames !== 5 ||
       r.scrollWidth > r.width ||
       r.h1 !== 1 ||
-      r.sections !== 7 ||
+      r.sections !== 8 ||
       r.errors.length ||
       r.issues.length ||
       !r.heatmapOpened ||
       !r.heatmapLoaded ||
+      !r.storesAboveFold ||
+      !r.campaignOpened ||
+      !r.campaignClosed ||
       r.cls > 0.1 ||
       !r.footerApp ||
-      r.navbarApp ||
+      !r.navbarApp ||
       r.images.some((i) => !i.loaded),
   )
 )

@@ -3,13 +3,17 @@ export const appShowcaseCopy = {
     metadata: {
       title: "The MOVRR rider app",
       description:
-        "Explore the MOVRR cycling app: GPS ride tracking, eligible MOVRR Points, your Wallet, campaigns and community rides. Join the rider early-access waitlist.",
+        "Download the MOVRR cycling app to track rides with GPS, earn MOVRR Points for eligible rides and explore campaigns and community rides.",
     },
     eyebrow: "The MOVRR rider app",
     title: ["Movement", "that earns."],
     intro:
       "Track your daily rides and progress. Earn MOVRR Points for eligible, verified movement.",
-    primary: "Join rider early access",
+    download: {
+      label: "Download the MOVRR app",
+      apple: "Download MOVRR on the App Store",
+      google: "Download MOVRR on Google Play",
+    },
     secondary: "Explore the app",
     preview:
       "Real app captures. Preview data illustrates the experience; balances, rides and campaigns shown are examples, not live offers or promised results.",
@@ -55,6 +59,12 @@ export const appShowcaseCopy = {
     campaigns: {
       title: "More ways to ride.",
       body: "Campaigns are optional. Discover what is available, read the details and decide whether a campaign fits your riding.",
+      alt: "Genuine MOVRR Campaigns iOS capture showing a sample Utrecht campaign",
+      caption: "Campaign discovery · iOS preview",
+    },
+    campaignDetails: {
+      title: "Campaign details.",
+      body: "See where a campaign runs, when bonuses apply and what you need to do to take part.",
       topics: [
         {
           title: "Campaign Zones",
@@ -69,11 +79,10 @@ export const appShowcaseCopy = {
           body: "You can track standard cycling rides without joining a campaign. Campaign availability and participation requirements vary.",
         },
       ],
-      alt: "Genuine MOVRR Campaigns iOS capture showing a sample Utrecht campaign",
       studioAlt:
         "Approved MOVRR studio mockup showing Campaign Details, a Campaign Zone and Hot Zone legend",
       caption:
-        "Campaign discovery + Campaign Details · preview examples, not live opportunities",
+        "Campaign Details · studio mockup of an example campaign",
     },
     progress: {
       title: "Every ride moves you forward.",
@@ -108,7 +117,7 @@ export const appShowcaseCopy = {
     },
     closing: {
       title: "Make room for more movement.",
-      body: "Be part of what comes next. Join the rider waitlist to hear about early access and launch availability.",
+      body: "Download MOVRR and track your next ride.",
       secondary: "Questions? Get in touch",
     },
   },
@@ -116,13 +125,17 @@ export const appShowcaseCopy = {
     metadata: {
       title: "De MOVRR fietsapp",
       description:
-        "Ontdek de MOVRR fietsapp: GPS-ritregistratie, MOVRR Points voor geldige ritten, je Wallet, campagnes en groepsritten. Meld je aan voor vroege toegang.",
+        "Download de MOVRR fietsapp, houd je ritten bij met gps, verdien MOVRR Points voor geldige ritten en ontdek campagnes en groepsritten.",
     },
     eyebrow: "De MOVRR fietsapp",
     title: ["Beweging", "die beloont."],
     intro:
       "Volg je dagelijkse ritten en voortgang. Verdien MOVRR Points voor beweging die aan de voorwaarden voldoet en is geverifieerd.",
-    primary: "Meld je aan voor vroege toegang",
+    download: {
+      label: "Download de MOVRR-app",
+      apple: "Download MOVRR in de App Store",
+      google: "Download MOVRR op Google Play",
+    },
     secondary: "Ontdek de app",
     preview:
       "Echte appbeelden. Voorbeeldgegevens laten de werking zien; getoonde saldi, ritten en campagnes zijn geen actuele aanbiedingen of beloofde resultaten.",
@@ -168,6 +181,12 @@ export const appShowcaseCopy = {
     campaigns: {
       title: "Meer manieren om te fietsen.",
       body: "Campagnes zijn optioneel. Ontdek wat beschikbaar is, lees de details en bepaal of een campagne bij jouw ritten past.",
+      alt: "Echte MOVRR Campaigns-opname op iOS met een voorbeeldcampagne in Utrecht",
+      caption: "Campagnes ontdekken · iOS-voorbeeld",
+    },
+    campaignDetails: {
+      title: "Campagnedetails.",
+      body: "Bekijk waar een campagne loopt, wanneer er bonuspunten zijn en wat je moet doen om mee te doen.",
       topics: [
         {
           title: "Campaign Zones",
@@ -182,11 +201,10 @@ export const appShowcaseCopy = {
           body: "Je kunt standaardritten vastleggen zonder aan een campagne deel te nemen. Beschikbaarheid en deelnamevoorwaarden verschillen per campagne.",
         },
       ],
-      alt: "Echte MOVRR Campaigns-opname op iOS met een voorbeeldcampagne in Utrecht",
       studioAlt:
         "Goedgekeurde MOVRR studiomockup met Campaign Details, een Campaign Zone en Hot Zone-legenda",
       caption:
-        "Campagnes ontdekken + Campaign Details · voorbeelden, geen actuele mogelijkheden",
+        "Campaign Details · studiomockup van een voorbeeldcampagne",
     },
     progress: {
       title: "Elke rit brengt je verder.",
@@ -221,7 +239,7 @@ export const appShowcaseCopy = {
     },
     closing: {
       title: "Maak ruimte voor meer beweging.",
-      body: "Doe mee met wat hierna komt. Meld je aan als fietser voor updates over vroege toegang en beschikbaarheid bij de lancering.",
+      body: "Download MOVRR en houd je volgende rit bij.",
       secondary: "Vragen? Neem contact op",
     },
   },

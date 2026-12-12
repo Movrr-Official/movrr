@@ -2,7 +2,7 @@
 
 Routes: `/app` and `/nl/app`. Both use the existing localized marketing shell,
 Navbar, Footer, Manrope font, semantic brand tokens, `movrr-shell` container,
-breakpoints and CTA conventions. Only the Footer gains a navigation link.
+breakpoints and CTA conventions. The navbar CTA and Footer link lead to the app page.
 The page is a server component; native disclosures work without JavaScript.
 
 ## Composition and responsive decisions
@@ -12,7 +12,8 @@ The page is a server component; native disclosures work without JavaScript.
 | Hero        | Oversized editorial type beside one dominant, approved handlebar studio photograph                                           | Copy and actions lead into a compact, landscape product photograph                                      |
 | Ride Map    | Wide neutral stage with numbered annotations, a full native map capture and an expandable heatmap                            | Annotations follow the map in reading order; the optional heatmap stays collapsed                       |
 | Wallet      | Two-column editorial spread: a full framed Wallet capture and a wide Earnings Performance detail, each with its own caption  | Framed Wallet followed by the compact earnings detail                                                   |
-| Campaigns   | Three-part magazine layout: tall discovery capture, header and studio Campaign Details image, native explanatory disclosures | Header, focused studio image and discovery capture, followed by full-width disclosures on narrow phones |
+| Campaigns   | Tall discovery capture next to the campaign introduction | Introduction followed by the discovery capture |
+| Campaign Details | Separate section with the studio mockup alongside the introduction and zone disclosures | Introduction, studio mockup and zone disclosures in reading order |
 | Progress    | Ruled progression list beside a daily-progress excerpt and original achievement medallions                                   | Progress and artwork lead into the numbered progression list                                            |
 | Community   | Illustrative group-ride scene below an editorial introduction; a narrow real Community Ride capture spans the side           | Photograph and overlapping app capture retain the photography-led composition                           |
 | Closing CTA | Short, image-free conversion band with a large statement and separate action column                                          | Concise statement, explanation and comfortable full-height actions                                      |
@@ -23,12 +24,13 @@ reduced-motion preferences disable new transitions. Content is visible immediate
 
 ## Content and conversion
 
-- Primary links use `waitlistHref(locale, "rider")`, producing
-  `/waitlist?audience=rider` and `/nl/waitlist?audience=rider`.
+- Both locales show MOVRR's public App Store and Google Play listings in the
+  hero and closing section. The buttons use MOVRR's CTA styling and optimized
+  store icons sourced from The Conservatory project.
 - Secondary hero action goes to `#ride-map`; closing support action uses the
-  existing localized `/contact` route. No store listing or download link is invented.
-- Early-access availability is stated beside the CTAs. Captures are explicitly
-  identified as examples; sample campaigns and rides are not live opportunities.
+  existing localized `/contact` route.
+- Captures are explicitly identified as examples. The app shows current
+  campaigns and rides.
 - Copy qualifies points with eligibility, verification and applicable conditions.
   Campaign bonuses depend on settlement. No guaranteed redemptions, cash value,
   partner endorsements, adoption statistics or environmental savings are claimed.
@@ -77,41 +79,19 @@ labels, descriptive image alternatives and focus-visible treatments are explicit
 Relevant commands:
 
 ```text
-npx tsc --noEmit
+npm run lint
 npm run verify:i18n
-npm run build -- --webpack
-node scripts/verify-app-page.mjs
-npm run verify:seo
+node --test scripts/tests/*.test.mjs
+npm run build
+npm start
 ```
 
-`verify-app-page.mjs` checks both routes' actual server HTML, metadata, schema,
-CTA destinations, footer-only discovery, localized sitemap inclusion and retained
-asset integrity. It defaults to a server at `http://localhost:3218`; override with
-`APP_BASE_URL`.
-
-The production build uses webpack for this isolated worktree because Turbopack
-rejects its dependency junction outside the inferred filesystem root. This does
-not change the repository build configuration. Existing `next/font` downloads
-require network access for the real Manrope font during the build.
-
-Three unrelated baseline checks remain outside this change:
-
-- Full ESLint reports `react-hooks/set-state-in-effect` at
-  `components/waitlist/WaitlistForm.tsx:96`, already present in the base commit.
-  Changed-file lint passes.
-- A whole-page axe audit after cookie dismissal flags the existing desktop
-  early-access badge at 4.48:1 contrast (required: 4.5:1). New page content has
-  zero axe violations. The shared banner is unchanged.
-- The global SEO verifier reaches the existing `/icon` asset check and reports 404. Next emits `/icon.png`. Shared icon metadata and legal-session files were
-  not modified. The dedicated showcase metadata and sitemap checks pass.
-
-Automated Chromium verification covers both locales at 320, 390, 768, 1024 and
-1440 CSS pixels. The production Manrope font is checked in the captured state.
-New page content passes axe WCAG A/AA checks at all ten combinations, with no
-horizontal overflow, runtime errors or failed visible images. Keyboard activation
-opens the heatmap and its image decodes successfully. Content also renders with
-JavaScript disabled; normal and reduced-motion states are captured. Whole-page
-and individual-section screenshots are visually inspected for composition variety.
+Run `node scripts/verify-app-page.mjs`, `node scripts/verify-seo.mjs`, and
+`node scripts/verify-legal.mjs` against the production preview. Set `APP_BASE_URL`,
+`SEO_BASE_URL`, and `LEGAL_BASE_URL` to the preview origin. The checks cover
+localized app content, metadata, navigation, store destinations, asset integrity,
+sitemaps, public icons, and legal content. The build downloads Manrope through
+`next/font`.
 
 To repeat the browser checks without adding production dependencies:
 
@@ -119,24 +99,20 @@ To repeat the browser checks without adding production dependencies:
 npm install --prefix .tmp/app-showcase/tools --no-save --package-lock=false playwright @axe-core/playwright
 ```
 
-Set `APP_QA_TOOLS_DIR` to that tools directory, then run
-`node scripts/verify-app-browser.mjs` against the production server. Set
-`APP_QA_BROWSER` to an existing Chromium executable if the toolkit's default
-browser is unavailable. Output goes to ignored `.tmp/app-showcase/browser`;
-`APP_QA_OUTPUT_DIR` can override it. Raw captures/reports are disposable and must
-not be committed. The test fails on page-content accessibility errors, overflow,
-image failures, runtime exceptions, broken heatmap keyboard behavior or CLS above
-0.1. It also captures the unchanged homepage and riders page as design references.
-No deployment or publication is part of this change. Physical iOS/Android browser
-and assistive-technology review remain release follow-ups.
+Set `APP_QA_TOOLS_DIR` to that tools directory and run
+`node scripts/verify-app-browser.mjs` against the same preview. Set
+`APP_QA_BROWSER` to a Chromium executable if the default browser is unavailable.
+Captures and reports go to ignored `.tmp/app-showcase/browser` by default.
+`APP_QA_OUTPUT_DIR` overrides that location.
 
-Final production browser pass: 19 October 2026. All ten route/width combinations
-pass. Measured CLS is 0.025?0.048, below the 0.1 test threshold. Optimized image
-transfers are approximately 215?278 KB before optional heatmap expansion in these
-local Chromium checks; these are lab observations, not field Core Web Vitals.
-Asset counts, sizes and capture provenance are recorded in `assets.json`. No additional page-specific
-client JavaScript is required. The seven existing legacy-signup redirect tests
-also pass after fast-forwarding the isolated branch to concurrent remote main.
+The browser check covers both locales at 320, 390, 768, 1024, and 1440 CSS pixels.
+It checks store buttons above the fold, mobile navigation, axe WCAG A/AA rules on
+main content, keyboard disclosures, image loading, overflow, CLS, and runtime
+exceptions. It also checks City Updates draft behavior with mocked geolocation
+and store arrow behavior with standard and reduced motion. Physical iOS and
+Android browsers and assistive technologies require separate checks.
+
+Asset counts, sizes and capture provenance are recorded in `assets.json`.
 
 Full-screen captures share the hero-matched slim graphite presentation frame. Its Dynamic Island hardware is a presentation treatment; the native source device remains recorded accurately. Earnings and daily progress remain labelled detail excerpts. The closing CTA uses `--movrr-bg-primary`, matching the hero. CTA arrows shift and rotate on hover and keyboard focus (the explore arrow shifts downward); reduced motion disables these effects.
 

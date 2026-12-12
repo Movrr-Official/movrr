@@ -5,6 +5,10 @@ import { createHash } from "node:crypto";
 import sharp from "sharp";
 
 const base = process.env.APP_BASE_URL ?? "http://localhost:3218";
+const stores = [
+  "https://apps.apple.com/nl/app/movrr-ride-earn-rewards/id6819029689",
+  "https://play.google.com/store/apps/details?id=nl.movrr.app",
+];
 const manifest = JSON.parse(
   await readFile("docs/app-showcase/assets.json", "utf8"),
 );
@@ -49,8 +53,16 @@ for (const prefix of ["", "/nl"]) {
   )?.[1];
   assert(main, "main landmark is present in server HTML");
   assert.equal((main.match(/<h1\b/g) ?? []).length, 1);
-  assert.equal((main.match(/<section\b/g) ?? []).length, 7);
-  assert.equal((main.match(/aria-labelledby=/g) ?? []).length, 7);
+  assert.equal((main.match(/<section\b/g) ?? []).length, 8);
+  assert.equal((main.match(/aria-labelledby=/g) ?? []).length, 8);
+  const discovery = main.match(/<section\b[^>]*aria-labelledby="campaigns-title"[^>]*>([\s\S]*?)<\/section>/);
+  const details = main.match(/<section\b[^>]*aria-labelledby="campaign-details-title"[^>]*>([\s\S]*?)<\/section>/);
+  assert(discovery && details);
+  assert.equal(discovery.index + discovery[0].length, details.index);
+  assert.match(discovery[1], /data-app-phone="campaigns"/);
+  assert.doesNotMatch(discovery[1], /studio-campaign/);
+  assert.match(details[1], /studio-campaign/);
+  assert.equal((details[1].match(/<summary\b/g) ?? []).length, 3);
   assert.match(
     html,
     new RegExp(`rel="canonical" href="https://movrr.nl${pathname}"`),
@@ -61,7 +73,13 @@ for (const prefix of ["", "/nl"]) {
     html,
     /property="og:url" content="https:\/\/movrr.nl(?:\/nl)?\/app"/,
   );
-  assert.match(main, new RegExp(`href="${prefix}/waitlist\\?audience=rider"`));
+  const hero = main.slice(0, main.indexOf("</section>"));
+  const closing = main.slice(main.lastIndexOf("<section"));
+  for (const url of stores) {
+    assert(hero.includes(`href="${url}"`), `Hero links to ${url}`);
+    assert(closing.includes(`href="${url}"`), `Closing section links to ${url}`);
+  }
+  assert.doesNotMatch(main, /href="(?:\/nl)?\/waitlist/);
   assert.match(main, /href="#ride-map"/);
   for (const name of [
     "ride-map",
@@ -75,12 +93,11 @@ for (const prefix of ["", "/nl"]) {
   assert.match(main, /<summary\b/);
   assert.match(main, /fetchPriority="high"/);
   assert.match(main, /loading="lazy"/);
-  assert.doesNotMatch(main, /apps\.apple\.com|play\.google\.com/);
   const header = markup.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
-  assert.doesNotMatch(
+  assert.match(
     header,
     new RegExp(`href="${pathname}"`),
-    "app is absent from navbar",
+    "navbar leads riders to the app",
   );
   const footer = markup.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
   assert.match(footer, new RegExp(`href="${pathname}"`));

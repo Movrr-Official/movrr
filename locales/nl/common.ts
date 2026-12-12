@@ -43,14 +43,14 @@ export const nl: Dictionary = {
       brands: "Merken",
       riders: "Fietsers",
       signIn: "Inloggen",
-      getStarted: "Aan de slag",
+      getStarted: "Download de app",
       openMenu: "Navigatiemenu openen",
       closeMenu: "Navigatiemenu sluiten",
     },
     footer: {
       ctaTitle: "Laat elke rit meetellen.",
       ctaBody: "Voor fietsers, merken en de stad.",
-      startEarning: "Meld je aan",
+      startEarning: "Download de app",
       talkToSales: "Bespreek een campagne",
       tagline: "Elke rit beloond. Elk bereik onderbouwd.",
       sectionPlatform: "Platform",
@@ -183,9 +183,9 @@ export const nl: Dictionary = {
           "MOVRR beloont geverifieerde fietsritten en geeft merken aantoonbaar bereik in de stad.",
       },
       waitlist: {
-        title: "Meld je aan voor de wachtlijst",
+        title: "Updates voor jouw stad",
         description:
-          "MOVRR start stad voor stad. Meld je aan als fietser, merk of partner en hoor als eerste wanneer jouw stad aan de beurt is.",
+          "Ontvang MOVRR-updates voor jouw stad. Meld je aan als fietser of laat weten dat je interesse hebt in een campagne of samenwerking.",
       },
       howItWorks: {
         title: "Zo werkt het",
@@ -230,7 +230,7 @@ export const nl: Dictionary = {
       careers: {
         title: "Werken bij",
         description:
-          "Lees meer over werken bij MOVRR en stuur ons een open sollicitatie.",
+          "Lees hoe we bij MOVRR werken aan stedelijke mobiliteit en stuur ons een open sollicitatie.",
       },
       contact: {
         title: "Contact",
@@ -283,7 +283,7 @@ export const nl: Dictionary = {
         titleLine2: "telt.",
         description:
           "Fiets door de stad en verdien met elke kilometer. Merken bereiken mensen waar ze echt onderweg zijn.",
-        riderCta: "Meld je aan als fietser",
+        riderCta: "Download de app",
         brandCta: "Bekijk de mogelijkheden",
       },
       valueStrip: {
@@ -454,30 +454,30 @@ export const nl: Dictionary = {
     },
     waitlist: {
       hero: {
-        wave: "Golf 01",
-        titleLine1: "Als eerste",
-        titleLine2: "de stad in.",
+        wave: "Stadsupdates",
+        titleLine1: "Jouw stad.",
+        titleLine2: "Wat komt eraan?",
         description:
-          "MOVRR start stad voor stad. Meld je aan en hoor als eerste wanneer jouw stad aan de beurt is.",
+          "Ontvang updates over fietsen met MOVRR, merkcampagnes en samenwerkingen in jouw stad.",
         citiesLabel: "Steden in beeld",
         cities: ["Rotterdam", "Den Haag", "Amsterdam", "Utrecht"],
       },
       form: {
-        heading: "Meld je aan.",
+        heading: "Blijf op de hoogte.",
         introduction:
-          "We beginnen in Rotterdam en Den Haag. Wie op de wachtlijst staat, krijgt als eerste bericht en toegang.",
+          "Vertel ons waar je fietst of met MOVRR wilt samenwerken. Zo kunnen we je relevante updates sturen.",
         benefits: [
           {
-            label: "Als eerste op de hoogte",
-            note: "Je krijgt bericht zodra MOVRR in jouw stad start.",
+            label: "Nieuws uit jouw stad",
+            note: "Hoor wat er speelt rond MOVRR in jouw stad.",
           },
           {
-            label: "Als eerste toegang",
-            note: "Probeer MOVRR vóór de openbare lancering en deel je ervaring.",
+            label: "Mogelijkheden om mee te doen",
+            note: "Ontvang nieuws over ritten, campagnes of samenwerkingen die bij je passen.",
           },
           {
             label: "Zonder verplichtingen",
-            note: "Aanmelden kost niets en verplicht je nergens toe.",
+            note: "Meld je aan voor updates. Afmelden kan altijd.",
           },
         ],
         audienceLabel: "Ik ben een",
@@ -486,8 +486,8 @@ export const nl: Dictionary = {
             id: "rider",
             label: "Fietser",
             description:
-              "Je fietst door de stad en wilt je kilometers laten meetellen.",
-            submitLabel: "Meld me aan als fietser",
+              "Je fietst door de stad en wilt weten wat er voor fietsers te doen is.",
+            submitLabel: "Ontvang updates voor fietsers",
             namePlaceholder: "Je naam",
           },
           {
@@ -529,15 +529,15 @@ export const nl: Dictionary = {
         submitting: "Aanmelden…",
         noSpam: "Alleen relevante updates. Afmelden kan altijd.",
         success: {
-          eyebrow: "Je staat op de wachtlijst.",
+          eyebrow: "Bedankt voor je aanmelding.",
           title: "Je bent erbij.",
-          cityPrefix: "Je krijgt bericht zodra MOVRR start in",
+          cityPrefix: "We houden je op de hoogte van MOVRR in",
           cityFallback: "jouw stad",
           registeredAs: "Geregistreerd als",
           instagram: {
             eyebrow: "Blijf op de hoogte",
             heading: "Volg ons op Instagram.",
-            body: "Volg @movrr.app voor nieuws over de lancering en een kijkje achter de schermen.",
+            body: "Volg @movrr.app voor nieuws uit de stad en een kijkje achter de schermen.",
             cta: "Volg ons op Instagram",
           },
           audienceNames: {
@@ -669,7 +669,7 @@ export const nl: Dictionary = {
         titleLine2: "levert iets op.",
         description:
           "Je gewone fietsritten leveren MOVRR Points op. Met een merkcampagne verdien je extra.",
-        cta: "Meld je aan",
+        cta: "Download de app",
         stats: [
           { value: "Automatisch", label: "Vanaf je eerste rit" },
           { value: "Elke km", label: "Op basis van gereden afstand" },
@@ -871,13 +871,13 @@ export const nl: Dictionary = {
         notes: [
           "De prognose is gebaseerd op verwachte deelname en ritgegevens.",
           "Iedere deelnemer kiest bewust voor jouw campagne.",
-          "Na de start vervangen werkelijke campagneresultaten de prognose.",
+          "Campagnerapportages gebruiken geverifieerde ritgegevens.",
         ],
         cityQuestion: "In welke stad wil je starten?",
         changeCity: "Kies een andere stad",
         statuses: {
           live: "Actief",
-          upcoming: "Binnenkort",
+          upcoming: "In voorbereiding",
           planned: "Gepland",
         },
         country: "Nederland",
@@ -907,7 +907,7 @@ export const nl: Dictionary = {
         talk: "Bespreek de uitkomst",
         reset: "Opnieuw berekenen",
         disclaimer:
-          "Deze prognose gebruikt aannames van vóór de lancering. Na de start tonen we werkelijke campagneresultaten.",
+          "De schatting hangt af van deelname, campagnelocaties en planning.",
         methodology: "Zo komt de prognose tot stand",
         participation: "Deelname fietsers",
         impressions: "Contactmomenten",
@@ -919,7 +919,7 @@ export const nl: Dictionary = {
         activationSuffix: "weken als standaardduur",
         multiplierSuffix: "voor het gecombineerde bereik van meerdere steden",
         dataBasisValue:
-          "Aannames van vóór de lancering. Na de start gebruiken we geverifieerde campagneresultaten.",
+          "Aannames over deelname, afstand en campagneduur.",
       },
     },
     riders: {
@@ -928,7 +928,7 @@ export const nl: Dictionary = {
         titleLine2: "Je punten lopen op.",
         description:
           "Elke geverifieerde kilometer levert MOVRR Points op. Wissel ze in voor fietsartikelen, eten, vouchers en meer.",
-        primary: "Meld je aan",
+        primary: "Download de app",
         secondary: "Bekijk de beloningen",
         imageAlt: "Fietser onderweg met MOVRR",
       },
@@ -1151,7 +1151,7 @@ export const nl: Dictionary = {
         { label: "Opgericht", value: "2024" },
         { label: "Hoofdkantoor", value: "Rotterdam, Nederland" },
         { label: "Categorie", value: "Beloningen voor fietsritten" },
-        { label: "Markten", value: "Start in Europa" },
+        { label: "Fietsapp", value: "Beschikbaar op iOS en Android" },
       ],
       coverageTitle: "In de media",
       selectedCoverage: "Een selectie van publicaties",
@@ -1243,11 +1243,11 @@ export const nl: Dictionary = {
             },
             {
               q: "Hoe kan ik MOVRR gebruiken?",
-              a: "Meld je aan en maak een account zodra MOVRR in jouw stad beschikbaar is. Vanaf je eerste geverifieerde kilometer verdien je MOVRR Points.",
+              a: "Download de MOVRR-app en maak een account aan. Houd je ritten bij en verdien MOVRR Points voor geverifieerde fietsritten die aan de voorwaarden voldoen.",
             },
             {
               q: "In welke steden is MOVRR beschikbaar?",
-              a: "MOVRR begint in Rotterdam en Den Haag en breidt daarna uit naar andere Europese steden. Als je op de wachtlijst staat, krijg je bericht zodra jouw stad aan de beurt is.",
+              a: "Je kunt MOVRR downloaden op iOS en Android. Campagnes, groepsritten en beloningen kunnen per locatie verschillen. Kijk in de app wat er voor jou beschikbaar is, of meld je aan voor updates over jouw stad.",
             },
           ],
         },

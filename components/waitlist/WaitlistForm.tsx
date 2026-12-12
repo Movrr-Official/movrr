@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
@@ -18,6 +18,8 @@ import {
 } from "@/lib/waitlist/prefill";
 import type { WaitlistCopy } from "@/locales/types";
 import type { Locale } from "@/lib/i18n/config";
+
+const subscribeToHydration = () => () => {};
 
 export function WaitlistForm({
   copy,
@@ -47,7 +49,8 @@ export function WaitlistForm({
   const [showBikeField, setShowBikeField] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [draftReady, setDraftReady] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  // Keep mutable form fields out of the server markup until hydration.
+  const mounted = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const draftHydrated = useRef(false);
 
   const schema = useMemo(
@@ -101,13 +104,6 @@ export function WaitlistForm({
     return () => window.removeEventListener("movrr:waitlist-city", selectCity);
   }, [launchCities, setValue]);
 
-  // Defer interactive fields until after mount so password-manager extensions
-  // (e.g. attributes like data-sharkid / fdprocessedid) cannot mutate SSR HTML
-  // before React hydrates.
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   useEffect(() => {
     if (!mounted || draftHydrated.current) return;
     draftHydrated.current = true;
@@ -134,15 +130,14 @@ export function WaitlistForm({
     if (draft?.name) setValue("name", draft.name);
     if (draft?.email) setValue("email", draft.email);
 
-    // Draft must not override URL or server geo. Also drop stale soft-IP
-    // towns that are not launch markets (legacy drafts like Oost-Souburg).
+    // Explicit URL values take priority over drafts. Only an entered city can
+    // override a server suggestion or restore a city outside the shortlist.
     const draftCity = draft?.city?.trim() ?? "";
-    const draftLaunchCity = draftCity
-      ? matchLaunchCity(draftCity, launchCities)
-      : null;
-    if (!cityFromQuery && !initialCity && draftLaunchCity) {
-      setValue("city", draftLaunchCity);
-    } else if (draftCity && !draftLaunchCity) {
+    const enteredCity = draft?.citySource === "entered";
+    const restoredCity = matchLaunchCity(draftCity, launchCities) ?? (enteredCity ? draftCity : "");
+    if (!cityFromQuery && restoredCity && (!initialCity || enteredCity)) {
+      setValue("city", restoredCity, { shouldDirty: enteredCity });
+    } else if (draftCity && !restoredCity) {
       writeWaitlistDraft({
         audience: draft?.audience,
         name: draft?.name ?? "",
@@ -154,7 +149,7 @@ export function WaitlistForm({
     setDraftReady(true);
 
     // Soft IP city fill: launch markets only (no GPS permission prompt).
-    if (!cityFromQuery && !initialCity && !draftLaunchCity) {
+    if (!cityFromQuery && !initialCity && !restoredCity) {
       void (async () => {
         try {
           const res = await fetch("/api/geo", { cache: "no-store" });
@@ -192,6 +187,7 @@ export function WaitlistForm({
       name: name ?? "",
       email: email ?? "",
       city: cityToStore,
+      citySource: dirtyFields.city ? "entered" : undefined,
     });
   }, [
     audience,

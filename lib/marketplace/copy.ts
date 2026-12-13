@@ -52,7 +52,8 @@ export const copy = {
     explore: "Explore rewards",
     view: "Visit the marketplace",
     picks: "After the ride.",
-    preview: "Catalogue preview · Check availability in the MOVRR app.",
+    availability:
+      "Rewards vary by region. Check availability in the MOVRR app.",
     heading: "All rewards",
     all: "All",
     search: "Search rewards or partners",
@@ -139,8 +140,8 @@ export const copy = {
     explore: "Bekijk beloningen",
     view: "Naar de marketplace",
     picks: "Na de rit.",
-    preview:
-      "Voorbeeld van het aanbod · Bekijk de beschikbaarheid in de MOVRR-app.",
+    availability:
+      "Het aanbod verschilt per regio. Bekijk de beschikbaarheid in de MOVRR-app.",
     heading: "Alle beloningen",
     all: "Alles",
     search: "Zoek beloningen of partners",

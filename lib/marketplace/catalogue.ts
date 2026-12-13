@@ -80,51 +80,32 @@ function toReward(item: z.infer<typeof row>) {
 
 export type Reward = ReturnType<typeof toReward>;
 
-async function read(path: string, key: string, body?: string) {
+// The app's shop feed defines which rewards are listed. Regional and rider
+// eligibility are checked in the app, separately from catalogue discovery.
+async function load() {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!base || !key) throw new Error("Missing catalogue configuration");
-  const response = await fetch(new URL("/rest/v1/" + path, base), {
-    method: body ? "POST" : "GET",
+  const response = await fetch(new URL("/rest/v1/rpc/shop_catalog", base), {
+    method: "POST",
+    redirect: "error",
     headers: {
       apikey: key,
       Authorization: "Bearer " + key,
       "Content-Type": "application/json",
     },
-    body,
+    body: JSON.stringify({ p_actor: null }),
     signal: AbortSignal.timeout(4500),
     cache: "no-store",
   });
   if (!response.ok) throw new Error("Catalogue unavailable");
-  return response.json();
-}
-
-// Read visibility and availability on every request, including after a withdrawal.
-async function load(preview: boolean) {
-  let visible: Set<string> | undefined;
-  if (!preview) {
-    const ids = await read(
-      "reward_catalog?select=id&status=eq.active",
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
-    );
-    visible = new Set(
-      z
-        .array(z.object({ id: z.string().uuid() }))
-        .parse(ids)
-        .map((r) => r.id),
-    );
-    if (!visible.size) return [];
-  }
-  const data = await read(
-    "rpc/shop_catalog",
-    process.env.SUPABASE_SERVICE_ROLE_KEY ?? "",
-    JSON.stringify({ p_actor: null }),
-  );
+  const data = await response.json();
   return z
     .array(z.unknown())
     .parse(data)
     .flatMap((raw) => {
       const item = row.safeParse(raw);
-      if (!item.success || (visible && !visible.has(item.data.id))) return [];
+      if (!item.success) return [];
       return [item.data];
     })
     .sort((a, b) => Number(!!b.is_featured) - Number(!!a.is_featured))
@@ -132,12 +113,9 @@ async function load(preview: boolean) {
 }
 
 export async function catalogue() {
-  const preview =
-    process.env.NODE_ENV === "development" &&
-    process.env.MOVRR_MARKETPLACE_PREVIEW === "1";
   try {
-    return { items: await load(preview), preview, failed: false };
+    return { items: await load(), failed: false };
   } catch {
-    return { items: [], preview, failed: true };
+    return { items: [], failed: true };
   }
 }

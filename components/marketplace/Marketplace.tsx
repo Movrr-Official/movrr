@@ -21,7 +21,7 @@ async function Collection({
   locale,
   compact = false,
 }: Props & { compact?: boolean }) {
-  const { items, failed, preview } = await catalogue();
+  const { items, failed } = await catalogue();
   const t = copy[locale];
   if (!items.length && compact) return null;
   const rewards = compact ? items.slice(0, 3) : items;
@@ -58,9 +58,9 @@ async function Collection({
             </Link>
           )}
         </div>
-        {preview && (
-          <p className="mt-4 text-sm text-movrr-text-brand/85">{t.preview}</p>
-        )}
+        <p className="mt-4 text-sm text-movrr-text-brand/85">
+          {t.availability}
+        </p>
         {items.length ? (
           <Catalogue locale={locale} items={rewards} compact={compact} />
         ) : (

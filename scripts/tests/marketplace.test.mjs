@@ -31,11 +31,14 @@ const coffee = {
   available: true,
   redemption_enabled: true,
   operating_state: "enabled",
+  eligible: true,
+  points_balance: 320,
+  voucher_code: "private",
   internal_notes: "private",
 };
 
-function fixture(rows, mode = "production") {
-  const api = { ids: [{ id: coffee.id }], calls: [] };
+function fixture(rows) {
+  const api = { rows, calls: [] };
   const exports = {};
   runInNewContext(source, {
     exports,
@@ -44,49 +47,70 @@ function fixture(rows, mode = "production") {
     require: (name) => (name === "server-only" ? {} : require(name)),
     process: {
       env: {
-        NODE_ENV: mode,
-        MOVRR_MARKETPLACE_PREVIEW: "1",
         NEXT_PUBLIC_SUPABASE_URL: "https://catalogue.test",
-        NEXT_PUBLIC_SUPABASE_ANON_KEY: "public",
         SUPABASE_SERVICE_ROLE_KEY: "server",
       },
     },
     fetch: async (url, options) => {
-      const shop = url.pathname === "/rest/v1/rpc/shop_catalog";
+      assert.equal(url.href, "https://catalogue.test/rest/v1/rpc/shop_catalog");
+      assert.equal(options.method, "POST");
+      assert.equal(options.redirect, "error");
       api.calls.push(options.headers.apikey);
       assert.equal(options.cache, "no-store");
-      if (shop) assert.deepEqual(JSON.parse(options.body), { p_actor: null });
-      return { ok: true, json: async () => (shop ? rows : api.ids) };
+      assert.deepEqual(JSON.parse(options.body), { p_actor: null });
+      return { ok: true, json: async () => api.rows };
     },
   });
   return { api, catalogue: exports.catalogue };
 }
 
-test("production honours public visibility on every read despite a preview flag", async () => {
-  const { api, catalogue } = fixture([
+test("reads the mobile feed without rider identity and only returns display fields", async () => {
+  const { catalogue } = fixture([
     coffee,
     null,
     { ...coffee, status: "inactive" },
-    { ...coffee, id: "20000000-0000-4000-8000-000000000002" },
   ]);
   const result = await catalogue();
-  assert.equal(result.preview, false);
+  assert.equal(result.failed, false);
   assert.equal(result.items.length, 1);
-  assert.equal(result.items[0].image, "/images/marketplace/coffee.webp");
-  assert.equal(result.items[0].available, true);
-  assert.ok(!("internal_notes" in result.items[0]));
-  api.ids = [];
-  assert.equal((await catalogue()).items.length, 0);
-  assert.deepEqual(api.calls, ["public", "server", "public"]);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.items[0])), {
+    id: coffee.id,
+    title: "Coffee",
+    category: "Cafe",
+    partner: "",
+    description: "",
+    points: 150,
+    story: "coffee",
+    image: "/images/marketplace/coffee.webp",
+    available: true,
+  });
 });
 
-test("invalid visibility response fails closed before accessing the shop", async () => {
+test("new rewards appear automatically and withdrawn rewards disappear", async () => {
   const { api, catalogue } = fixture([coffee]);
-  api.ids = null;
+  assert.equal((await catalogue()).items.length, 1);
+  const added = {
+    ...coffee,
+    id: "20000000-0000-4000-8000-000000000002",
+    sku: "NEW",
+    title: "Tea",
+    redemption_enabled: false,
+  };
+  api.rows = [coffee, added];
+  const result = await catalogue();
+  assert.equal(result.items.length, 2);
+  assert.equal(result.items[1].title, "Tea");
+  assert.equal(result.items[1].available, false);
+  api.rows = [];
+  assert.equal((await catalogue()).items.length, 0);
+  assert.deepEqual(api.calls, ["server", "server", "server"]);
+});
+
+test("invalid shop response fails closed", async () => {
+  const { catalogue } = fixture(null);
   const result = await catalogue();
   assert.equal(result.failed, true);
   assert.equal(result.items.length, 0);
-  assert.deepEqual(api.calls, ["public"]);
 });
 
 test("partner uploads take priority and unavailable items stay unavailable", async () => {
@@ -105,12 +129,10 @@ test("partner uploads take priority and unavailable items stay unavailable", asy
   }
 });
 
-test("local preview labels its results and rejects untrusted photos", async () => {
-  const { catalogue } = fixture(
-    [{ ...coffee, thumbnail_url: "https://example.test/a" }],
-    "development",
-  );
+test("rejects untrusted photos", async () => {
+  const { catalogue } = fixture([
+    { ...coffee, thumbnail_url: "https://example.test/a" },
+  ]);
   const result = await catalogue();
-  assert.equal(result.preview, true);
   assert.equal(result.items[0].image, null);
 });

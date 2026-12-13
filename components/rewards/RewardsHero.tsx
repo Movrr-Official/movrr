@@ -8,6 +8,7 @@ import { usePageCopy } from "@/components/i18n/PageCopyProvider";
 import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
 import type { RewardsCopy } from "@/locales/types";
 import { withLocalePath } from "@/lib/i18n/routing";
+import { copy as marketplace } from "@/lib/marketplace/copy";
 
 
 export function RewardsHero() {
@@ -47,7 +48,7 @@ export function RewardsHero() {
               duration: 0.65,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-10"
+            className="mt-10 flex flex-wrap justify-center gap-3"
           >
             <Link
               href={withLocalePath(locale, "/app")}
@@ -55,6 +56,13 @@ export function RewardsHero() {
             >
               <CTAReveal>{copy.cta}</CTAReveal>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45" />
+            </Link>
+            <Link
+              href={withLocalePath(locale, "/marketplace")}
+              className="group inline-flex h-12 items-center gap-2.5 rounded-xl border border-movrr-text-inverse/40 px-6 text-sm font-semibold text-movrr-text-inverse hover:bg-movrr-text-inverse/10"
+            >
+              <CTAReveal>{marketplace[locale].link}</CTAReveal>
+              <ArrowRight size={16} className="motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:rotate-45" />
             </Link>
           </motion.div>
         </div>

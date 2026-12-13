@@ -1,5 +1,6 @@
 import { legalPage } from "@/lib/legal/pages";
 import { appShowcaseCopy } from "@/lib/app-showcase/copy";
+import { copy as marketplace } from "@/lib/marketplace/copy";
 import type { Dictionary } from "@/locales/types";
 
 export const en = {
@@ -199,6 +200,10 @@ export const en = {
         description:
           "Ride to earn. Activate at scale. Understand exactly how MOVRR works for riders and brands.",
       },
+      marketplace: {
+        title: "MOVRR Marketplace",
+        description: "Explore the rewards catalogue, discover partners and see how many MOVRR Points you need. Check availability and redeem in the MOVRR app.",
+      },
       rewards: {
         title: "Rewards",
         description:
@@ -283,6 +288,7 @@ export const en = {
   },
   pages: {
     app: appShowcaseCopy.en,
+    marketplace: { intro: marketplace.en.intro, action: marketplace.en.action },
     home: {
       hero: {
         imageAlt: "A cyclist carries a MOVRR campaign panel along a brick-lined city street",
@@ -907,7 +913,7 @@ export const en = {
       title: "Everything in one place.",
       description: "All pages on movrr.nl",
       sections: [
-        { id: "01", category: "Platform", description: "How MOVRR works and who it's for", primary: true, links: [{ label: "How it works", href: "/how-it-works" }, { label: "Rewards", href: "/rewards" }, { label: "Brands", href: "/brands" }, { label: "Riders", href: "/riders" }] },
+        { id: "01", category: "Platform", description: "How MOVRR works and who it's for", primary: true, links: [{ label: "How it works", href: "/how-it-works" }, { label: "Rewards", href: "/rewards" }, { label: "Marketplace", href: "/marketplace" }, { label: "Brands", href: "/brands" }, { label: "Riders", href: "/riders" }] },
         { id: "02", category: "Company", description: "The team, story, and careers", primary: true, links: [{ label: "About", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Press & Media", href: "/press" }, { label: "Partners", href: "/partners" }, { label: "Journal", href: "/blog" }] },
         { id: "03", category: "Support", description: "Help and ways to get in touch", primary: false, links: [{ label: "Help centre", href: "/help" }, { label: "Contact", href: "/contact" }] },
         { id: "04", category: "Legal", description: "Policies, terms, and your rights", primary: false, links: [{ label: "Privacy Policy", href: "/privacy" }, { label: "Terms of Service", href: "/terms" }, { label: "Cookie Policy", href: "/cookies" }, { label: "Accessibility", href: "/accessibility" }] },

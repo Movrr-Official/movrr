@@ -32,6 +32,12 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     qualities: [25, 50, 75, 88, 90, 95, 100],
     remotePatterns: [
+      ...(process.env.NEXT_PUBLIC_SUPABASE_URL ? [{
+        protocol: "https",
+        hostname: new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname,
+        pathname: "/storage/v1/object/public/reward-catalog/rewards/**",
+      }] : []),
+      { protocol: "https", hostname: "images.pexels.com", pathname: "/photos/**" },
       {
         protocol: "https",
         hostname: "images.unsplash.com",

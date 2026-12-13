@@ -137,6 +137,7 @@ export const PAGE_PATHS = {
   waitlist: "/city-updates",
   howItWorks: "/how-it-works",
   rewards: "/rewards",
+  marketplace: "/marketplace",
   brands: "/brands",
   riders: "/riders",
   about: "/about",
@@ -443,6 +444,7 @@ export interface Dictionary {
   };
   pages: {
     app: AppShowcaseCopy;
+    marketplace: { intro: string; action: string };
     home: HomeCopy;
     waitlist: WaitlistCopy;
     contact: ContactCopy;
@@ -463,7 +465,7 @@ export interface Dictionary {
     cookies: LegalPageCopy;
     accountDeletion: LegalPageCopy;
   } & Record<
-    Exclude<PageKey, "app" | "home" | "waitlist" | "contact" | "careers" | "about" | "accessibility" | "partners" | "sitemapPage" | "howItWorks" | "rewards" | "riders" | "blog" | "help" | "press" | "brands" | "privacy" | "terms" | "cookies" | "accountDeletion">,
+    Exclude<PageKey, "app" | "home" | "waitlist" | "contact" | "careers" | "about" | "accessibility" | "partners" | "sitemapPage" | "howItWorks" | "rewards" | "marketplace" | "riders" | "blog" | "help" | "press" | "brands" | "privacy" | "terms" | "cookies" | "accountDeletion">,
     Record<string, unknown>
   >;
 }

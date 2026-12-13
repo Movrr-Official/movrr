@@ -56,6 +56,13 @@ export const SEO_ROUTES: Record<PageKey, SeoRouteConfig> = {
     priority: 0.85,
     schemaType: "WebPage",
   },
+  marketplace: {
+    indexable: true,
+    image: "/images/movrr-marketplace-cafe.webp",
+    changeFrequency: "daily",
+    priority: 0.8,
+    schemaType: "CollectionPage",
+  },
   rewards: {
     indexable: true,
     changeFrequency: "monthly",

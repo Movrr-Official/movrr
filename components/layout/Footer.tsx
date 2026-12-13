@@ -45,6 +45,7 @@ export function Footer({ cta = true }: FooterProps) {
       links: [
         [copy.navigation.howItWorks, "/how-it-works"],
         [copy.navigation.rewards, "/rewards"],
+        ["Marketplace", PAGE_PATHS.marketplace],
         [copy.navigation.brands, "/brands"],
         [copy.navigation.riders, "/riders"],
         [locale === "nl" ? "De MOVRR app" : "The MOVRR app", "/app"],

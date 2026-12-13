@@ -11,6 +11,7 @@ const routes = [
   "/city-updates",
   "/how-it-works",
   "/rewards",
+  "/marketplace",
   "/brands",
   "/riders",
   "/app",

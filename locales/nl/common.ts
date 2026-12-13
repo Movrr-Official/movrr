@@ -1,5 +1,6 @@
 import { legalPage } from "@/lib/legal/pages";
 import { appShowcaseCopy } from "@/lib/app-showcase/copy";
+import { copy as marketplace } from "@/lib/marketplace/copy";
 import type { Dictionary } from "@/locales/types";
 
 export const nl: Dictionary = {
@@ -199,6 +200,10 @@ export const nl: Dictionary = {
         description:
           "Ontdek hoe fietsers met hun ritten verdienen en merken aantoonbaar bereik opbouwen.",
       },
+      marketplace: {
+        title: "MOVRR Marketplace",
+        description: "Ontdek beloningen en partners en bekijk hoeveel MOVRR Points je nodig hebt. Controleer de beschikbaarheid en wissel je punten in via de MOVRR-app.",
+      },
       rewards: {
         title: "Beloningen",
         description:
@@ -283,6 +288,7 @@ export const nl: Dictionary = {
   },
   pages: {
     app: appShowcaseCopy.nl,
+    marketplace: { intro: marketplace.nl.intro, action: marketplace.nl.action },
     home: {
       hero: {
         imageAlt: "Een fietser met een MOVRR-campagnepaneel rijdt langs bakstenen panden",
@@ -1604,6 +1610,7 @@ export const nl: Dictionary = {
           links: [
             { label: "Zo werkt het", href: "/how-it-works" },
             { label: "Beloningen", href: "/rewards" },
+            { label: "Marketplace", href: "/marketplace" },
             { label: "Merken", href: "/brands" },
             { label: "Fietsers", href: "/riders" },
           ],

@@ -7,6 +7,7 @@ import { AppPreview } from "@/components/landing/AppPreview";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { Safety } from "@/components/landing/Safety";
 import { Footer } from "@/components/layout/Footer";
+import { MarketPreview } from "@/components/marketplace/Marketplace";
 import type { Dictionary } from "@/locales/types";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -31,6 +32,7 @@ export function HomePage({
         <UseCases copy={copy.useCases} />
         <Metrics copy={copy.metrics} />
         <AppPreview copy={copy.appPreview} />
+        <MarketPreview locale={locale} />
         <HowItWorks copy={copy.howItWorks} />
         <Safety copy={copy.safety} />
       </main>

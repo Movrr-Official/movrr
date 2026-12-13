@@ -18,89 +18,8 @@
   );
 }
 
-.running {
-  --sweep-duration: 2450ms;
-  --sweep-light: #f5f5f5;
-  --sweep-dark: var(--movrr-bg-primary);
-}
-
 .running :global([data-marketing-header]) {
-  view-transition-name: movrr-header;
-}
-
-.running::view-transition {
-  pointer-events: none;
-  background-color: var(--sweep-dark);
-  /* A constant feather lets the bright centre shrink without dimming the whole field. */
-  background-image: radial-gradient(
-    ellipse 37.3vw 100vh at 50% -80%,
-    var(--sweep-light) calc(var(--movrr-aperture-radius) - 156%),
-    color-mix(in srgb, var(--sweep-light) 93%, transparent) calc(var(--movrr-aperture-radius) - 130%),
-    color-mix(in srgb, var(--sweep-light) 74%, transparent) calc(var(--movrr-aperture-radius) - 104%),
-    color-mix(in srgb, var(--sweep-light) 50%, transparent) calc(var(--movrr-aperture-radius) - 78%),
-    color-mix(in srgb, var(--sweep-light) 26%, transparent) calc(var(--movrr-aperture-radius) - 52%),
-    color-mix(in srgb, var(--sweep-light) 7%, transparent) calc(var(--movrr-aperture-radius) - 26%),
-    transparent var(--movrr-aperture-radius)
-  );
-  animation: sweep var(--sweep-duration) both;
-}
-
-.running:global(::view-transition-group(root)),
-.running::view-transition-group(movrr-header) {
-  animation: none;
-}
-
-.running:global(::view-transition-old(root)),
-.running:global(::view-transition-new(root)),
-.running::view-transition-old(movrr-header),
-.running::view-transition-new(movrr-header) {
-  mix-blend-mode: normal;
-}
-
-.running:global(::view-transition-old(root)) {
-  animation: fade-out var(--sweep-duration) cubic-bezier(0.14, 0.04, 0.39, 0.97) both;
-}
-
-.running:global(::view-transition-new(root)) {
-  animation: fade-in var(--sweep-duration) cubic-bezier(0.42, 0, 0.45, 1) both;
-}
-
-.running::view-transition-group(movrr-header) {
-  z-index: 1;
-}
-
-.running::view-transition-old(movrr-header) {
-  animation: none;
-  opacity: 0;
-}
-
-.running::view-transition-new(movrr-header) {
-  animation: none;
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 65%));
-}
-
-@keyframes sweep {
-  0%, 46% {
-    --movrr-aperture-radius: 390%;
-    animation-timing-function: ease-in;
-  }
-  51.4% {
-    --movrr-aperture-radius: 355%;
-    animation-timing-function: cubic-bezier(0.76, 0.32, 0.52, 0.68);
-  }
-  77.55%, 100% {
-    --movrr-aperture-radius: 78%;
-  }
-}
-
-@keyframes fade-out {
-  0% { opacity: 1; }
-  48%, 100% { opacity: 0; }
-}
-
-@keyframes fade-in {
-  0%, 78% { opacity: 0; }
-  100% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -112,4 +31,60 @@
   syntax: "<percentage>";
   inherits: false;
   initial-value: 390%;
+}
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--movrr-bg-primary);
+}
+
+.running .cover {
+  pointer-events: auto;
+}
+
+.light {
+  position: absolute;
+  top: -176%;
+  left: -85%;
+  width: 270%;
+  height: 325%;
+  background: radial-gradient(
+    ellipse at center,
+    #f5f5f5 60%,
+    rgb(245 245 245 / 90%) 69%,
+    rgb(245 245 245 / 55%) 78%,
+    rgb(245 245 245 / 17%) 90%,
+    transparent 100%
+  );
+  transform: scale(1.65);
+  transform-origin: 50% 34%;
+}
+
+.light[data-feathered] {
+  --sweep-light: #f5f5f5;
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  background-image: radial-gradient(
+    ellipse 37.3vw 100vh at 50% -80%,
+    var(--sweep-light) calc(var(--movrr-aperture-radius) - 156%),
+    color-mix(in srgb, var(--sweep-light) 93%, transparent) calc(var(--movrr-aperture-radius) - 130%),
+    color-mix(in srgb, var(--sweep-light) 74%, transparent) calc(var(--movrr-aperture-radius) - 104%),
+    color-mix(in srgb, var(--sweep-light) 50%, transparent) calc(var(--movrr-aperture-radius) - 78%),
+    color-mix(in srgb, var(--sweep-light) 26%, transparent) calc(var(--movrr-aperture-radius) - 52%),
+    color-mix(in srgb, var(--sweep-light) 7%, transparent) calc(var(--movrr-aperture-radius) - 26%),
+    transparent var(--movrr-aperture-radius)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    display: none;
+  }
 }

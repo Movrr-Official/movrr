@@ -1,3 +1,4 @@
+import { PAGE_PATHS } from "@/locales/types";
 import type { EarlyAccessAudience, EarlyAccessConfig } from "./types";
 
 export const earlyAccessConfigs: Record<
@@ -13,13 +14,13 @@ export const earlyAccessConfigs: Record<
         headline:
           "MOVRR is launching in Rotterdam and The Hague. Join the waitlist.",
         cta: "Join waitlist",
-        href: "/waitlist?audience=rider",
+        href: `${PAGE_PATHS.waitlist}?audience=rider`,
       },
       {
         id: "riders-b",
         headline: "Earn on every kilometre. Early rider access now open.",
         cta: "Get early access",
-        href: "/waitlist?audience=rider",
+        href: `${PAGE_PATHS.waitlist}?audience=rider`,
       },
     ],
     reappearAfterDays: 7,

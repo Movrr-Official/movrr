@@ -3,8 +3,10 @@
 import motionStyles from "@/components/motion/marketing-motion.module.css";
 import { getImageProps } from "next/image";
 import Link from "next/link";
+import { useId, useState } from "react";
+import { useMotionValueEvent, useScroll } from "framer-motion";
 import { CTAReveal, HeroHeadline } from "@/components/motion/MarketingMotion";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowBigDown, ArrowRight } from "lucide-react";
 import type { HomeCopy } from "@/locales/types";
 import type { Locale } from "@/lib/i18n/config";
 import { withLocalePath } from "@/lib/i18n/routing";
@@ -12,6 +14,11 @@ import styles from "./hero.module.css";
 import scrollStyles from "@/components/ui/scroll-cue.module.css";
 
 export function Hero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Locale }) {
+  const arrowMask = useId();
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (offset) => setHasScrolled(offset > 48));
+
   const imageOptions = {
     sizes: "100vw",
     quality: 88,
@@ -96,8 +103,27 @@ export function Hero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Locale 
         </div>
       </div>
 
-      <a className={`${styles.scrollNudge} ${scrollStyles.cue}`} href="#movement-benefits" aria-label={copy.scrollNudge}>
-        <ArrowDown size={18} aria-hidden="true" />
+      <a
+        className={`${styles.scrollNudge} ${scrollStyles.cue} ${scrollStyles.light}`}
+        href="#movement-benefits"
+        aria-label={copy.scrollNudge}
+        data-scrolled={hasScrolled}
+        inert={hasScrolled}
+      >
+        <svg width="100%" height="100%" className="absolute" aria-hidden="true">
+          <mask id={arrowMask} maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+            <rect width="100%" height="100%" fill="white" />
+            <g transform="translate(-12 -12)">
+              <ArrowBigDown x="50%" y="50%" size={24} stroke="none" fill="black" />
+            </g>
+          </mask>
+        </svg>
+        <span
+          aria-hidden="true"
+          className={scrollStyles.glass}
+          style={{ maskImage: `url(#${arrowMask})` }}
+        />
+        <ArrowBigDown size={24} strokeWidth={0.8} aria-hidden="true" />
       </a>
     </section>
   );

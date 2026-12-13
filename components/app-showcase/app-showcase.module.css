@@ -142,6 +142,17 @@
     display: none;
   }
 }
+@container (max-width: 280px) {
+  .storeBadge {
+    font-size: 0.8125rem;
+    gap: 4px;
+    padding-inline: 5px;
+  }
+  .storeMark {
+    width: 26px;
+    height: 26px;
+  }
+}
 .secondary,
 .contact {
   display: inline-flex;

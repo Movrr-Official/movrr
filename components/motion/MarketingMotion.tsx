@@ -29,7 +29,7 @@ export function CTAReveal({ children }: { children: string }) {
   return (
     <span className={styles.label}>
       <span>{children}</span>
-      <span aria-hidden="true">{children}</span>
+      <span aria-hidden="true" data-label={children} />
     </span>
   );
 }

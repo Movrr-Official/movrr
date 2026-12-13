@@ -1,3 +1,4 @@
+import { PAGE_PATHS } from "@/locales/types";
 import { SITE_URL } from "@/lib/seo/site";
 
 const llmsText = `# MOVRR
@@ -26,7 +27,7 @@ MOVRR serves riders, brands, mobility partners, and cities. The company is based
 - [About MOVRR](${SITE_URL}/about): Company positioning, principles, and operating model.
 - [Help centre](${SITE_URL}/help): Product, reward, verification, account, privacy, and brand answers.
 - [Contact](${SITE_URL}/contact): Sales, rider support, and press contacts.
-- [City updates](${SITE_URL}/waitlist): Updates for riders and a way for brands and partners to register their interest.
+- [City updates](${SITE_URL}${PAGE_PATHS.waitlist}): Updates for riders and a way for brands and partners to register their interest.
 
 ## Policies and preferred references
 

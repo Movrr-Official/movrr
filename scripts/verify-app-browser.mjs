@@ -222,7 +222,7 @@ const cityContext = await browser.newContext({
 const cityPage = await cityContext.newPage();
 const cityField = cityPage.locator("#wl-city");
 await cityPage.route("**/api/geo", (request) => request.fulfill({ json: {} }));
-await cityPage.goto(`${baseUrl}/waitlist`);
+await cityPage.goto(`${baseUrl}/city-updates`);
 await cityPage.evaluate(() => sessionStorage.setItem(
   "movrr-waitlist-draft", JSON.stringify({ city: "Oost-Souburg" }),
 ));
@@ -238,7 +238,7 @@ await cityPage.waitForFunction(() => {
 });
 await cityPage.reload();
 await cityPage.waitForFunction(() => document.querySelector("#wl-city")?.value === "Eindhoven");
-await cityPage.goto(`${baseUrl}/nl/waitlist?audience=brand&city=Den%20Haag`);
+await cityPage.goto(`${baseUrl}/nl/city-updates?audience=brand&city=Den%20Haag`);
 await cityPage.waitForFunction(() => document.querySelector("#wl-city")?.value === "Den Haag");
 await cityContext.close();
 console.log("City Updates draft, locale and explicit city checks passed");

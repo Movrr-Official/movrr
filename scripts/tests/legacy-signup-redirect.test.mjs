@@ -37,7 +37,7 @@ test("campaign attribution survives without allowing a query to change the origi
 });
 
 test("ordinary home anchors and existing waitlist pages stay on the main website", () => {
-  for (const path of ["/", "/#impact", "/#main-content", "/#Signup", "/waitlist", "/waitlist#signup", "/nl/waitlist#signup", "/riders#signup"]) {
+  for (const path of ["/", "/#impact", "/#main-content", "/#Signup", "/waitlist", "/waitlist#signup", "/nl/waitlist#signup", "/city-updates#signup", "/nl/city-updates#signup", "/riders#signup"]) {
     assert.equal(getLegacySignupDestination(new URL(`https://movrr.nl${path}`)), null, path);
   }
 });
@@ -72,8 +72,8 @@ test("later native hash navigation redirects only the legacy anchor", () => {
   assert.deepEqual(replaced, ["https://waitlist.movrr.nl/#signup"]);
 });
 
-test("hash changes on the current waitlist page do not redirect", () => {
-  const { window, replaced, listeners } = browser("https://movrr.nl/waitlist");
+test("hash changes on City updates do not redirect", () => {
+  const { window, replaced, listeners } = browser("https://movrr.nl/city-updates");
   window.location.hash = "#signup";
   listeners.get("hashchange")();
   assert.deepEqual(replaced, []);

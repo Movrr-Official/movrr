@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
-import { Instagram, Linkedin, ArrowRight, ArrowUp } from "lucide-react";
+import { Instagram, Linkedin, ArrowRight, ArrowBigUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
@@ -11,6 +11,7 @@ import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
 import { withLocalePath } from "@/lib/i18n/routing";
 import { ViewSelector } from "@/app/features/machine-view/components/ViewSelector";
 import { TikTokIcon } from "@/components/icons/MovrrIcons";
+import { PAGE_PATHS } from "@/locales/types";
 import { FooterRide } from "@/components/layout/FooterRide";
 import scrollStyles from "@/components/ui/scroll-cue.module.css";
 
@@ -64,7 +65,7 @@ export function Footer({ cta = true }: FooterProps) {
         [copy.footer.help, "/help"],
         [copy.footer.blog, "/blog"],
         [copy.footer.partners, "/partners"],
-        [locale === "nl" ? "Updates voor jouw stad" : "City updates", "/waitlist"],
+        [locale === "nl" ? "Updates voor jouw stad" : "City updates", PAGE_PATHS.waitlist],
       ],
     },
     {
@@ -190,7 +191,7 @@ export function Footer({ cta = true }: FooterProps) {
             aria-label={copy.footer.backToTop}
             className={`${scrollStyles.cue} ${scrollStyles.outline}`}
           >
-            <ArrowUp size={18} aria-hidden="true" />
+            <ArrowBigUp size={24} strokeWidth={0.8} aria-hidden="true" />
           </a>
         </div>
 

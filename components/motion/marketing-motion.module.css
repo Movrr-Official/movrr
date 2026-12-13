@@ -55,6 +55,10 @@
     transform: translateY(var(--cta-copy-offset, 120%));
   }
 
+  .label > [aria-hidden]::before {
+    content: attr(data-label);
+  }
+
   :is(a[href], button:enabled):focus-visible .label {
     --cta-label-offset: -120%;
     --cta-copy-offset: 0%;

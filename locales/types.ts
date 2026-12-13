@@ -6,6 +6,12 @@ export interface PageMetadataCopy {
 }
 
 export interface CommonDictionary {
+  welcomePrompt: {
+    title: string;
+    description: string;
+    cityUpdates: string;
+    close: string;
+  };
   branding: {
     wordmark: string;
     iconAlt: string;
@@ -128,7 +134,7 @@ export interface CommonDictionary {
 export const PAGE_PATHS = {
   app: "/app",
   home: "/",
-  waitlist: "/waitlist",
+  waitlist: "/city-updates",
   howItWorks: "/how-it-works",
   rewards: "/rewards",
   brands: "/brands",

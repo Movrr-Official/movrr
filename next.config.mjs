@@ -41,6 +41,16 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/:legacy(waitlist|waitlists)",
+        destination: "/city-updates",
+        permanent: true,
+      },
+      {
+        source: "/nl/:legacy(waitlist|waitlists)",
+        destination: "/nl/city-updates",
+        permanent: true,
+      },
+      {
         source: "/en",
         destination: "/",
         permanent: true,

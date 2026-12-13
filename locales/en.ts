@@ -4,6 +4,12 @@ import type { Dictionary } from "@/locales/types";
 
 export const en = {
   common: {
+    welcomePrompt: {
+      title: "New to MOVRR?",
+      description: "Get the app, create your rider account and start earning MOVRR Points on eligible rides.",
+      cityUpdates: "Sign up for city updates",
+      close: "Close welcome prompt",
+    },
     branding: { wordmark: "MOVRR", iconAlt: "MOVRR icon" },
     languageSwitcher: {
       ariaLabel: "Select language",
@@ -123,7 +129,7 @@ export const en = {
       bannerAria: "Cookie consent",
       title: "We use cookies.",
       body:
-        "Some are necessary for the site to work. Others help us understand how people use it.",
+        "Essential cookies keep the site working. With your permission, we measure how it’s used.",
       manage: "You choose.",
       manageAria: "Manage cookie preferences",
       acceptAll: "Accept all",

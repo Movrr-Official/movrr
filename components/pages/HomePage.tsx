@@ -23,6 +23,7 @@ export function HomePage({
       <Navbar />
       <main
         id="main-content"
+        tabIndex={-1}
         className="min-h-screen overflow-x-clip bg-movrr-bg-canvas"
       >
         <Hero locale={locale} copy={copy.hero} />

@@ -12,6 +12,7 @@ import {
   defaultAudienceConfig,
 } from "@/lib/early-access/config";
 import type { EarlyAccessAudience } from "@/lib/early-access/types";
+import { PAGE_PATHS } from "@/locales/types";
 import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
 import { stripLocalePrefix, withLocalePath } from "@/lib/i18n/routing";
 
@@ -30,7 +31,7 @@ interface EarlyAccessBannerProps {
 
 export function GlobalEarlyAccessBanner() {
   const pathname = usePathname();
-  if (stripLocalePrefix(pathname ?? "/").replace(/\/$/, "") === "/waitlist") {
+  if (stripLocalePrefix(pathname ?? "/").replace(/\/$/, "") === PAGE_PATHS.waitlist) {
     return null;
   }
   return <EarlyAccessBanner audience="riders" placement="fixed-top" />;

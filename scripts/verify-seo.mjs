@@ -8,7 +8,7 @@ const productionOrigin = "https://movrr.nl";
 
 const routes = [
   "/",
-  "/waitlist",
+  "/city-updates",
   "/how-it-works",
   "/rewards",
   "/brands",
@@ -489,6 +489,10 @@ for (const [source, expectedLocation] of [
   ["/en", "/"],
   ["/en/about", "/about"],
   ["/about/", "/about"],
+  ["/waitlist", "/city-updates"],
+  ["/waitlists", "/city-updates"],
+  ["/nl/waitlist?audience=brand", "/nl/city-updates?audience=brand"],
+  ["/nl/waitlists", "/nl/city-updates"],
 ]) {
   const result = await get(source);
   assert(

@@ -24,7 +24,7 @@ export async function LocalizedAppShell({
         {locale === "nl" ? "Ga naar de hoofdinhoud" : "Skip to main content"}
       </a>
       {children}
-      <CookieConsentManager />
+      <CookieConsentManager downloadCopy={dictionary.pages.app.download} />
     </CommonCopyProvider>
   );
 }

@@ -79,7 +79,7 @@ for (const prefix of ["", "/nl"]) {
     assert(hero.includes(`href="${url}"`), `Hero links to ${url}`);
     assert(closing.includes(`href="${url}"`), `Closing section links to ${url}`);
   }
-  assert.doesNotMatch(main, /href="(?:\/nl)?\/waitlist/);
+  assert.doesNotMatch(main, /href="(?:\/nl)?\/(?:waitlists?|city-updates)/);
   assert.match(main, /href="#ride-map"/);
   for (const name of [
     "ride-map",

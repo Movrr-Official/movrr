@@ -4,6 +4,12 @@ import type { Dictionary } from "@/locales/types";
 
 export const nl: Dictionary = {
   common: {
+    welcomePrompt: {
+      title: "Nieuw bij MOVRR?",
+      description: "Download de app, maak een account aan en verdien MOVRR Points met ritten die meetellen.",
+      cityUpdates: "Meld je aan voor stadsupdates",
+      close: "Welkomstvenster sluiten",
+    },
     branding: { wordmark: "MOVRR", iconAlt: "MOVRR-icoon" },
     languageSwitcher: {
       ariaLabel: "Kies een taal",
@@ -123,7 +129,7 @@ export const nl: Dictionary = {
     consent: {
       bannerAria: "Cookietoestemming",
       title: "Over cookies",
-      body: "Noodzakelijke cookies laten de site werken. Met jouw toestemming gebruiken we andere cookies om de site te verbeteren.",
+      body: "Noodzakelijke cookies laten de site werken. Met je toestemming meten we het gebruik.",
       manage: "Zelf kiezen",
       manageAria: "Cookievoorkeuren beheren",
       acceptAll: "Alles accepteren",

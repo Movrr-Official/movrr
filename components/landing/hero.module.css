@@ -175,6 +175,10 @@
     padding-bottom: clamp(3rem, 14svh, 9rem);
   }
 
+  :global(body:has([data-home-cookie-banner])) .content {
+    padding-bottom: max(13rem, 14svh);
+  }
+
   .copyWidth {
     max-width: min(39vw, 37rem);
   }

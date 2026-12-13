@@ -11,6 +11,7 @@ import {
   Text,
 } from "@react-email/components";
 import * as React from "react";
+import { PAGE_PATHS } from "@/locales/types";
 import type { Locale } from "@/lib/i18n/config";
 
 interface BaseEmailProps {
@@ -31,7 +32,7 @@ const appBaseUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://movrr.nl";
 
 export const EMAIL_ROUTES = {
-  waitlist: "/waitlist",
+  waitlist: PAGE_PATHS.waitlist,
   contact: "/contact",
 } as const;
 

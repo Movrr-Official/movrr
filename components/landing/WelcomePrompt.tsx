@@ -115,6 +115,7 @@ export function WelcomePrompt({
               <Dialog.Close asChild>
                 <Link
                   href={`${withLocalePath(locale, PAGE_PATHS.waitlist)}#signup`}
+                  onClick={() => setOpen(false)}
                   className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-movrr-text-brand focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-movrr-text-brand"
                 >
                   <CTAReveal>{welcome.cityUpdates}</CTAReveal>

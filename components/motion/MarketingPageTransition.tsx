@@ -6,16 +6,7 @@ import { stripLocalePrefix } from "@/lib/i18n/routing";
 import { PAGE_PATHS } from "@/locales/types";
 import styles from "./marketing-page-transition.module.css";
 
-const immediatePages: readonly string[] = [
-  PAGE_PATHS.waitlist,
-  PAGE_PATHS.privacy,
-  PAGE_PATHS.terms,
-  PAGE_PATHS.cookies,
-  PAGE_PATHS.accountDeletion,
-];
-const marketingPages = new Set<string>(
-  Object.values(PAGE_PATHS).filter((path) => !immediatePages.includes(path)),
-);
+const marketingPages = new Set<string>([...Object.values(PAGE_PATHS), "/machine"]);
 
 const timing = {
   duration: 550,
@@ -33,16 +24,16 @@ function getMarketingDestination(event: MouseEvent) {
   if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
 
   const url = new URL(link.href);
+  if (url.origin !== window.location.origin) return;
+
   const from = stripLocalePrefix(window.location.pathname);
   const to = stripLocalePrefix(url.pathname);
-  if (
-    url.origin === window.location.origin && !url.hash && from !== to &&
-    marketingPages.has(from) && marketingPages.has(to)
-  ) return url;
+  if (from !== to && marketingPages.has(from) && marketingPages.has(to)) return url;
 }
 
 type ActiveTransition = {
-  destination: string;
+  destination: URL;
+  retarget: (url: URL) => boolean;
   cancel: () => void;
   release: () => void;
   finishWithoutMotion: () => void;
@@ -73,7 +64,13 @@ export function MarketingPageTransition() {
       if (!curtain?.animate || !light?.animate) return false;
 
       let release!: () => void;
-      const committed = new Promise<void>((resolve) => { release = resolve; });
+      let settled = false;
+      const committed = new Promise<void>((resolve) => {
+        release = () => {
+          settled = true;
+          resolve();
+        };
+      });
       const feathered = desktop.matches && typeof CSS.registerProperty === "function";
       light.toggleAttribute("data-feathered", feathered);
       root.classList.add(styles.running);
@@ -82,12 +79,21 @@ export function MarketingPageTransition() {
       let timeout: number | undefined;
       let navigated = false;
       const navigate = () => {
-        if (navigated) return;
         navigated = true;
-        router.push(url.pathname + url.search);
+        window.clearTimeout(timeout);
+        timeout = window.setTimeout(release, maxCoveredWait);
+        router.push(url.pathname + url.search + url.hash);
       };
       const transition: ActiveTransition = {
-        destination: url.pathname,
+        destination: url,
+        retarget: (next) => {
+          if (settled) return false;
+          // Keep the existing fade and let the latest click own the reveal.
+          url = next;
+          transition.destination = next;
+          if (navigated) navigate();
+          return true;
+        },
         release,
         cancel: () => {
           window.clearTimeout(timeout);
@@ -100,7 +106,7 @@ export function MarketingPageTransition() {
         },
         finishWithoutMotion: () => {
           transition.cancel();
-          navigate();
+          if (!navigated) router.push(url.pathname + url.search + url.hash);
         },
       };
       active.current = transition;
@@ -111,7 +117,6 @@ export function MarketingPageTransition() {
           if (active.current !== transition) return;
           // Start the fade on click and reveal only after the router commits.
           // A stalled request must eventually give control back to the page.
-          timeout = window.setTimeout(release, maxCoveredWait);
           navigate();
 
           const frames = feathered
@@ -153,7 +158,7 @@ export function MarketingPageTransition() {
       if (!url) return;
 
       const current = active.current;
-      if (current?.destination === url.pathname) {
+      if (current && (current.destination.href === url.href || current.retarget(url))) {
         event.preventDefault();
         return;
       }
@@ -167,9 +172,12 @@ export function MarketingPageTransition() {
       active.current?.finishWithoutMotion();
     }
 
+    const onHistory = () => active.current?.cancel();
+    window.addEventListener("popstate", onHistory);
     document.addEventListener("click", onClick, true);
     preference.addEventListener("change", onMotionChange);
     return () => {
+      window.removeEventListener("popstate", onHistory);
       document.removeEventListener("click", onClick, true);
       preference.removeEventListener("change", onMotionChange);
       active.current?.cancel();
@@ -185,8 +193,8 @@ export function MarketingPageTransition() {
 
     const current = active.current;
     if (current) {
-      if (pathname !== current.destination) current.cancel();
-      else current.release();
+      // An earlier request can commit while the latest destination is loading.
+      if (pathname === current.destination.pathname) current.release();
       return;
     }
 
@@ -195,7 +203,7 @@ export function MarketingPageTransition() {
     }
 
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const main = document.querySelector<HTMLElement>("main#main-content");
+    const main = document.querySelector<HTMLElement>("main#main-content, main");
     const band = sweep.current;
     if (preference.matches || !main?.animate || !band?.animate) return;
 

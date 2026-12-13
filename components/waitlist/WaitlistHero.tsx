@@ -60,22 +60,28 @@ export function WaitlistHero({
           >
             {copy.description}
           </motion.p>
-          <a
-            href="#signup"
-            className="group mt-8 inline-flex h-12 items-center gap-3 rounded-xl bg-movrr-bg-surface px-6 text-sm font-semibold text-movrr-text-brand transition-colors hover:bg-movrr-bg-elevated focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            <CTAReveal>{locale === "nl" ? "Meld je aan" : "Sign up for updates"}</CTAReveal>
-            <ArrowDown
-              className="h-4 w-4 transition-transform group-hover:translate-y-0.5"
-              aria-hidden="true"
-            />
-          </a>
-          <Link
-            href={withLocalePath(locale, "/app")}
-            className="ml-0 mt-4 inline-flex min-h-12 items-center rounded-xl border border-movrr-text-inverse/30 px-6 text-sm font-medium hover:bg-movrr-text-inverse/8 sm:ml-3"
-          >
-            <CTAReveal>{locale === "nl" ? "Download de app" : "Get the app"}</CTAReveal>
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#signup"
+              className="group inline-flex h-12 items-center gap-3 rounded-xl bg-movrr-bg-surface px-6 text-sm font-semibold text-movrr-text-brand transition-colors hover:bg-movrr-bg-elevated focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <CTAReveal>
+                {locale === "nl" ? "Meld je aan" : "Sign up for updates"}
+              </CTAReveal>
+              <ArrowDown
+                className="h-4 w-4 transition-transform group-hover:translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+            <Link
+              href={withLocalePath(locale, "/app")}
+              className="inline-flex min-h-12 items-center rounded-xl border border-movrr-text-inverse/30 px-6 text-sm font-medium hover:bg-movrr-text-inverse/8"
+            >
+              <CTAReveal>
+                {locale === "nl" ? "Download de app" : "Get the app"}
+              </CTAReveal>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

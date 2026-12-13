@@ -202,7 +202,7 @@ export const en = {
       },
       marketplace: {
         title: "MOVRR Marketplace",
-        description: "Explore the rewards catalogue, discover partners and see how many MOVRR Points you need. Check availability and redeem in the MOVRR app.",
+        description: "Explore rewards, see their points prices and discover how to earn MOVRR Points on your rides.",
       },
       rewards: {
         title: "Rewards",

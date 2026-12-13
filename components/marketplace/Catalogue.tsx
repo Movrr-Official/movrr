@@ -176,14 +176,22 @@ function RewardDialog({
             </Dialog.Title>
             <Points amount={item.points} locale={locale} size={28} />
             <Dialog.Description className="mt-4 leading-relaxed text-movrr-text-brand/85">
-              {item.description || t.check}
+              {item.comingSoon ? t.previewNote : item.description || t.check}
             </Dialog.Description>
             {item.points > 0 && <Estimate item={item} locale={locale} />}
             <p className="mt-5 font-semibold">
-              {item.available ? t.redeem : t.unavailable}
+              {item.comingSoon
+                ? t.soon
+                : item.available
+                  ? t.redeem
+                  : t.unavailable}
             </p>
             <p className="mt-2 mb-6 text-sm leading-relaxed text-movrr-text-brand/85">
-              {item.available ? t.details : t.paused}
+              {item.comingSoon
+                ? t.previewDetail
+                : item.available
+                  ? t.details
+                  : t.paused}
             </p>
             <StoreBadges copy={appShowcaseCopy[locale].download} />
           </div>
@@ -294,12 +302,18 @@ export function Spotlight({
               <p className="text-lg font-semibold tracking-tight">
                 {item.title}
               </p>
-              <p className="text-sm text-movrr-text-brand/85">{item.partner}</p>
+              {item.partner && (
+                <p className="text-sm text-movrr-text-brand/85">
+                  {item.partner}
+                </p>
+              )}
             </div>
             <div className="text-sm">
               <Points amount={item.points} locale={locale} />
               {!item.available && (
-                <p className={styles.status}>{t.unavailable}</p>
+                <p className={styles.status}>
+                  {item.comingSoon ? t.soon : t.unavailable}
+                </p>
               )}
             </div>
           </div>
@@ -356,7 +370,9 @@ function Card({ item, locale, wide }: ItemProps & { wide: boolean }) {
         <span className={styles.cardPrice}>
           <Points amount={item.points} locale={locale} />
           {!item.available && (
-            <span className={styles.status}>{copy[locale].unavailable}</span>
+            <span className={styles.status}>
+              {item.comingSoon ? copy[locale].soon : copy[locale].unavailable}
+            </span>
           )}
         </span>
       </button>

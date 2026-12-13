@@ -1,6 +1,15 @@
 export const copy = {
   en: {
     name: "MOVRR Marketplace",
+    soon: "Coming soon",
+    previewIntro:
+      "Keep riding and earning MOVRR Points. Here’s a first look at what you could spend them on.",
+    previewNote:
+      "These are examples. Rewards and points prices may change before launch.",
+    previewDetail:
+      "You can’t spend points yet. Keep riding to build your balance in the MOVRR app.",
+    previewAction:
+      "Get the app to track your rides and build your MOVRR Points balance.",
     link: "Marketplace",
     first: "Good things come",
     second: "to those who ride.",
@@ -56,7 +65,7 @@ export const copy = {
       "Rewards vary by region. Check availability in the MOVRR app.",
     heading: "All rewards",
     all: "All",
-    search: "Search rewards or partners",
+    search: "Search rewards",
     clear: "Clear filters",
     empty: "No matches. Try another reward or partner.",
     none: "There are no public rewards to show right now. Check the MOVRR app for updates.",
@@ -89,6 +98,15 @@ export const copy = {
   },
   nl: {
     name: "MOVRR Marketplace",
+    soon: "Binnenkort",
+    previewIntro:
+      "Blijf fietsen en verdien MOVRR Points. Ontdek alvast waar je ze straks aan kunt besteden.",
+    previewNote:
+      "Dit zijn voorbeelden. De beloningen en het aantal benodigde punten kunnen nog veranderen.",
+    previewDetail:
+      "Je kunt nog geen punten inwisselen. Blijf fietsen en spaar verder in de MOVRR-app.",
+    previewAction:
+      "Download de app, registreer je ritten en spaar MOVRR Points.",
     link: "Marketplace",
     first: "Wie fietst,",
     second: "krijgt meer.",
@@ -144,7 +162,7 @@ export const copy = {
       "Het aanbod verschilt per regio. Bekijk de beschikbaarheid in de MOVRR-app.",
     heading: "Alle beloningen",
     all: "Alles",
-    search: "Zoek beloningen of partners",
+    search: "Zoek beloningen",
     clear: "Wis filters",
     empty: "Geen resultaten. Probeer een andere beloning of partner.",
     none: "Er zijn nu geen openbare beloningen. Bekijk het actuele aanbod in de MOVRR-app.",

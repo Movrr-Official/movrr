@@ -49,6 +49,8 @@ const editorial = {
 } as const;
 
 function toReward(item: z.infer<typeof row>) {
+  const comingSoon =
+    item.operating_state !== "enabled" && item.operating_state !== "hold";
   const feature =
     item.sku && Object.hasOwn(editorial, item.sku)
       ? editorial[item.sku as keyof typeof editorial]
@@ -65,8 +67,9 @@ function toReward(item: z.infer<typeof row>) {
     id: item.id,
     title: item.title,
     category: item.category,
-    partner: item.partner?.name || "",
-    description: item.description || "",
+    comingSoon,
+    partner: comingSoon ? "" : item.partner?.name || "",
+    description: comingSoon ? "" : item.description || "",
     points: item.points_price,
     story: feature?.[0] ?? null,
     image: stock ? `/images/marketplace/${feature[0]}.webp` : (image ?? null),

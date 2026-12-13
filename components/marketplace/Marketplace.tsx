@@ -1,7 +1,7 @@
 import Image from "next/image";
 import cafe from "@/public/images/movrr-marketplace-cafe.webp";
 import Link from "next/link";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -17,11 +17,28 @@ import styles from "./marketplace.module.css";
 
 type Props = { locale: Locale };
 
+// Share one shop snapshot within the request, never between visitors.
+const readShop = cache(catalogue);
+
+async function ShopCopy({
+  locale,
+  field,
+}: Props & { field: "name" | "intro" | "action" }) {
+  const { items } = await readShop();
+  const t = copy[locale];
+  if (!items.some((item) => item.available) && field === "action")
+    return t.previewAction;
+  if (!items[0]?.comingSoon) return t[field];
+  if (field === "name") return `${t.name} · ${t.soon}`;
+  return field === "intro" ? t.previewIntro : t.previewAction;
+}
+
 async function Collection({
   locale,
   compact = false,
 }: Props & { compact?: boolean }) {
-  const { items, failed } = await catalogue();
+  const { items, failed } = await readShop();
+  const comingSoon = items[0]?.comingSoon;
   const t = copy[locale];
   if (!items.length && compact) return null;
   const rewards = compact ? items.slice(0, 3) : items;
@@ -38,7 +55,7 @@ async function Collection({
           <div>
             {compact && (
               <p className="mb-4 text-xs font-semibold tracking-[0.14em] uppercase">
-                {t.name}
+                {comingSoon ? `${t.name} · ${t.soon}` : t.name}
               </p>
             )}
             <h2 className="text-[clamp(2.5rem,5vw,4.75rem)] leading-none font-semibold tracking-[-0.05em]">
@@ -59,7 +76,7 @@ async function Collection({
           )}
         </div>
         <p className="mt-4 text-sm text-movrr-text-brand/85">
-          {t.availability}
+          {comingSoon ? t.previewNote : t.availability}
         </p>
         {items.length ? (
           <Catalogue locale={locale} items={rewards} compact={compact} />
@@ -111,7 +128,9 @@ export function Marketplace({ locale }: Props) {
             className={`${styles.hero} movrr-shell flex flex-col items-start justify-end md:justify-center`}
           >
             <p className="mb-6 text-xs font-semibold tracking-[0.16em] uppercase">
-              {t.name}
+              <Suspense fallback={t.name}>
+                <ShopCopy locale={locale} field="name" />
+              </Suspense>
             </p>
             <HeroHeadline
               first={t.first}
@@ -121,7 +140,9 @@ export function Marketplace({ locale }: Props) {
             <p
               className={`${styles.intro} mt-6 max-w-md text-base leading-relaxed md:w-[43%]`}
             >
-              {t.intro}
+              <Suspense fallback={t.intro}>
+                <ShopCopy locale={locale} field="intro" />
+              </Suspense>
             </p>
             <a
               href="#catalogue"
@@ -154,7 +175,11 @@ export function Marketplace({ locale }: Props) {
               {t.cta}
             </h2>
             <div>
-              <p className="mb-6 max-w-sm leading-relaxed">{t.action}</p>
+              <p className="mb-6 max-w-sm leading-relaxed">
+                <Suspense fallback={null}>
+                  <ShopCopy locale={locale} field="action" />
+                </Suspense>
+              </p>
               <StoreBadges copy={appShowcaseCopy[locale].download} />
             </div>
           </div>

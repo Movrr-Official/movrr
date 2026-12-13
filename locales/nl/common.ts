@@ -202,7 +202,7 @@ export const nl: Dictionary = {
       },
       marketplace: {
         title: "MOVRR Marketplace",
-        description: "Ontdek beloningen en partners en bekijk hoeveel MOVRR Points je nodig hebt. Controleer de beschikbaarheid en wissel je punten in via de MOVRR-app.",
+        description: "Ontdek beloningen, bekijk hoeveel punten je nodig hebt en lees hoe je met je ritten MOVRR Points verdient.",
       },
       rewards: {
         title: "Beloningen",

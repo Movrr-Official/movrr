@@ -77,6 +77,7 @@ test("reads the mobile feed without rider identity and only returns display fiel
     id: coffee.id,
     title: "Coffee",
     category: "Cafe",
+    comingSoon: false,
     partner: "",
     description: "",
     points: 150,
@@ -84,6 +85,34 @@ test("reads the mobile feed without rider identity and only returns display fiel
     image: "/images/marketplace/coffee.webp",
     available: true,
   });
+});
+
+test("disabled previews omit partner claims, while hold never advertises a launch", async () => {
+  const example = {
+    ...coffee,
+    pilot_invitation_id: "00000000-0000-4000-8000-000000000001",
+    description: "Claim now",
+    partner: { name: "Example" },
+    operating_state: "disabled",
+  };
+  const { api, catalogue } = fixture([example]);
+  const [preview] = (await catalogue()).items;
+  assert.equal(preview.comingSoon, true);
+  assert.ok(!JSON.stringify(preview).includes(example.pilot_invitation_id));
+  assert.equal(preview.available, false);
+  assert.equal(preview.partner, "");
+  assert.equal(preview.description, "");
+  api.rows = [{ ...example, operating_state: undefined }];
+  const [unknown] = (await catalogue()).items;
+  assert.equal(unknown.comingSoon, true);
+  assert.equal(unknown.partner, "");
+  assert.equal(unknown.available, false);
+  api.rows = [{ ...example, operating_state: "hold" }];
+  const [paused] = (await catalogue()).items;
+  assert.equal(paused.comingSoon, false);
+  assert.equal(paused.available, false);
+  api.rows = [coffee];
+  assert.equal((await catalogue()).items[0].available, true);
 });
 
 test("new rewards appear automatically and withdrawn rewards disappear", async () => {

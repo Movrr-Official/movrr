@@ -57,6 +57,11 @@
 }
 
 @media (width < 64rem) {
+  /* Cover fractional pixels where the isolated hero meets the green section. */
+  .section {
+    box-shadow: 0 1px 0 var(--movrr-bg-primary);
+  }
+
   :global(body:has([data-home-cookie-banner])) .content {
     padding-bottom: 10.25rem;
   }

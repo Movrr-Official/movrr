@@ -9,10 +9,11 @@ import { motion } from "framer-motion";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
 import { withLocalePath } from "@/lib/i18n/routing";
-import { ViewSelector } from "@/app/features/machine-view/components/ViewSelector";
 import { TikTokIcon } from "@/components/icons/MovrrIcons";
 import { PAGE_PATHS } from "@/locales/types";
 import { FooterRide } from "@/components/layout/FooterRide";
+import { AISummaryLinks } from "@/components/layout/AISummaryLinks";
+import { useIsMobile } from "@/hooks/useMobile";
 import scrollStyles from "@/components/ui/scroll-cue.module.css";
 
 interface FooterProps {
@@ -39,6 +40,8 @@ const socialLinks = [
 
 export function Footer({ cta = true }: FooterProps) {
   const { locale, copy } = useCommonCopy();
+  const isMobile = useIsMobile();
+  const summaryLinks = <AISummaryLinks key="summary" />;
   const footerLinks = [
     {
       title: copy.footer.sectionPlatform,
@@ -129,7 +132,7 @@ export function Footer({ cta = true }: FooterProps) {
       )}
 
       {/* Main Footer Content */}
-      <div className="px-6 lg:px-12 pt-14 pb-9 lg:pt-16">
+      <div className="px-6 lg:px-12 pt-14 pb-18 lg:pb-9 lg:pt-16">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-12 pb-8 lg:pb-12">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
@@ -198,32 +201,31 @@ export function Footer({ cta = true }: FooterProps) {
 
         <FooterRide />
 
-        {/* Bottom Bar */}
-        <div className="pt-7 flex flex-col md:flex-row justify-between items-center gap-4">
+        {/* Clear the floating cookie control below the links on small screens
+            and beside the copyright on desktop. */}
+        <div className="pt-7 flex flex-col lg:flex-row justify-between items-center gap-4 lg:pl-10">
           <p className="text-xs text-movrr-text-inverse/60">
             &copy; {new Date().getFullYear()} {copy.footer.copyright}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link
-              href={withLocalePath(locale, "/accessibility")}
-              className="text-xs text-movrr-text-inverse/60 hover:text-movrr-text-inverse/80 transition-colors"
-            >
-              {copy.footer.accessibility}
-            </Link>
-            <Link
-              href={withLocalePath(locale, "/sitemap-page")}
-              className="text-xs text-movrr-text-inverse/60 hover:text-movrr-text-inverse/80 transition-colors"
-            >
-              {copy.footer.sitemap}
-            </Link>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:gap-x-8 xl:gap-x-10">
+            <div className="flex items-center gap-5 sm:gap-6 text-xs text-movrr-text-inverse/60">
+              <Link
+                href={withLocalePath(locale, "/accessibility")}
+                className="hover:text-movrr-text-inverse/80 transition-colors"
+              >
+                {copy.footer.accessibility}
+              </Link>
+              <Link
+                href={withLocalePath(locale, "/sitemap-page")}
+                className="hover:text-movrr-text-inverse/80 transition-colors"
+              >
+                {copy.footer.sitemap}
+              </Link>
+            </div>
+            {/* Keep keyboard traversal in the same order as the responsive rows. */}
+            {!isMobile && summaryLinks}
             <LanguageSwitcher labels={copy.languageSwitcher} inverted />
-            <ViewSelector
-              current="human"
-              humanHref={withLocalePath(locale, "/")}
-              machineHref={withLocalePath(locale, "/machine")}
-              labels={copy.machineView}
-              inverted
-            />
+            {isMobile && summaryLinks}
           </div>
         </div>
       </div>

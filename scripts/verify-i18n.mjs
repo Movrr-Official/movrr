@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { execFileSync } from "node:child_process";
 
 const root = process.cwd();
 const failures = [];
@@ -72,10 +73,10 @@ for (const token of [
 ]) {
   assert(proxy.includes(token), `proxy includes ${token}`);
 }
-assert(
-  !proxy.includes("accept-language") && !proxy.includes("NextResponse.redirect"),
-  "explicit locale URLs are stable and are not auto-redirected by browser language",
-);
+// Verify actual redirects and canonical route stability instead of banning negotiation.
+execFileSync(process.execPath, ["--test", "scripts/tests/locale-routing.test.mjs"], {
+  stdio: "inherit",
+});
 
 const metadata = read("lib/i18n/metadata.ts");
 for (const token of ["canonical", "x-default", "alternateLocale", "twitter"]) {

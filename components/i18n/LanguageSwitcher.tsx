@@ -34,11 +34,11 @@ export function LanguageSwitcher({
   );
 
   function switchLanguage(locale: Locale) {
+    persistLocale(locale);
     if (locale === currentLocale) return;
     const path = withLocalePath(locale, stripLocalePrefix(pathname));
     const query = searchParams.toString();
     const hash = window.location.hash;
-    persistLocale(locale);
     router.push(`${query ? `${path}?${query}` : path}${hash}`, {
       scroll: false,
     });

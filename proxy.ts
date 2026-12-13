@@ -1,12 +1,14 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, userAgent } from "next/server";
 import {
   DEFAULT_LOCALE,
+  isLocale,
   LOCALE_COOKIE_NAME,
   REQUEST_LOCALE_HEADER,
   REQUEST_PATHNAME_HEADER,
   type Locale,
 } from "@/lib/i18n/config";
-import { detectPathLocale } from "@/lib/i18n/routing";
+import { detectPathLocale, withLocalePath } from "@/lib/i18n/routing";
+import { browserLocale } from "@/lib/i18n/browser-locale";
 
 function withRequestHeaders(
   request: NextRequest,
@@ -19,13 +21,21 @@ function withRequestHeaders(
   return requestHeaders;
 }
 
-function setLocaleCookie(response: NextResponse, locale: Locale) {
-  response.cookies.set(LOCALE_COOKIE_NAME, locale, {
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-  });
+function isHomeVisit(request: NextRequest) {
+  const { headers, method, nextUrl } = request;
+  const destination = headers.get("sec-fetch-dest");
+  return (
+    nextUrl.pathname === "/" &&
+    (method === "GET" || method === "HEAD") &&
+    (!destination || destination === "document") &&
+    !headers.has("rsc") &&
+    !headers.has("next-router-prefetch") &&
+    !headers.has("next-router-segment-prefetch") &&
+    !headers.get("purpose")?.includes("prefetch") &&
+    !headers.get("sec-purpose")?.includes("prefetch") &&
+    !headers.has("next-action") &&
+    !userAgent(request).isBot
+  );
 }
 
 function isPublicAsset(pathname: string) {
@@ -42,22 +52,36 @@ export function proxy(request: NextRequest) {
 
   if (isPublicAsset(pathname)) return NextResponse.next();
 
-  const localeFromPath = detectPathLocale(pathname);
-  if (localeFromPath) {
-    const response = NextResponse.next({
-      request: {
-        headers: withRequestHeaders(request, localeFromPath, pathname),
-      },
-    });
-    setLocaleCookie(response, localeFromPath);
-    return response;
+  // Only the entry point negotiates. Shared pages and in-app navigation
+  // keep their URL's language, and only the switcher writes a preference.
+  if (isHomeVisit(request)) {
+    const saved = request.cookies.get(LOCALE_COOKIE_NAME)?.value;
+    const preferred = isLocale(saved)
+      ? saved
+      : browserLocale(request.headers.get("accept-language"));
+    if (preferred !== DEFAULT_LOCALE) {
+      const target = request.nextUrl.clone();
+      target.pathname = withLocalePath(preferred, pathname);
+      return NextResponse.redirect(target, {
+        status: 307,
+        headers: {
+          "Cache-Control": "private, no-store",
+          Vary: "Accept-Language, Cookie",
+        },
+      });
+    }
   }
 
+  const locale = detectPathLocale(pathname) ?? DEFAULT_LOCALE;
   const response = NextResponse.next({
     request: {
-      headers: withRequestHeaders(request, DEFAULT_LOCALE, pathname),
+      headers: withRequestHeaders(request, locale, pathname),
     },
   });
+  if (pathname === "/") {
+    response.headers.append("Vary", "Accept-Language, Cookie");
+    response.headers.set("Cache-Control", "private, no-store");
+  }
   return response;
 }
 

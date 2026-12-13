@@ -19,7 +19,7 @@ export function AISummaryLinks() {
       aria-label={label}
       className="order-last flex basis-full flex-wrap items-center justify-center gap-x-2 md:order-none md:basis-auto"
     >
-      <span className="text-xs text-movrr-text-inverse/75">{label}</span>
+      <span className="text-xs text-movrr-text-inverse/60">{label}</span>
       <div className="flex">
         {summary.links.map(({ name, icon, href }) => (
           <a
@@ -45,7 +45,7 @@ export function AISummaryLinks() {
                 });
               }
             }}
-            className="group flex size-11 items-center justify-center rounded-lg text-movrr-text-inverse/65 transition-colors hover:text-movrr-green-text focus-visible:text-movrr-green-text focus-visible:outline-2 focus-visible:outline-movrr-green-text"
+            className="group flex size-11 items-center justify-center rounded-lg text-movrr-text-inverse/60 transition-colors hover:text-movrr-green-text focus-visible:text-movrr-green-text focus-visible:outline-2 focus-visible:outline-movrr-green-text"
           >
             <svg
               aria-hidden="true"

@@ -24,6 +24,7 @@ const topics: Partial<Record<PageKey, Record<Locale, string>>> = {
     en: "Explain how cyclists earn MOVRR Points. Distinguish earning points from redeeming them.",
     nl: "Leg uit hoe fietsers MOVRR Points verdienen. Maak onderscheid tussen punten verdienen en inwisselen.",
   },
+  events: { en: "Describe the MOVRR events shown, dates, meeting points and how to join. Do not invent availability.", nl: "Beschrijf de getoonde MOVRR-evenementen, data, verzamelplekken en hoe je meedoet. Verzin geen beschikbaarheid." },
   marketplace: {
     en: "Describe the MOVRR Marketplace and its current launch status. Only describe a reward as redeemable if the page explicitly confirms this.",
     nl: "Beschrijf de MOVRR Marketplace en geef aan of deze al geopend is. Zeg alleen dat je punten voor een beloning kunt inwisselen als de pagina dit uitdrukkelijk bevestigt.",

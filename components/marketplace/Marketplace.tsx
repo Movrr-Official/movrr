@@ -23,13 +23,12 @@ const readShop = cache(catalogue);
 async function ShopCopy({
   locale,
   field,
-}: Props & { field: "name" | "intro" | "action" }) {
+}: Props & { field: "intro" | "action" }) {
   const { items } = await readShop();
   const t = copy[locale];
   if (!items.some((item) => item.available) && field === "action")
     return t.previewAction;
   if (!items[0]?.comingSoon) return t[field];
-  if (field === "name") return `${t.name} · ${t.soon}`;
   return field === "intro" ? t.previewIntro : t.previewAction;
 }
 
@@ -52,16 +51,9 @@ async function Collection({
       )}
       <div className="movrr-shell py-16 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-5">
-          <div>
-            {compact && (
-              <p className="mb-4 text-xs font-semibold tracking-[0.14em] uppercase">
-                {comingSoon ? `${t.name} · ${t.soon}` : t.name}
-              </p>
-            )}
-            <h2 className="text-[clamp(2.5rem,5vw,4.75rem)] leading-none font-semibold tracking-[-0.05em]">
-              {compact ? t.picks : t.heading}
-            </h2>
-          </div>
+          <h2 className="text-[clamp(2.5rem,5vw,4.75rem)] leading-none font-semibold tracking-[-0.05em]">
+            {compact ? t.picks : t.heading}
+          </h2>
           {compact && (
             <Link
               href={withLocalePath(locale, "/marketplace")}
@@ -76,6 +68,7 @@ async function Collection({
           )}
         </div>
         <p className="mt-4 text-sm text-movrr-text-brand/85">
+          {comingSoon && compact && <strong>{t.soon}. </strong>}
           {comingSoon ? t.previewNote : t.availability}
         </p>
         {items.length ? (
@@ -127,11 +120,6 @@ export function Marketplace({ locale }: Props) {
           <div
             className={`${styles.hero} movrr-shell flex flex-col items-start justify-end md:justify-center`}
           >
-            <p className="mb-6 text-xs font-semibold tracking-[0.16em] uppercase">
-              <Suspense fallback={t.name}>
-                <ShopCopy locale={locale} field="name" />
-              </Suspense>
-            </p>
             <HeroHeadline
               first={t.first}
               second={t.second}

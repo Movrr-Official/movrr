@@ -200,6 +200,7 @@ export const en = {
         description:
           "Ride to earn. Activate at scale. Understand exactly how MOVRR works for riders and brands.",
       },
+      events: { title: "Cycling events and meetups", description: "Meet the people you ride past every day. Join a city ride, stop for coffee or learn something new at a local workshop." },
       marketplace: {
         title: "MOVRR Marketplace",
         description: "Explore rewards, see their points prices and discover how to earn MOVRR Points on your rides.",
@@ -288,6 +289,7 @@ export const en = {
   },
   pages: {
     app: appShowcaseCopy.en,
+    events: { intro: "Meet the people you ride past every day. Join a city ride, stop for coffee or learn something new at a local workshop.", action: "Explore events" },
     marketplace: { intro: marketplace.en.intro, action: marketplace.en.action },
     home: {
       hero: {
@@ -913,7 +915,7 @@ export const en = {
       title: "Everything in one place.",
       description: "All pages on movrr.nl",
       sections: [
-        { id: "01", category: "Platform", description: "How MOVRR works and who it's for", primary: true, links: [{ label: "How it works", href: "/how-it-works" }, { label: "Rewards", href: "/rewards" }, { label: "Marketplace", href: "/marketplace" }, { label: "Brands", href: "/brands" }, { label: "Riders", href: "/riders" }] },
+        { id: "01", category: "Platform", description: "How MOVRR works and who it's for", primary: true, links: [{ label: "How it works", href: "/how-it-works" }, { label: "Rewards", href: "/rewards" }, { label: "Marketplace", href: "/marketplace" }, { label: "Events", href: "/events" }, { label: "Brands", href: "/brands" }, { label: "Riders", href: "/riders" }] },
         { id: "02", category: "Company", description: "The team, story, and careers", primary: true, links: [{ label: "About", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Press & Media", href: "/press" }, { label: "Partners", href: "/partners" }, { label: "Journal", href: "/blog" }] },
         { id: "03", category: "Support", description: "Help and ways to get in touch", primary: false, links: [{ label: "Help centre", href: "/help" }, { label: "Contact", href: "/contact" }] },
         { id: "04", category: "Legal", description: "Policies, terms, and your rights", primary: false, links: [{ label: "Privacy Policy", href: "/privacy" }, { label: "Terms of Service", href: "/terms" }, { label: "Cookie Policy", href: "/cookies" }, { label: "Accessibility", href: "/accessibility" }] },

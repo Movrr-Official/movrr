@@ -263,24 +263,21 @@ export function Spotlight({
           ))}
         </div>
         <div className={styles.featureCopy}>
-          <div className={styles.chapter}>
-            <p className={styles.eyebrow}>{item.story ? t.feature : t.name}</p>
-            {picks.length > 1 && (
-              <>
-                <span className={styles.track} aria-hidden>
-                  <span
-                    style={{
-                      transform: `scaleX(${(active + 1) / picks.length})`,
-                    }}
-                  />
-                </span>
-                <span className="text-xs font-medium tabular-nums">
-                  {String(active + 1).padStart(2, "0")} /{" "}
-                  {String(picks.length).padStart(2, "0")}
-                </span>
-              </>
-            )}
-          </div>
+          {picks.length > 1 && (
+            <div className={styles.chapter}>
+              <span className={styles.track} aria-hidden>
+                <span
+                  style={{
+                    transform: `scaleX(${(active + 1) / picks.length})`,
+                  }}
+                />
+              </span>
+              <span className="text-xs font-medium tabular-nums">
+                {String(active + 1).padStart(2, "0")} /{" "}
+                {String(picks.length).padStart(2, "0")}
+              </span>
+            </div>
+          )}
           {/* Stack the stories so the controls stay still even when translated copy wraps. */}
           <div className={styles.stories} aria-live="polite" aria-atomic="true">
             {picks.map((pick, i) => {
@@ -417,7 +414,9 @@ export function Catalogue({
     <>
       {!compact && (
         <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
-          <div className="flex max-w-full gap-2 overflow-x-auto py-1">
+          <div
+            className={`${styles.categories} flex max-w-full gap-2 overflow-x-auto py-1`}
+          >
             {["", ...order].map((key) => (
               <button
                 key={key}

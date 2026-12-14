@@ -200,6 +200,7 @@ export const nl: Dictionary = {
         description:
           "Ontdek hoe fietsers met hun ritten verdienen en merken aantoonbaar bereik opbouwen.",
       },
+      events: { title: "Groepsritten en evenementen", description: "Fiets samen door de stad. Ontmoet andere fietsers bij een koffiebar, in de werkplaats of onderweg." },
       marketplace: {
         title: "MOVRR Marketplace",
         description: "Ontdek beloningen, bekijk hoeveel punten je nodig hebt en lees hoe je met je ritten MOVRR Points verdient.",
@@ -288,6 +289,7 @@ export const nl: Dictionary = {
   },
   pages: {
     app: appShowcaseCopy.nl,
+    events: { intro: "Fiets samen door de stad. Ontmoet andere fietsers bij een koffiebar, in de werkplaats of onderweg.", action: "Bekijk evenementen" },
     marketplace: { intro: marketplace.nl.intro, action: marketplace.nl.action },
     home: {
       hero: {
@@ -1610,7 +1612,7 @@ export const nl: Dictionary = {
           links: [
             { label: "Zo werkt het", href: "/how-it-works" },
             { label: "Beloningen", href: "/rewards" },
-            { label: "Marketplace", href: "/marketplace" },
+            { label: "Marketplace", href: "/marketplace" }, { label: "Evenementen", href: "/events" },
             { label: "Merken", href: "/brands" },
             { label: "Fietsers", href: "/riders" },
           ],

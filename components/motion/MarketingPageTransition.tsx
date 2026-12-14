@@ -8,6 +8,10 @@ import styles from "./marketing-page-transition.module.css";
 
 const marketingPages = new Set<string>([...Object.values(PAGE_PATHS), "/machine"]);
 
+function isMarketingPage(path: string) {
+  return marketingPages.has(path) || /^\/events\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path);
+}
+
 const timing = {
   duration: 550,
   easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
@@ -28,7 +32,7 @@ function getMarketingDestination(event: MouseEvent) {
 
   const from = stripLocalePrefix(window.location.pathname);
   const to = stripLocalePrefix(url.pathname);
-  if (from !== to && marketingPages.has(from) && marketingPages.has(to)) return url;
+  if (from !== to && isMarketingPage(from) && isMarketingPage(to)) return url;
 }
 
 type ActiveTransition = {
@@ -77,6 +81,7 @@ export function MarketingPageTransition() {
       const fadeOut = curtain.animate([{ opacity: 0 }, { opacity: 1 }], coverTiming);
       const animations = [fadeOut];
       let timeout: number | undefined;
+      let restoreNavigation: number | undefined;
       let navigated = false;
       const navigate = () => {
         navigated = true;
@@ -97,9 +102,11 @@ export function MarketingPageTransition() {
         release,
         cancel: () => {
           window.clearTimeout(timeout);
+          window.clearTimeout(restoreNavigation);
           release();
           animations.forEach((animation) => animation.cancel());
           if (active.current === transition) {
+            curtain.removeAttribute("data-waiting");
             active.current = null;
             root.classList.remove(styles.running);
           }
@@ -137,7 +144,15 @@ export function MarketingPageTransition() {
             fill: "forwards",
           });
           animations.push(closeLight);
-          await Promise.all([closeLight.finished, committed]);
+          await closeLight.finished;
+          if (active.current !== transition) return;
+          if (!settled) {
+            // Avoid flashing the navbar for a route that commits just after the sweep.
+            restoreNavigation = window.setTimeout(() => {
+              if (!settled && active.current === transition) curtain.setAttribute("data-waiting", "");
+            }, 250);
+            await committed;
+          }
           if (active.current !== transition) return;
 
           const fadeIn = curtain.animate([{ opacity: 1 }, { opacity: 0 }], revealTiming);
@@ -198,7 +213,7 @@ export function MarketingPageTransition() {
       return;
     }
 
-    if (from === to || !marketingPages.has(from) || !marketingPages.has(to)) {
+    if (from === to || !isMarketingPage(from) || !isMarketingPage(to)) {
       return;
     }
 
@@ -236,9 +251,9 @@ export function MarketingPageTransition() {
   return (
     <>
       <div aria-hidden="true" className={styles.overlay}>
-        <div ref={sweep} className={styles.band} />
+        <div data-transition-band ref={sweep} className={styles.band} />
       </div>
-      <div aria-hidden="true" ref={cover} className={styles.cover}>
+      <div data-transition-cover aria-hidden="true" ref={cover} className={styles.cover}>
         <div ref={aperture} className={styles.light} />
       </div>
     </>

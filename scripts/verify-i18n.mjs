@@ -20,7 +20,7 @@ assert(Boolean(pagePathsBlock), "PAGE_PATHS is discoverable");
 
 const pagePaths = [...(pagePathsBlock ?? "").matchAll(/(\w+):\s*"([^"]+)"/g)]
   .map(([, key, pathname]) => ({ key, pathname }));
-assert(pagePaths.length === 21, "exactly 21 canonical page paths are registered");
+assert(pagePaths.length === 22, "exactly 22 canonical page paths are registered");
 
 const legalKeys = new Set(["privacy", "terms", "cookies", "accountDeletion"]);
 for (const { key, pathname } of pagePaths) {

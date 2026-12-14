@@ -55,6 +55,7 @@ export function RidersCTA() {
           >
             <CTAReveal>{copy.secondary}</CTAReveal>
           </Link>
+          <Link className="inline-flex h-12 items-center rounded-xl px-5 text-sm font-medium text-movrr-text-brand" href={withLocalePath(locale, "/events")}><CTAReveal>{locale === "nl" ? "Bekijk evenementen" : "Explore events"}</CTAReveal></Link>
         </motion.div>
       </div>
     </section>

@@ -9,7 +9,7 @@ const engine = process.env.APP_QA_ENGINE === "webkit" ? webkit : chromium;
 const base = process.env.APP_BASE_URL ?? "http://localhost:3218";
 const browser = await engine.launch({ executablePath: process.env.APP_QA_BROWSER });
 const errors = [];
-const cover = '[class*="marketing-page-transition_cover"]';
+const cover = "[data-transition-cover]";
 
 async function open(width, prefix, reduced = false) {
   const page = await browser.newPage({
@@ -50,7 +50,14 @@ async function visit(page, link, href, touch) {
   await page.waitForFunction(selector => Number(getComputedStyle(document.querySelector(selector)).opacity) > 0.1, cover);
   assert.equal(page.url(), from, "The old page must still be visible during the fade to " + href);
   await page.waitForFunction(selector => getComputedStyle(document.querySelector(selector)).opacity === "1", cover);
+  assert.ok(await page.locator(cover).evaluate(layer => {
+    const header = document.querySelector("[data-marketing-header] nav");
+    if (!header) return true;
+    const rect = header.getBoundingClientRect();
+    return layer.contains(document.elementFromPoint(rect.left + 20, rect.top + rect.height / 2));
+  }), "The sweep must cover the sticky navbar");
   await arrive(page, href);
+  assert.equal(await page.locator(cover).getAttribute("data-waiting"), null);
 }
 
 async function footer(width, prefix) {
@@ -60,7 +67,7 @@ async function footer(width, prefix) {
   );
   assert.ok(links.includes(prefix + "/city-updates") && links.includes(prefix + "/privacy"));
   // Move the starting page and Machine View to the end. Machine View has no footer.
-  const last = [prefix + "/contact", prefix + "/machine"];
+  const last = [prefix + "/contact", prefix + "/machine"].filter(url => links.includes(url));
   for (const href of [...links.filter(url => !last.includes(url)), ...last]) {
     console.log(width, href);
     await visit(page, page.locator('footer a[href="' + href + '"]').last(), href, width < 1024);
@@ -109,7 +116,7 @@ async function interruptedNavigation() {
   await page.waitForFunction(selector => Number(getComputedStyle(document.querySelector(selector)).opacity) > 0.1, cover);
   await page.goBack();
   await page.waitForURL("**/brands");
-  await page.waitForFunction(() => document.querySelector('[class*="marketing-page-transition_band"]').getAnimations().length > 0);
+  await page.waitForFunction(() => document.querySelector("[data-transition-band]").getAnimations().length > 0);
   await page.waitForTimeout(1500);
   assert.equal(new URL(page.url()).pathname, "/brands", "Back should cancel the pending navigation");
   await page.goForward();

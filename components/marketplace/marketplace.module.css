@@ -1,3 +1,9 @@
+.categories {
+  scrollbar-width: none;
+}
+.categories::-webkit-scrollbar {
+  display: none;
+}
 .media {
   position: absolute;
   inset: 0 0 auto;

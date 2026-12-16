@@ -1,3 +1,4 @@
+import { socialProfiles } from "@/lib/social-profiles";
 import type { Dictionary, PageKey } from "@/locales/types";
 import { PAGE_PATHS } from "@/locales/types";
 import type { Locale } from "@/lib/i18n/config";
@@ -61,11 +62,7 @@ const organization: JsonLdNode = {
       availableLanguage: ["English", "Dutch"],
     },
   ],
-  sameAs: [
-    "https://www.linkedin.com/showcase/movrr.app/",
-    "https://www.instagram.com/movrr.app/",
-    "https://www.tiktok.com/@movrr.app",
-  ],
+  sameAs: Object.values(socialProfiles),
   knowsAbout: [
     "cycling rewards",
     "verified urban movement",

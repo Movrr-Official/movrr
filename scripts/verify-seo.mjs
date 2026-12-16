@@ -250,6 +250,21 @@ for (const locale of ["en", "nl"]) {
         webPage?.primaryImageOfPage?.["@type"] === "ImageObject",
       `${pathname}: required structured data nodes missing`,
     );
+    const footer = body.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0] ?? "";
+    for (const [label, href] of Object.entries({
+      Instagram: "https://www.instagram.com/movrr.app/",
+      TikTok: "https://www.tiktok.com/@movrr.app",
+      LinkedIn: "https://www.linkedin.com/company/movrr-official",
+    })) {
+      const link = tagWithAttribute(footer, "a", "aria-label", label);
+      assert(
+        attribute(link, "href") === href &&
+          attribute(link, "target") === "_blank" &&
+          attribute(link, "rel")?.split(/\s+/).includes("noopener") &&
+          organization.sameAs?.includes(href),
+        `${pathname}: invalid ${label} link in footer or organization metadata`,
+      );
+    }
     if (route !== "/") {
       const breadcrumb = graph.find(
         (node) => node["@type"] === "BreadcrumbList",

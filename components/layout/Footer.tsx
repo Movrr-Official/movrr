@@ -3,13 +3,13 @@
 import Image from "next/image";
 import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
-import { Instagram, Linkedin, ArrowRight, ArrowBigUp } from "lucide-react";
+import { ArrowRight, ArrowBigUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
 import { withLocalePath } from "@/lib/i18n/routing";
-import { TikTokIcon } from "@/components/icons/MovrrIcons";
+import { footerSocialLinks } from "@/components/layout/social-links";
 import { PAGE_PATHS } from "@/locales/types";
 import { FooterRide } from "@/components/layout/FooterRide";
 import { AISummaryLinks } from "@/components/layout/AISummaryLinks";
@@ -19,24 +19,6 @@ import scrollStyles from "@/components/ui/scroll-cue.module.css";
 interface FooterProps {
   cta?: boolean; // Whether to show the CTA strip
 }
-
-const socialLinks = [
-  {
-    icon: Linkedin,
-    href: "https://www.linkedin.com/showcase/movrr.app/",
-    label: "LinkedIn",
-  },
-  {
-    icon: Instagram,
-    href: "https://www.instagram.com/movrr.app/",
-    label: "Instagram",
-  },
-  {
-    icon: TikTokIcon,
-    href: "https://www.tiktok.com/@movrr.app",
-    label: "TikTok",
-  },
-];
 
 export function Footer({ cta = true }: FooterProps) {
   const { locale, copy } = useCommonCopy();
@@ -153,13 +135,13 @@ export function Footer({ cta = true }: FooterProps) {
               {copy.footer.tagline}
             </p>
             <div className="flex items-center gap-3">
-              {socialLinks.map((social) => (
+              {footerSocialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg bg-movrr-text-inverse/5 flex items-center justify-center hover:bg-movrr-text-inverse/10 transition-colors"
+                  className="w-9 h-9 rounded-lg bg-movrr-text-inverse/5 flex items-center justify-center hover:bg-movrr-text-inverse/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-movrr-text-inverse"
                   aria-label={social.label}
                 >
                   <social.icon className="w-4 h-4 text-movrr-text-inverse/60" />

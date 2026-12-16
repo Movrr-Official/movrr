@@ -6,7 +6,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { track } from "@vercel/analytics";
-import { ArrowRight, Instagram } from "lucide-react";
+import { signupSocialLinks } from "@/components/layout/social-links";
 import { createWaitlistSchema, type WaitlistInput } from "@/lib/waitlist/schema";
 import { submitWaitlist } from "@/app/actions/waitlist";
 import {
@@ -312,7 +312,7 @@ export function WaitlistForm({
                     {copy.success.cityPrefix}{" "}
                     {submittedData?.city || copy.success.cityFallback}.
                   </p>
-                  <p className="text-xs text-movrr-text-brand/85">
+                  <p className="wrap-anywhere text-xs text-movrr-text-brand/85">
                     {copy.success.registeredAs}{" "}
                     {submittedData?.audience
                       ? copy.success.audienceNames[submittedData.audience]
@@ -321,23 +321,28 @@ export function WaitlistForm({
                   </p>
                   <div className="mt-10 border-t border-movrr-border-soft pt-8">
                     <h4 className="text-base font-semibold text-movrr-text-brand">
-                      {copy.success.instagram.heading}
+                      {copy.success.social.heading}
                     </h4>
                     <p className="mb-6 mt-2 max-w-sm text-sm leading-relaxed text-movrr-text-brand/85">
-                      {copy.success.instagram.body}
+                      {copy.success.social.body}
                     </p>
-                    <a
-                      href="https://www.instagram.com/movrr.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => track("Waitlist Success Instagram Follow Clicked", { locale })}
-                      className="group inline-flex w-full items-center gap-3 rounded-xl border border-movrr-border-soft px-5 py-3.5 text-sm font-medium text-movrr-text-brand transition-colors hover:bg-movrr-bg-soft"
-                    >
-                      <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span className="flex-1"><CTAReveal>{copy.success.instagram.cta}</CTAReveal></span>
-                      <span className="text-xs text-movrr-text-brand/85">@movrr.app</span>
-                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </a>
+                    <div className="@container">
+                      <div className="grid grid-cols-1 gap-2 @min-[15rem]:grid-cols-3 @min-[25rem]:gap-3">
+                        {signupSocialLinks.map(({ label, href, icon: Icon }) => (
+                          <a
+                            key={label}
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => track(`Waitlist Success ${label} Follow Clicked`, { locale })}
+                            className="flex min-h-12 @min-[15rem]:flex-col items-center justify-center gap-1.5 rounded-xl border border-movrr-border-soft py-3 text-xs font-medium text-movrr-text-brand transition-colors hover:bg-movrr-bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-movrr-text-brand @min-[25rem]:flex-row @min-[25rem]:gap-2 @min-[25rem]:text-sm"
+                          >
+                            <Icon className="size-4 shrink-0" aria-hidden="true" />
+                            <CTAReveal>{label}</CTAReveal>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </motion.div>
               ) : (

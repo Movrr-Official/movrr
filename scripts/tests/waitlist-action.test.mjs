@@ -25,7 +25,10 @@ function makeAction({
   unavailable = false,
   apiKey,
   emailError = false,
+  loops = false,
 } = {}) {
+  const synced = [];
+  const tasks = [];
   const saved = [];
   const logs = [];
   const sent = [];
@@ -41,6 +44,15 @@ function makeAction({
   }
   const modules = {
     resend: { Resend },
+    "next/server": { after: task => tasks.push(task) },
+    "@/lib/waitlist/loops": {
+      registerForUpdates: async row => {
+        if (databaseError) return { error: databaseError };
+        saved.push(row);
+        return { error: null, id: "new-signup" };
+      },
+      syncCityUpdate: async id => synced.push(id),
+    },
     "@/lib/waitlist/schema": schemaModule.exports,
     "@/emails/waitlist-confirmation": {
       WaitlistConfirmation: () => ({}),
@@ -86,10 +98,10 @@ function makeAction({
   runInNewContext(actionSource, {
     exports,
     require: (name) => modules[name],
-    process: { env: { RESEND_API_KEY: apiKey } },
+    process: { env: { RESEND_API_KEY: apiKey, LOOPS_ENABLED: String(loops) } },
     console: { error: (...args) => logs.push(args) },
   });
-  return { submit: exports.submitWaitlist, saved, logs, sent };
+  return { submit: exports.submitWaitlist, saved, logs, sent, synced, tasks };
 }
 
 const applicant = (audience) => ({
@@ -151,4 +163,24 @@ test("invalid audience is rejected without saving or sending email", async () =>
   assert.equal(result.error, "invalid");
   assert.equal(action.saved.length, 0);
   assert.equal(action.sent.length, 0);
+});
+
+test("Loops runs after a successful insert and independently of Resend", async () => {
+  const action = makeAction({ loops: true });
+  const result = await action.submit({ ...applicant("rider"), email: "Test@example.com" });
+  assert.equal(result.success, true);
+  assert.equal(action.saved[0].email, "test@example.com");
+  assert.equal(action.tasks.length, 1);
+  assert.equal(action.synced.length, 0);
+  await action.tasks[0]();
+  assert.deepEqual(action.synced, ["new-signup", undefined]);
+});
+
+test("duplicates and database errors do not change mailing preferences", async () => {
+  for (const code of ["23505", "42501"]) {
+    const action = makeAction({ loops: true, databaseError: { code } });
+    assert.equal((await action.submit(applicant("rider"))).success, false);
+    assert.equal(action.tasks.length, 0);
+    assert.equal(action.sent.length, 0);
+  }
 });

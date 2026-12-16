@@ -540,7 +540,7 @@ export const en = {
           cityRequired: "City is required",
         },
         submitting: "Registering…",
-        noSpam: "No spam. Unsubscribe any time.",
+        noSpam: "We’ll email you MOVRR updates for your city based on your selection. Unsubscribe any time.",
         success: {
           eyebrow: "Thanks for signing up.",
           title: "You're in.",

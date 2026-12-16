@@ -543,7 +543,7 @@ export const nl: Dictionary = {
           cityRequired: "Vul je stad in.",
         },
         submitting: "Aanmelden…",
-        noSpam: "Alleen relevante updates. Afmelden kan altijd.",
+        noSpam: "Je ontvangt e-mails van MOVRR over wat er in jouw stad speelt. Afmelden kan altijd.",
         success: {
           eyebrow: "Bedankt voor je aanmelding.",
           title: "Je bent erbij.",

@@ -1,5 +1,7 @@
 "use server";
 
+import { after } from "next/server";
+import { registerForUpdates, syncCityUpdate } from "@/lib/waitlist/loops";
 import { Resend } from "resend";
 import { waitlistSchema } from "@/lib/waitlist/schema";
 import {
@@ -40,12 +42,12 @@ export async function submitWaitlist(
   const geo = await getGeoFromHeaders();
 
   // Persist to database
+  let signupId: string | undefined;
   try {
-    const supabase = await createSupabaseServerClient();
-    const { error: dbError } = await supabase.from("waitlist").insert({
+    const row = {
       // User-provided
       name: data.name,
-      email: data.email,
+      email: data.email.toLowerCase(),
       city: data.city, // exact user-entered text; never overwritten by geo
       bike_ownership: data.bikeOwnership ?? null,
       audience: data.audience,
@@ -70,22 +72,37 @@ export async function submitWaitlist(
         data.utm_source,
         data.referrer,
       ),
-    });
+    };
 
+    const result = process.env.LOOPS_ENABLED === "true"
+      ? await registerForUpdates(row)
+      : await (await createSupabaseServerClient()).from("waitlist").insert(row);
+    if ("id" in result) signupId = result.id;
+    const dbError = result.error;
     if (dbError) {
       // 23505 = unique_violation — email already registered
       if (dbError.code === "23505") {
         return { success: false, error: messages.duplicate };
       }
-      console.error("[waitlist] db insert failed:", dbError.message);
+      console.error("[waitlist] db insert failed:", dbError.code);
       return { success: false, error: messages.generic };
     }
-  } catch (error) {
-    console.error(
-      "[waitlist] database unavailable:",
-      error instanceof Error ? error.message : "unknown error",
-    );
+  } catch {
+    console.error("[waitlist] database unavailable");
     return { success: false, error: messages.generic };
+  }
+
+  if (signupId) {
+    const id = signupId;
+    after(async () => {
+      try {
+        await syncCityUpdate(id);
+        // Help drain due retries between scheduled runs.
+        await syncCityUpdate();
+      } catch {
+        console.error("[loops] delivery pending");
+      }
+    });
   }
 
   // Send emails — failure is non-blocking; DB write is the source of truth
@@ -112,14 +129,11 @@ export async function submitWaitlist(
     ]);
     for (const result of results) {
       if (result.error) {
-        console.error(
-          "[waitlist] email delivery failed:",
-          result.error.message,
-        );
+        console.error("[waitlist] email delivery failed:", result.error.name);
       }
     }
-  } catch (emailErr) {
-    console.error("[waitlist] email delivery failed:", emailErr);
+  } catch {
+    console.error("[waitlist] email delivery failed");
   }
 
   return { success: true };

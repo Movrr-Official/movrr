@@ -1,0 +1,159 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { runInNewContext } from "node:vm";
+import ts from "typescript";
+
+function fixture(audience, status = 200, attempts = 1, stale = false) {
+  const calls = [];
+  const env = {
+    NEXT_PUBLIC_SUPABASE_URL: "https://db.example.org",
+    SUPABASE_SERVICE_ROLE_KEY: "db-test",
+    LOOPS_API_KEY: "test",
+    LOOPS_RIDER_LIST_ID: "r",
+    LOOPS_BRAND_LIST_ID: "b",
+    LOOPS_PARTNER_LIST_ID: "p",
+    CRON_SECRET: "cron",
+    LOOPS_ENABLED: "true",
+  };
+  const fetch = async (url, options) => {
+    const body = JSON.parse(options.body);
+    calls.push({ url, body, options });
+    if (url.endsWith("/waitlist")) return new Response(null, { status: 201 });
+    if (url.endsWith("/claim_city_update"))
+      return Response.json(
+        audience
+          ? [
+              {
+                audience,
+                email: "r@example.com",
+                city: "Delft",
+                signup_id: "one",
+                lease: "lock",
+                attempts,
+                geo_city: "excluded",
+                name: "private",
+              },
+            ]
+          : [],
+      );
+    if (url.includes("city_updates_delivery?"))
+      return Response.json(stale ? [] : [{ signup_id: "one" }]);
+    if (status === 0) throw Error("offline");
+    return Response.json({ success: status === 200 }, { status });
+  };
+  function load(path, modules) {
+    const exports = {};
+    const source = readFileSync(
+      new URL("../../" + path, import.meta.url),
+      "utf8",
+    );
+    runInNewContext(
+      ts.transpileModule(source, {
+        compilerOptions: {
+          module: ts.ModuleKind.CommonJS,
+          target: ts.ScriptTarget.ES2020,
+        },
+      }).outputText,
+      {
+        exports,
+        require: (name) => modules[name],
+        process: { env },
+        fetch,
+        AbortSignal,
+        Response,
+        console: { error() {} },
+      },
+    );
+    return exports;
+  }
+  const loops = load("lib/waitlist/loops.ts", {
+    "node:crypto": { randomUUID: () => "one" },
+  });
+  const cron = load("app/api/cron/loops/route.ts", {
+    "@/lib/waitlist/loops": loops,
+  });
+  return { calls, env, ...loops, ...cron };
+}
+
+for (const [audience, id] of Object.entries({
+  rider: "r",
+  brand: "b",
+  partner: "p",
+})) {
+  test(
+    "queues and delivers only the selected list for " + audience,
+    async () => {
+      const f = fixture(audience);
+      const { id: target } = await f.registerForUpdates({ audience });
+      assert.equal(await f.syncCityUpdate(target), "created");
+      const [insert, claim, send, save] = f.calls;
+      assert.equal(insert.body.id, claim.body.target);
+      assert.equal(send.url, "https://app.loops.so/api/v1/contacts/create");
+      assert.equal(send.options.headers.Authorization, "Bearer test");
+      assert.deepEqual(send.body, {
+        email: "r@example.com",
+        city: "Delft",
+        source: "MOVRR City Updates",
+        mailingLists: { [id]: true },
+      });
+      assert.match(save.url, /signup_id=eq.one&lease=eq.lock/);
+      assert.equal(save.body.outcome, "created");
+    },
+  );
+}
+
+test("no overwriting subscriptions on conflicts, retries or ambiguous failures", async () => {
+  for (const [status, outcome] of [
+    [409, "existing"],
+    [400, "review"],
+    [429, "retry"],
+    [503, "retry"],
+    [0, "retry"],
+  ]) {
+    const f = fixture("partner", status);
+    assert.equal(await f.syncCityUpdate(), outcome);
+    assert.equal(f.calls.length, 3);
+    assert.equal(f.calls[2].body.outcome, outcome === "retry" ? null : outcome);
+  }
+  assert.equal(await fixture("brand", 503, 10).syncCityUpdate(), "review");
+});
+
+test("wrong list configuration fails closed", async () => {
+  const f = fixture("rider");
+  f.env.LOOPS_RIDER_LIST_ID = "b";
+  assert.equal(await f.syncCityUpdate(), "retry");
+  assert.equal(f.calls.length, 2);
+});
+
+test("cron requires a configured secret and stops when empty", async () => {
+  const f = fixture(null);
+  const request = new Request("https://example.com", {
+    headers: { authorization: "Bearer cron" },
+  });
+  assert.equal((await f.GET(new Request("https://example.com"))).status, 401);
+  assert.equal(f.calls.length, 0);
+  assert.equal((await f.GET(request)).status, 200);
+  assert.equal(f.calls.length, 1);
+  delete f.env.CRON_SECRET;
+  assert.equal((await f.GET(request)).status, 401);
+});
+
+test("an expired lease cannot be reported as a successful delivery", async () => {
+  const f = fixture("partner", 200, 1, true);
+  await assert.rejects(f.syncCityUpdate(), /lease no longer held/);
+});
+
+test("cron stops on a transient failure and cannot send while disabled", async () => {
+  const request = new Request("https://example.com", {
+    headers: { authorization: "Bearer cron" },
+  });
+  const f = fixture("rider", 429);
+  f.env.LOOPS_ENABLED = "false";
+  assert.equal((await f.GET(request)).status, 204);
+  assert.equal(f.calls.length, 0);
+  f.env.LOOPS_ENABLED = "true";
+  assert.equal((await f.GET(request)).status, 503);
+  assert.equal(f.calls.length, 3);
+  assert.equal(f.calls[2].body.lease, null);
+});

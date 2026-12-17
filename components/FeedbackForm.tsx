@@ -21,6 +21,13 @@ const option =
   "cursor-pointer rounded-full border border-movrr-text-brand/20 transition-colors hover:border-movrr-text-brand peer-checked:bg-movrr-bg-secondary peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-movrr-text-brand";
 const field =
   "mt-2 block w-full rounded-2xl border border-movrr-text-brand/25 bg-white p-4 text-base font-normal placeholder:text-movrr-text-brand/70 focus-visible:outline-2 focus-visible:outline-movrr-text-brand";
+
+function focusConfirmation(element: HTMLDivElement | null) {
+  if (!element) return;
+  element.focus({ preventScroll: true });
+  element.scrollIntoView({ block: "nearest", behavior: "instant" });
+}
+
 export function FeedbackForm({ locale }: { locale: Locale }) {
   const nl = locale === "nl";
   const [state, set] = useState<
@@ -50,12 +57,10 @@ export function FeedbackForm({ locale }: { locale: Locale }) {
       <div
         role="status"
         tabIndex={-1}
-        ref={(el) => {
-          el?.focus();
-        }}
-        className="rounded-3xl bg-movrr-bg-secondary p-9 text-white"
+        ref={focusConfirmation}
+        className="scroll-mt-28 scroll-mb-8 rounded-3xl bg-movrr-bg-secondary p-6 text-white sm:p-9 lg:self-center [@media(max-height:400px)]:p-4"
       >
-        <Check className="mb-6 size-9" />
+        <Check className="mb-6 size-9 [@media(max-height:400px)]:mb-2 [@media(max-height:400px)]:size-6" />
         <h2 className="text-3xl font-semibold tracking-tight">
           {nl ? "Bedankt voor je feedback." : "Thanks for sharing."}
         </h2>
@@ -65,7 +70,7 @@ export function FeedbackForm({ locale }: { locale: Locale }) {
             : "Your feedback is with the MOVRR team."}
         </p>
         <Link
-          className="mt-8 inline-flex items-center gap-2 underline underline-offset-4"
+          className="mt-8 inline-flex items-center gap-2 underline underline-offset-4 [@media(max-height:400px)]:mt-3"
           href={withLocalePath(locale, "/")}
         >
           {nl ? "Terug naar home" : "Back to home"}

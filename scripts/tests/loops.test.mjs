@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 
-function fixture(audience, status = 200, attempts = 1, stale = false) {
+function fixture(audience, status = 200, attempts = 1, stale = false, contacts) {
   const calls = [];
   const env = {
     NEXT_PUBLIC_SUPABASE_URL: "https://db.example.org",
@@ -17,8 +17,18 @@ function fixture(audience, status = 200, attempts = 1, stale = false) {
     LOOPS_ENABLED: "true",
   };
   const fetch = async (url, options) => {
-    const body = JSON.parse(options.body);
+    const body = options.body && JSON.parse(options.body);
     calls.push({ url, body, options });
+    if (url.endsWith("/claim_rider_conversion"))
+      return Response.json(contacts ? [{
+        email: "r+test@example.com", registered_at: "2026-12-17T10:00:00Z",
+        signup_id: "one", lease: "lock", attempts,
+      }] : []);
+    if (url.includes("contacts/find?")) return Response.json(contacts);
+    if (url.endsWith("contacts/update"))
+      return Response.json({ success: status === 200, id: "contact" }, { status });
+    if (url.includes("rider_conversion_delivery?"))
+      return Response.json(stale ? [] : [{ signup_id: "one" }]);
     if (url.endsWith("/waitlist")) return new Response(null, { status: 201 });
     if (url.endsWith("/claim_city_update"))
       return Response.json(
@@ -134,7 +144,7 @@ test("cron requires a configured secret and stops when empty", async () => {
   assert.equal((await f.GET(new Request("https://example.com"))).status, 401);
   assert.equal(f.calls.length, 0);
   assert.equal((await f.GET(request)).status, 200);
-  assert.equal(f.calls.length, 1);
+  assert.equal(f.calls.length, 2);
   delete f.env.CRON_SECRET;
   assert.equal((await f.GET(request)).status, 401);
 });
@@ -154,6 +164,36 @@ test("cron stops on a transient failure and cannot send while disabled", async (
   assert.equal(f.calls.length, 0);
   f.env.LOOPS_ENABLED = "true";
   assert.equal((await f.GET(request)).status, 503);
-  assert.equal(f.calls.length, 3);
+  assert.equal(f.calls.length, 4);
   assert.equal(f.calls[2].body.lease, null);
+});
+
+const rider = {
+  email: "r+test@example.com", id: "contact",
+  subscribed: true, mailingLists: { r: true, b: false },
+};
+test("conversion changes only the two lifecycle properties on an existing rider", async () => {
+  const f = fixture(null, 200, 1, false, [rider]);
+  assert.equal(await f.syncRiderConversion(), "synced");
+  assert.match(f.calls[1].url, /find\?email=r%2Btest%40example.com/);
+  assert.deepEqual(f.calls[2].body, {
+    email: rider.email, movrrRiderRegistered: true, movrrRiderRegisteredAt: "2026-12-17T10:00:00.000Z",
+  });
+  assert.equal(f.calls[2].options.method, "PUT");
+  assert.match(f.calls[3].url, /signup_id=eq.one&lease=eq.lock/);
+});
+test("no conversion writes for missing, opted-out, ambiguous or already synced contacts", async () => {
+  for (const contacts of [[], [{ ...rider, subscribed: false }],
+    [{ ...rider, mailingLists: { b: true } }], [rider, rider],
+    [{ ...rider, email: "other@example.com" }],
+    [{ ...rider, movrrRiderRegistered: true, movrrRiderRegisteredAt: "2026-12-17T10:00:00Z" }]]) {
+    const f = fixture(null, 200, 1, false, contacts);
+    await f.syncRiderConversion();
+    assert.equal(f.calls.some(c => c.options.method === "PUT"), false);
+  }
+});
+test("conversion failures retry with a limit and stale workers cannot report success", async () => {
+  assert.equal(await fixture(null, 429, 1, false, [rider]).syncRiderConversion(), "retry");
+  assert.equal(await fixture(null, 503, 10, false, [rider]).syncRiderConversion(), "review");
+  await assert.rejects(fixture(null, 200, 1, true, [rider]).syncRiderConversion(), /lease/);
 });

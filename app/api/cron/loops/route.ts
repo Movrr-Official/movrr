@@ -1,4 +1,4 @@
-import { syncCityUpdate } from "@/lib/waitlist/loops";
+import { syncCityUpdate, syncRiderConversion } from "@/lib/waitlist/loops";
 
 export const maxDuration = 60;
 
@@ -11,14 +11,21 @@ export async function GET(request: Request) {
   const deadline = Date.now() + 40000;
   let processed = 0;
   try {
-    while (processed < 50 && Date.now() < deadline) {
-      const result = await syncCityUpdate();
-      if (result === "empty") break;
-      processed++;
-      if (result === "retry")
-        return Response.json({ processed }, { status: 503 });
+    const queue = [syncCityUpdate, syncRiderConversion];
+    let failed = false;
+    while (queue.length && processed < 50 && Date.now() < deadline) {
+      const work = queue.shift()!;
+      try {
+        const result = await work();
+        if (result === "empty") continue;
+        processed++;
+        if (result === "retry" || result === "review") failed = true;
+        if (result !== "retry") queue.push(work);
+      } catch {
+        failed = true;
+      }
     }
-    return Response.json({ processed });
+    return Response.json({ processed }, { status: failed ? 503 : 200 });
   } catch {
     return Response.json({ processed }, { status: 503 });
   }

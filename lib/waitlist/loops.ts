@@ -103,3 +103,64 @@ export async function syncCityUpdate(target: string | null = null) {
     console.error("[loops]", outcome ?? "retry scheduled");
   return outcome ?? "retry";
 }
+
+type Conversion = Pick<Job, "signup_id" | "lease" | "attempts" | "email"> & {
+  registered_at: string;
+};
+
+async function updateRiderContact(job: Conversion) {
+  const key = process.env.LOOPS_API_KEY;
+  const list = process.env.LOOPS_RIDER_LIST_ID;
+  if (!key || !list) throw Error("Missing Loops configuration");
+  const email = job.email.trim().toLowerCase();
+  const base = "https://app.loops.so/api/v1/contacts/";
+  const headers = { Authorization: "Bearer " + key, "Content-Type": "application/json" };
+  const lookup = await fetch(base + "find?email=" + encodeURIComponent(email), {
+    headers, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(5000),
+  });
+  if (!lookup.ok) return null;
+  const contacts = await lookup.json();
+  if (!Array.isArray(contacts)) return null;
+  if (!contacts.length) return "skipped";
+  const [contact] = contacts;
+  if (contacts.length !== 1 || contact?.email?.toLowerCase() !== email || !contact.id)
+    return "review";
+  // Never supply subscription fields. Only tag an existing, opted-in Rider.
+  if (contact.subscribed !== true || contact.mailingLists?.[list] !== true)
+    return "skipped";
+  const registeredAt = new Date(job.registered_at).toISOString();
+  if (contact.movrrRiderRegistered === true &&
+      Date.parse(contact.movrrRiderRegisteredAt) === Date.parse(registeredAt)) return "synced";
+  const response = await fetch(base + "update", {
+    method: "PUT", headers, cache: "no-store", redirect: "error",
+    signal: AbortSignal.timeout(5000),
+    body: JSON.stringify({ email, movrrRiderRegistered: true, movrrRiderRegisteredAt: registeredAt }),
+  });
+  if (!response.ok) return [400, 422].includes(response.status) ? "review" : null;
+  const result = await response.json();
+  if (result.success !== true) return null;
+  return result.id === contact.id ? "synced" : "review";
+}
+
+export async function syncRiderConversion() {
+  const claim = await database("rpc/claim_rider_conversion", "POST", {});
+  if (!claim.ok) throw Error("Conversion claim failed");
+  const [job]: Conversion[] = await claim.json();
+  if (!job) return "empty";
+  const result = await updateRiderContact(job).catch(() => null);
+  const outcome = result ?? (job.attempts >= 10 ? "review" : null);
+  const saved = await database(
+    "rider_conversion_delivery?signup_id=eq." + job.signup_id + "&lease=eq." + job.lease,
+    "PATCH",
+    {
+      outcome, lease: null,
+      due_at: new Date(Date.now() + Math.min(3600, 60 * 2 ** (job.attempts - 1)) * 1000).toISOString(),
+    },
+  );
+  if (!saved.ok) throw Error("Conversion status unavailable");
+  const rows = await saved.json();
+  if (rows.length !== 1 || rows[0].signup_id !== job.signup_id)
+    throw Error("Conversion lease no longer held");
+  if (!outcome || outcome === "review") console.error("[loops] conversion", outcome ?? "retry");
+  return outcome ?? "retry";
+}

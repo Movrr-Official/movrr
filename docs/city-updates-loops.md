@@ -1,8 +1,9 @@
 # City Updates email subscriptions
 
 The English and Dutch City Updates form registers one audience per email.
-Only new website registrations enter this integration. Account creation, event
-registration, transactional emails and historical rows are separate.
+Only a City Updates registration can enqueue a new subscription. Verified
+rider registrations can tag an existing contact separately. Event registrations
+and transactional emails do not opt anyone into marketing.
 
 ## Rollout
 
@@ -48,3 +49,31 @@ group by outcome;
 - To pause all processing, disable the flag and redeploy. Existing jobs are retained.
   While disabled the previous signup flow remains active without creating jobs.
   Reconcile signups from that interval before resuming.
+
+## Registered rider segmentation
+
+Create movrrRiderRegistered (boolean) and movrrRiderRegisteredAt (date) in Loops.
+Apply 20261217000001_waitlist_conversion.sql once with the database owner.
+The initial backfill and ten-minute reconciliation count active riders whose
+Auth account was created and confirmed after joining the rider waitlist.
+Historical records with no audience or source are from the rider-only list.
+Earlier automatic confirmation dates do not prove manual email verification.
+Duplicate addresses, rejected entries and manual provisioning are excluded.
+The registration time is independent of the approval status. Never use a
+conversion as an access grant, consent signal or eligibility for rewards.
+
+The daily website cron processes both queues. For time-sensitive campaigns
+check the queue first and run the authenticated cron if there is a backlog.
+Use the Riders list and exclude movrrRiderRegistered = true for acquisition.
+No campaign is sent by this integration.
+
+```sql
+select outcome, count(*), min(due_at) from public.rider_conversion_delivery group by outcome;
+```
+
+A null outcome is pending. Review failed jobs after correcting the cause.
+Skipped contacts were missing or not subscribed. Recheck preferences before
+requeuing. Loops updates are upserts, so lookup and update cannot be atomic.
+Pause sync during contact removals. Never recreate a removed contact to tag it.
+To pause reconciliation unschedule movrr-rider-waitlist in pg_cron. Keep
+the stored history and queue intact.

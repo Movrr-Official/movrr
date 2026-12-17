@@ -24,12 +24,12 @@ export async function FeedbackPage({ locale }: { locale: Locale }) {
               {copy.intro}
             </p>
             <Image
-              src="/images/app/community-ride-together.webp"
-              width={900}
-              height={680}
+              src="/images/movrr-rider-feedback.webp"
+              width={1536}
+              height={1024}
               alt=""
-              sizes="(min-width:1024px) 520px, 100vw"
-              className="mt-7 h-36 w-full rounded-3xl object-cover object-[center_18%] md:h-56 lg:mt-10 lg:h-auto"
+              sizes="(min-width:1280px) 542px, (min-width:1024px) 45vw, calc(100vw - 48px)"
+              className="mt-7 aspect-[3/2] h-auto w-full rounded-3xl object-cover sm:aspect-[2/1] sm:object-[center_35%] lg:mt-10 lg:aspect-[3/2]"
             />
           </div>
           <FeedbackForm locale={locale} />

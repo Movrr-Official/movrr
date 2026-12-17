@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 
-function fixture(audience, status = 200, attempts = 1, stale = false, contacts) {
+function fixture(audience, status = 200, attempts = 1, stale = false, contacts, clock = Date) {
   const calls = [];
   const env = {
     NEXT_PUBLIC_SUPABASE_URL: "https://db.example.org",
@@ -70,6 +70,7 @@ function fixture(audience, status = 200, attempts = 1, stale = false, contacts) 
         require: (name) => modules[name],
         process: { env },
         fetch,
+        Date: clock,
         AbortSignal,
         Response,
         console: { error() {} },
@@ -196,4 +197,54 @@ test("conversion failures retry with a limit and stale workers cannot report suc
   assert.equal(await fixture(null, 429, 1, false, [rider]).syncRiderConversion(), "retry");
   assert.equal(await fixture(null, 503, 10, false, [rider]).syncRiderConversion(), "review");
   await assert.rejects(fixture(null, 200, 1, true, [rider]).syncRiderConversion(), /lease/);
+});
+
+test("ten-minute delivery follows reconciliation and retains an independent daily fallback", () => {
+  const migration = readFileSync(new URL("../../supabase/migrations/20261217000002_loops_dispatch.sql", import.meta.url), "utf8");
+  const { crons } = JSON.parse(readFileSync(new URL("../../vercel.json", import.meta.url), "utf8"));
+  assert.ok(crons.some(job => job.path === "/api/cron/loops" && job.schedule === "15 5 * * *"));
+  assert.match(migration, /'movrr-loops-dispatch','1,11,21,31,41,51 \* \* \* \*'/);
+  assert.match(migration, /https:\/\/movrr\.nl\/api\/cron\/loops/);
+  assert.match(migration, /revoke all on function movrr_loops_private\.dispatch_due\(\) from public, anon, authenticated, service_role/i);
+  assert.doesNotMatch(migration.split("select cron.schedule(").at(-1), /secret|bearer|authorization/i);
+});
+
+test("a retry in one queue does not starve the other or exceed the per-run cap", async () => {
+  const f = fixture("rider", 503, 1, false, [{ ...rider, subscribed: false }]);
+  const response = await f.GET(new Request("https://movrr.nl/api/cron/loops", {
+    headers: { authorization: "Bearer cron" },
+  }));
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).processed, 50);
+  assert.equal(f.calls.filter(c => c.url.endsWith("/claim_city_update")).length, 1);
+  assert.equal(f.calls.filter(c => c.url.endsWith("/claim_rider_conversion")).length, 49);
+  assert.equal(f.calls.some(c => c.options.method === "PUT"), false);
+});
+
+test("conversion refuses missing or overlapping list IDs before contacting Loops", async () => {
+  for (const id of ["r", "", " ", "r "]) {
+    const f = fixture(null, 200, 1, false, [rider]);
+    f.env.LOOPS_PARTNER_LIST_ID = id;
+    assert.equal(await f.syncRiderConversion(), "retry");
+    assert.equal(f.calls.length, 2);
+    assert.equal(f.calls[1].body.outcome, null);
+    assert.equal(f.calls[1].body.lease, null);
+  }
+});
+
+test("cron stops claiming jobs with time left to finish the last conversion", async () => {
+  let now = 0;
+  class Clock extends Date {
+    static now() { return now; }
+  }
+  const f = fixture("rider", 200, 1, false, [rider], Clock);
+  const pending = f.GET(new Request("https://movrr.nl/api/cron/loops", {
+    headers: { authorization: "Bearer cron" },
+  }));
+  now = 30_000;
+  const response = await pending;
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).processed, 1);
+  assert.equal(f.calls.length, 3);
+  assert.equal(f.calls[2].body.outcome, "created");
 });

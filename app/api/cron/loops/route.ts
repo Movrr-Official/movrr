@@ -8,7 +8,9 @@ export async function GET(request: Request) {
     return new Response(null, { status: 401 });
   if (process.env.LOOPS_ENABLED !== "true")
     return new Response(null, { status: 204 });
-  const deadline = Date.now() + 40000;
+  // Reserve four 5s requests for the last conversion and 5s for transport
+  // before the database caller's 55s timeout (the function limit is 60s).
+  const deadline = Date.now() + 30_000;
   let processed = 0;
   try {
     const queue = [syncCityUpdate, syncRiderConversion];

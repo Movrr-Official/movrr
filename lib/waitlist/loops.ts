@@ -37,22 +37,27 @@ export async function registerForUpdates(row: Record<string, unknown>) {
   return { error: null, id };
 }
 
-async function deliver(job: Job) {
-  const key = process.env.LOOPS_API_KEY;
+function mailingList(audience: Job["audience"]) {
   const lists = {
     rider: process.env.LOOPS_RIDER_LIST_ID,
     brand: process.env.LOOPS_BRAND_LIST_ID,
     partner: process.env.LOOPS_PARTNER_LIST_ID,
   };
-  const id = lists[job.audience];
+  const id = lists[audience];
   if (
-    !key ||
     !id ||
     new Set(Object.values(lists)).size !== 3 ||
-    Object.values(lists).some((v) => !v)
+    Object.values(lists).some((v) => !v || v.trim() !== v)
   )
     throw Error("Invalid mailing list configuration");
 
+  return id;
+}
+
+async function deliver(job: Job) {
+  const key = process.env.LOOPS_API_KEY;
+  if (!key) throw Error("Missing Loops configuration");
+  const id = mailingList(job.audience);
   // Create only. An update on retry could silently reverse a list unsubscribe.
   const result = await fetch("https://app.loops.so/api/v1/contacts/create", {
     method: "POST",
@@ -110,8 +115,8 @@ type Conversion = Pick<Job, "signup_id" | "lease" | "attempts" | "email"> & {
 
 async function updateRiderContact(job: Conversion) {
   const key = process.env.LOOPS_API_KEY;
-  const list = process.env.LOOPS_RIDER_LIST_ID;
-  if (!key || !list) throw Error("Missing Loops configuration");
+  const list = mailingList("rider");
+  if (!key) throw Error("Missing Loops configuration");
   const email = job.email.trim().toLowerCase();
   const base = "https://app.loops.so/api/v1/contacts/";
   const headers = { Authorization: "Bearer " + key, "Content-Type": "application/json" };

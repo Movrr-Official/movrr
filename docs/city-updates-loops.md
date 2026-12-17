@@ -29,9 +29,11 @@ and transactional emails do not opt anyone into marketing.
 
 Registration and the delivery job are saved in one database transaction. A server task
 attempts delivery immediately after the response. Each signup also processes one due
-retry. The authenticated daily Vercel cron at 05:15 UTC processes up to 50 due jobs.
-Retries use increasing delays capped at one hour. On a quiet site a retry can wait
-until the next daily run. Jobs become available again after a two-minute worker lease.
+retry. Supabase checks both queues every ten minutes. The independent Vercel
+fallback runs daily at 05:15 UTC. Each worker invocation processes up to 50 jobs and stops claiming new work
+after 30 seconds.
+Retries use increasing delays capped at one hour. A crashed worker's lease
+expires after two minutes. Both schedules use the same atomic claim functions.
 
 Inspect counts in an administrative SQL session.
 
@@ -63,8 +65,7 @@ Duplicate addresses, rejected entries and manual provisioning are excluded.
 The registration time is independent of the approval status. Never use a
 conversion as an access grant, consent signal or eligibility for rewards.
 
-The daily website cron processes both queues. For time-sensitive campaigns
-check the queue first and run the authenticated cron if there is a backlog.
+For time-sensitive campaigns check the queue first and run the authenticated cron if there is a backlog.
 Use the Riders list and exclude movrrRiderRegistered = true for acquisition.
 No campaign is sent by this integration.
 
@@ -78,3 +79,44 @@ requeuing. Loops updates are upserts, so lookup and update cannot be atomic.
 Pause sync during contact removals. Never recreate a removed contact to tag it.
 To pause reconciliation unschedule movrr-rider-waitlist in pg_cron. Keep
 the stored history and queue intact.
+
+## Ten-minute delivery and recovery
+
+Use the existing private HTTP extension in shop_transport. As the database owner,
+provision movrr_loops_cron_secret in Supabase Vault from the website production
+CRON_SECRET using a parameterized query. Keep credentials out of SQL files and
+cron commands. Apply 20261217000002_loops_dispatch.sql once. Rotate both values
+together and verify a successful authenticated response after rotation.
+
+The registration matcher runs at minutes 00, 10, 20, 30, 40 and 50 UTC.
+movrr-loops-dispatch checks at 01, 11, 21, 31, 41 and 51. A normal registration
+can therefore take about eleven minutes to reach Loops. Idle checks make no HTTP
+request. The daily Vercel run drains pending work even if the dispatcher fails.
+It does not replace the database matcher or requeue terminal outcomes.
+
+Check for a recent successful run of both jobs and inspect queue age separately.
+An idle success confirms scheduling only. A failed dispatch leaves undelivered
+jobs available to the next run subject to their leases and retry times.
+
+```sql
+select j.jobname, j.active, r.start_time, r.status
+from cron.job j left join lateral (
+  select start_time, status from cron.job_run_details
+  where jobid = j.jobid order by start_time desc limit 1
+) r on true
+where j.jobname in ('movrr-rider-waitlist', 'movrr-loops-dispatch');
+```
+
+To roll back only the faster schedule, run as the database owner. The daily job,
+worker, matching process, existing contacts and queued jobs remain intact.
+
+```sql
+begin;
+select cron.unschedule('movrr-loops-dispatch');
+drop function movrr_loops_private.dispatch_due();
+drop schema movrr_loops_private;
+commit;
+```
+
+Retire the dedicated Vault copy after confirming rollback. Keep the Vercel
+CRON_SECRET configured for the daily worker.

@@ -50,6 +50,7 @@ export function Footer({ cta = true }: FooterProps) {
       title: copy.footer.sectionResources,
       links: [
         [copy.footer.help, "/help"],
+        [locale === "nl" ? "Feedback geven" : "Give feedback", PAGE_PATHS.feedback],
         [copy.footer.blog, "/blog"],
         [copy.footer.partners, "/partners"],
         [locale === "nl" ? "Updates voor jouw stad" : "City updates", PAGE_PATHS.waitlist],

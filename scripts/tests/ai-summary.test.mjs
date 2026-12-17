@@ -41,6 +41,7 @@ const publicPaths = [
   "/help",
   "/careers",
   "/contact",
+  "/feedback",
   "/partners",
   "/accessibility",
 ];

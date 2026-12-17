@@ -245,6 +245,10 @@ export const nl: Dictionary = {
         description:
           "Lees hoe we bij MOVRR werken aan stedelijke mobiliteit en stuur ons een open sollicitatie.",
       },
+      feedback: {
+        title: "Feedback geven",
+        description: "Vertel ons over je rit of deel een idee voor MOVRR. Je kunt ook zonder e-mailadres reageren.",
+      },
       contact: {
         title: "Contact",
         description:
@@ -962,7 +966,7 @@ export const nl: Dictionary = {
           {
             title: "Meedoen is jouw keuze",
             description:
-              "Je kiest zelf of je een merkcampagne op je fiets wilt. Doe je mee, dan verdien je extra.",
+              "Je kiest zelf of je met een reclamepaneel op je fiets extra wilt verdienen. De panelen zijn gemaakt voor dagelijks gebruik, ook als het regent.",
           },
           {
             title: "Jouw trackingkeuzes",
@@ -1275,6 +1279,10 @@ export const nl: Dictionary = {
           category: "Beloningen verdienen",
           faqs: [
             {
+              q: "Hoe goed zijn de reclamepanelen bestand tegen dagelijks gebruik?",
+              a: "De panelen zijn stevig, water- en stofbestendig en niet van papier. Tot nu toe hebben we de opdruk niet zien vervagen. Je kiest zelf of je met een paneel rijdt. Ook zonder paneel verdien je MOVRR Points voor geverifieerde ritten die aan de voorwaarden voldoen.",
+            },
+            {
               q: "Hoe berekent MOVRR mijn beloning?",
               a: "Je verdient MOVRR Points per geverifieerde kilometer. Voor sommige merkcampagnes en groepsritten geldt een hoger tarief.",
             },
@@ -1424,6 +1432,7 @@ export const nl: Dictionary = {
       openApplication: "Wil je toch graag bij MOVRR werken?",
       openApplicationCta: "Stuur een open sollicitatie naar careers@movrr.nl.",
     },
+    feedback: { title: "Denk mee over MOVRR.", intro: "Hoe ging je rit? Vertel ons wat goed ging, waar je tegenaan liep of wat je nog mist." },
     contact: {
       header: {
         titleLine1: "Neem",
@@ -1635,7 +1644,7 @@ export const nl: Dictionary = {
           primary: false,
           links: [
             { label: "Helpcentrum", href: "/help" },
-            { label: "Contact", href: "/contact" },
+            { label: "Contact", href: "/contact" }, { label: "Feedback geven", href: "/feedback" },
           ],
         },
         {

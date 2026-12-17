@@ -117,6 +117,7 @@ export const SEO_ROUTES: Record<PageKey, SeoRouteConfig> = {
     priority: 0.65,
     schemaType: "CollectionPage",
   },
+  feedback: { indexable: true, changeFrequency: "yearly", priority: 0.5, schemaType: "WebPage" },
   contact: {
     indexable: true,
     changeFrequency: "yearly",

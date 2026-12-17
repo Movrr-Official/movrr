@@ -1,5 +1,7 @@
 "use client";
 
+import { useCommonCopy } from "@/components/i18n/CommonCopyProvider";
+import { withLocalePath } from "@/lib/i18n/routing";
 import { motion } from "framer-motion";
 import { CTAReveal } from "@/components/motion/MarketingMotion";
 import Link from "next/link";
@@ -9,6 +11,7 @@ import type { ContactCopy } from "@/locales/types";
 
 
 export function ContactPaths() {
+  const { locale } = useCommonCopy();
   const paths = usePageCopy<ContactCopy>().paths;
   return (
     <section className="border-b border-movrr-border-soft bg-movrr-bg-canvas">
@@ -76,6 +79,12 @@ export function ContactPaths() {
             </div>
           </motion.div>
         ))}
+        <div className="mx-auto max-w-7xl px-6 py-10 lg:px-12">
+          <Link className="group inline-flex items-center gap-3 text-xl font-semibold tracking-tight text-movrr-text-brand" href={withLocalePath(locale, "/feedback")}>
+            <CTAReveal>{locale === "nl" ? "Deel je ervaring met MOVRR" : "Share your experience with MOVRR"}</CTAReveal>
+            <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
       </div>
     </section>
   );

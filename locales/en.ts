@@ -245,6 +245,10 @@ export const en = {
         description:
           "Learn about working at MOVRR and get in touch about future opportunities.",
       },
+      feedback: {
+        title: "Share feedback",
+        description: "Tell us about your ride, suggest a feature or report a problem with MOVRR. No email address needed.",
+      },
       contact: {
         title: "Contact",
         description:
@@ -645,7 +649,7 @@ export const en = {
       hero: { titleLine1: "Ride the city.", titleLine2: "Own the reward.", description: "Every verified kilometre earns MOVRR Points — redeemable for cycling gear, food, vouchers, and more. Carry a brand when you want to multiply them.", primary: "Get the app", secondary: "See rewards", imageAlt: "Cyclist riding with MOVRR" },
       proposition: { titleLine1: "Your ride.", titleLine2: "Your terms.", items: [
         { title: "Verified, not estimated", description: "Every ride authenticated. Your rewards are tied to real, verified kilometres. Not guesses." },
-        { title: "Your choice, always", description: "Carrying a brand is entirely your call. Choose it when you want more. Ride clean when you don't. As your ride history builds, higher-value campaigns become available." },
+        { title: "Your choice, always", description: "Carry a brand on your bike to earn more. It’s entirely your call. The panels are made for everyday rides, rain or shine." },
         { title: "Your tracking choices", description: "You control your tracking mode. Our Privacy Policy explains ride data, campaign reporting and who receives information." },
       ] },
       earnings: { titleLine1: "Three ways", titleLine2: "to earn.", imageAlt: "A rider viewing MOVRR on a phone beside a bicycle", items: [
@@ -764,6 +768,7 @@ export const en = {
           { q: "Which cities is MOVRR available in?", a: "You can download MOVRR on iOS and Android. Campaigns, community rides and rewards can vary by location. Check the app for what’s available to you, or sign up for city updates." },
         ] },
         { id: "earning-rewards", category: "Earning rewards", faqs: [
+          { q: "How do the campaign panels hold up in everyday use?", a: "The panels are durable, resist water and dust and aren’t made of paper. So far, we haven’t seen the print fade. Carrying a panel is optional. You can earn MOVRR Points on eligible, verified rides without one." },
           { q: "How are rewards calculated?", a: "Rewards are earned per verified kilometre. The base rate applies to eligible movement. Sponsored campaigns and community rides can pay an elevated rate." },
           { q: "What counts as a verified kilometre?", a: "Movement is verified through the MOVRR app. Rides must meet speed and duration thresholds. Stationary time and trips outside eligible zones do not count." },
           { q: "When will my ride rewards be confirmed?", a: "After a ride, the app shows its verification and reward status. Some rides may need further review before a reward can be confirmed." },
@@ -834,6 +839,7 @@ export const en = {
       openApplication: "Interested in future opportunities?",
       openApplicationCta: "Email careers@movrr.nl.",
     },
+    feedback: { title: "Help shape MOVRR.", intro: "How was your ride? Tell us what worked, what got in the way or what you wish MOVRR could do." },
     contact: {
       header: {
         titleLine1: "Get in",
@@ -915,7 +921,7 @@ export const en = {
       sections: [
         { id: "01", category: "Platform", description: "How MOVRR works and who it's for", primary: true, links: [{ label: "How it works", href: "/how-it-works" }, { label: "Rewards", href: "/rewards" }, { label: "Marketplace", href: "/marketplace" }, { label: "Events", href: "/events" }, { label: "Brands", href: "/brands" }, { label: "Riders", href: "/riders" }] },
         { id: "02", category: "Company", description: "The team, story, and careers", primary: true, links: [{ label: "About", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Press & Media", href: "/press" }, { label: "Partners", href: "/partners" }, { label: "Journal", href: "/blog" }] },
-        { id: "03", category: "Support", description: "Help and ways to get in touch", primary: false, links: [{ label: "Help centre", href: "/help" }, { label: "Contact", href: "/contact" }] },
+        { id: "03", category: "Support", description: "Help and ways to get in touch", primary: false, links: [{ label: "Help centre", href: "/help" }, { label: "Contact", href: "/contact" }, { label: "Give feedback", href: "/feedback" }] },
         { id: "04", category: "Legal", description: "Policies, terms, and your rights", primary: false, links: [{ label: "Privacy Policy", href: "/privacy" }, { label: "Terms of Service", href: "/terms" }, { label: "Cookie Policy", href: "/cookies" }, { label: "Accessibility", href: "/accessibility" }] },
       ],
     },

@@ -22,6 +22,7 @@ const routes = [
   "/help",
   "/careers",
   "/contact",
+  "/feedback",
   "/partners",
   "/accessibility",
   "/sitemap-page",

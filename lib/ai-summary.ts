@@ -61,6 +61,10 @@ const topics: Partial<Record<PageKey, Record<Locale, string>>> = {
     en: "Summarise the main MOVRR support topics and how to get help.",
     nl: "Vat de belangrijkste hulpvragen over MOVRR samen en leg uit waar je hulp krijgt.",
   },
+  feedback: {
+    en: "Explain how to share feedback with MOVRR and when an email address is optional.",
+    nl: "Leg uit hoe je feedback aan MOVRR geeft en wanneer een e-mailadres optioneel is.",
+  },
   contact: {
     en: "Explain how riders, brands and partners can contact the right MOVRR team.",
     nl: "Leg uit hoe fietsers, merken en partners het juiste team bij MOVRR bereiken.",

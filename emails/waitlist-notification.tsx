@@ -30,7 +30,7 @@ export function WaitlistNotification({ data, geo }: Props) {
     <BaseEmail
       previewText={subject}
       title={subject}
-      intro="New waitlist registration received."
+      intro="A new contact signed up for City Updates."
     >
       <Section style={{ margin: "20px 0 0" }}>
         {/* Signup identity */}

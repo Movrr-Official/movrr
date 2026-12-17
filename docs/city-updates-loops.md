@@ -9,8 +9,9 @@ and transactional emails do not opt anyone into marketing.
 
 1. Apply `supabase/migrations/20261216000001_city_updates_loops.sql` before enabling sync.
    The new delivery table references waitlist IDs and holds no copy of contact details.
-2. In MOVRR Loops, confirm the public lists MOVRR Riders, MOVRR Brands and MOVRR Partners
-   and the string property `city`. Public lists let contacts manage their own preferences.
+2. In MOVRR Loops, confirm the private lists MOVRR Riders, MOVRR Brands and MOVRR Partners
+   and the string property `city`. Preserve existing list visibility and unsubscribe choices.
+   Registration is a contact property and never grants marketing consent.
 3. Set the server-only variables shown in `.env.example` for the website in Vercel.
    Match the three distinct list IDs by name. Use the existing Supabase service role
    and a strong random `CRON_SECRET`. Reuse an existing cron secret if already configured.

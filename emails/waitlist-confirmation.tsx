@@ -66,7 +66,7 @@ function confirmationCopy({ data, locale }: Props) {
   return {
     ...messages[locale][data.audience],
     title: nl ? `Bedankt, ${firstName}.` : `Thanks, ${firstName}.`,
-    preview: nl ? "Je aanmelding bij MOVRR is binnen." : "We’ve received your MOVRR registration.",
+    preview: nl ? "Je aanmelding voor stadsupdates is binnen." : "You’re signed up for MOVRR City Updates.",
     nextLabel: nl ? "Hoe gaat het verder?" : "What happens next",
     actionLabel: rider
       ? (nl ? "Download de app" : "Get the app")

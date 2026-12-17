@@ -87,45 +87,6 @@ export const en = {
       degraded: "Degraded service",
       disruption: "Service disruption",
     },
-    earlyAccess: {
-      ariaLabel: "Early access announcement",
-      dismiss: "Dismiss announcement",
-      ctaAriaSuffix: "early access",
-      riders: {
-        badge: "Early access",
-        variants: [
-          {
-            headline:
-              "MOVRR is launching in Rotterdam and The Hague. Join the waitlist.",
-            cta: "Join waitlist",
-          },
-          {
-            headline: "Earn on every kilometre. Early rider access now open.",
-            cta: "Get early access",
-          },
-        ],
-      },
-      brands: {
-        badge: "Limited availability",
-        variants: [
-          {
-            headline:
-              "First-round brand partnerships — a small number of slots remaining.",
-            cta: "Reserve a spot",
-          },
-        ],
-      },
-      partners: {
-        badge: "Now open",
-        variants: [
-          {
-            headline:
-              "Technical and commercial integrations are available to apply for.",
-            cta: "Talk to us",
-          },
-        ],
-      },
-    },
     consent: {
       bannerAria: "Cookie consent",
       title: "We use cookies.",
@@ -475,14 +436,14 @@ export const en = {
         titleLine1: "Your city.",
         titleLine2: "What's next.",
         description:
-          "Get updates on riding with MOVRR, brand campaigns and partnerships in your city.",
+          "Start riding today with the MOVRR app. Sign up for local rides, campaign news and partnership updates by email.",
         citiesLabel: "Cities in focus",
         cities: ["Rotterdam", "The Hague", "Amsterdam", "Utrecht"],
       },
       form: {
         heading: "Stay in the loop.",
         introduction:
-          "Tell us where you ride or where you want to work with MOVRR. We’ll use your city to send relevant updates.",
+          "Choose what you’d like to hear about and tell us your city. You can use the app without signing up for emails.",
         benefits: [
           {
             label: "City updates",

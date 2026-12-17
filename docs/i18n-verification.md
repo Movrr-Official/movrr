@@ -32,7 +32,7 @@ This audit compares the website implementation with the proven
   production locale cookies.
 - Preserved query strings and URL fragments in client-side language changes;
   added accessible group and language semantics.
-- Localized riders, brands, and partners early-access variants.
+- City Updates for riders, brands and partners, with separate app and email actions.
 - Removed obsolete component-level English copy and enabled TypeScript unused
   code checks.
 - Gated Vercel Analytics behind analytics consent.

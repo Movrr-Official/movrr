@@ -84,23 +84,6 @@ export interface CommonDictionary {
     degraded: string;
     disruption: string;
   };
-  earlyAccess: {
-    ariaLabel: string;
-    dismiss: string;
-    ctaAriaSuffix: string;
-    riders: {
-      badge: string;
-      variants: Array<{ headline: string; cta: string }>;
-    };
-    brands: {
-      badge: string;
-      variants: Array<{ headline: string; cta: string }>;
-    };
-    partners: {
-      badge: string;
-      variants: Array<{ headline: string; cta: string }>;
-    };
-  };
   consent: {
     bannerAria: string;
     title: string;

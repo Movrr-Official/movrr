@@ -87,46 +87,6 @@ export const nl: Dictionary = {
       degraded: "Beperkte dienstverlening",
       disruption: "Storing",
     },
-    earlyAccess: {
-      ariaLabel: "Aankondiging over vroege toegang",
-      dismiss: "Aankondiging sluiten",
-      ctaAriaSuffix: "vroege toegang",
-      riders: {
-        badge: "Als eerste toegang",
-        variants: [
-          {
-            headline:
-              "MOVRR start in Rotterdam en Den Haag. Meld je aan voor de wachtlijst.",
-            cta: "Naar de wachtlijst",
-          },
-          {
-            headline:
-              "Laat elke kilometer meetellen. Meld je aan en krijg als eerste toegang.",
-            cta: "Meld je aan",
-          },
-        ],
-      },
-      brands: {
-        badge: "Beperkt beschikbaar",
-        variants: [
-          {
-            headline:
-              "De eerste campagnes gaan van start. Er is nog ruimte voor enkele merken.",
-            cta: "Bespreek een campagne",
-          },
-        ],
-      },
-      partners: {
-        badge: "Aanmelden kan nu",
-        variants: [
-          {
-            headline:
-              "We openen de eerste technische en commerciële samenwerkingen.",
-            cta: "Neem contact op",
-          },
-        ],
-      },
-    },
     consent: {
       bannerAria: "Cookietoestemming",
       title: "Over cookies",
@@ -478,14 +438,14 @@ export const nl: Dictionary = {
         titleLine1: "Jouw stad.",
         titleLine2: "Wat komt eraan?",
         description:
-          "Ontvang updates over fietsen met MOVRR, merkcampagnes en samenwerkingen in jouw stad.",
+          "Fiets vandaag nog met de MOVRR-app. Meld je aan voor e-mails over lokale ritten, campagnes en samenwerkingen.",
         citiesLabel: "Steden in beeld",
         cities: ["Rotterdam", "Den Haag", "Amsterdam", "Utrecht"],
       },
       form: {
         heading: "Blijf op de hoogte.",
         introduction:
-          "Vertel ons waar je fietst of met MOVRR wilt samenwerken. Zo kunnen we je relevante updates sturen.",
+          "Kies waarover je nieuws wilt ontvangen en vul je stad in. Je kunt de app ook gebruiken zonder je aan te melden voor e-mails.",
         benefits: [
           {
             label: "Nieuws uit jouw stad",

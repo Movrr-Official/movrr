@@ -28,7 +28,7 @@ export function WaitlistPage({
         id="main-content"
         className="min-h-screen overflow-x-hidden bg-movrr-bg-primary"
       >
-        <WaitlistHero copy={copy.hero} locale={locale} />
+        <WaitlistHero copy={copy.hero} locale={locale} appFirst={!initialAudience || initialAudience === "rider"} />
         <WaitlistExplore locale={locale} cities={copy.hero.cities}>
           <WaitlistForm
             copy={copy.form}

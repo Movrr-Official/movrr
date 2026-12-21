@@ -6,7 +6,7 @@ import { stripLocalePrefix } from "@/lib/i18n/routing";
 import { PAGE_PATHS } from "@/locales/types";
 import styles from "./marketing-page-transition.module.css";
 
-const marketingPages = new Set<string>([...Object.values(PAGE_PATHS), "/machine"]);
+const marketingPages = new Set<string>(Object.values(PAGE_PATHS));
 
 function isMarketingPage(path: string) {
   return marketingPages.has(path) || /^\/events\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path);

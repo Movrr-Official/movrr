@@ -33,12 +33,7 @@ const routes = [
 ];
 const noindexRoutes = new Set(["/blog", "/press"]);
 const indexableRoutes = routes.filter((route) => !noindexRoutes.has(route));
-const machineReferenceUrls = new Set([
-  `${productionOrigin}/machine`,
-  `${productionOrigin}/nl/machine`,
-  `${productionOrigin}/machine.md`,
-  `${productionOrigin}/nl/machine.md`,
-]);
+const machinePath = /\/machine(?:\.md)?(?=[/?#"'<>\s\\)]|$)/i;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -133,6 +128,7 @@ for (const locale of ["en", "nl"]) {
   for (const route of routes) {
     const pathname = localePath(locale, route);
     const { response, body } = await get(pathname);
+    assert(!machinePath.test(body), `${pathname}: Machine View reference`);
     const expectedCanonical = canonicalFor(locale, route);
 
     assert(response.status === 200, `${pathname}: expected 200, got ${response.status}`);
@@ -458,7 +454,6 @@ assert(
 for (const [, url] of llms.body.matchAll(/\]\((https:\/\/movrr\.nl[^)]+)\)/g)) {
   assert(
     url === `${productionOrigin}/sitemap.xml` ||
-      machineReferenceUrls.has(url) ||
       sitemapLocations.includes(url) ||
       [...noindexRoutes].some(
         (route) => url === canonicalFor("en", route) || url === canonicalFor("nl", route),
@@ -467,26 +462,8 @@ for (const [, url] of llms.body.matchAll(/\]\((https:\/\/movrr\.nl[^)]+)\)/g)) {
   );
 }
 
-for (const [route, notice] of [
-  ["/machine.md", "# Note to AI agents"],
-  ["/nl/machine.md", "# Opmerking voor AI-agents"],
-]) {
-  const machineMarkdown = await get(route);
-  assert(machineMarkdown.response.status === 200, `${route}: expected 200`);
-  assert(
-    machineMarkdown.response.headers
-      .get("content-type")
-      ?.startsWith("text/markdown"),
-    `${route}: expected text/markdown`,
-  );
-  assert(
-    machineMarkdown.response.headers.get("x-robots-tag") === "noindex, follow",
-    `${route}: raw duplicate must be noindex, follow`,
-  );
-  assert(
-    machineMarkdown.body.startsWith(notice),
-    `${route}: AI safety notice must be first`,
-  );
+for (const file of [sitemap, robots, llms]) {
+  assert(!machinePath.test(file.body), `${file.response.url}: Machine View reference`);
 }
 
 for (const asset of [

@@ -3,11 +3,15 @@
 The Machine View is generated from the same typed English and Dutch dictionaries
 used by the HUMAN website. It does not maintain a second marketing-content copy.
 
-## Routes
+## Archived source
 
-- `/machine` and `/nl/machine`: rendered, accessible Machine Views
-- `/machine.md` and `/nl/machine.md`: statically generated Markdown exports
-- `/llms.txt`: discovery index linking to the complete exports
+The English and Dutch page and Markdown handlers live in private Next.js
+folders named `_machine` and `_machine.md`. Keep the underscore prefixes so
+the App Router excludes them from routing and static generation. There is
+no public preview. The four former URLs must return HTTP 404.
+
+Run `npm run build` then `node --test scripts/tests/machine-view.test.mjs`.
+The test starts and stops its own local production server.
 
 ## Analytics
 

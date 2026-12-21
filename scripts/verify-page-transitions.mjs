@@ -66,8 +66,8 @@ async function footer(width, prefix) {
     [...new Set(nodes.filter(a => a.origin === location.origin && !a.hash).map(a => a.pathname))],
   );
   assert.ok(links.includes(prefix + "/city-updates") && links.includes(prefix + "/privacy"));
-  // Move the starting page and Machine View to the end. Machine View has no footer.
-  const last = [prefix + "/contact", prefix + "/machine"].filter(url => links.includes(url));
+  // Visit the starting page last.
+  const last = [prefix + "/contact"].filter(url => links.includes(url));
   for (const href of [...links.filter(url => !last.includes(url)), ...last]) {
     console.log(width, href);
     await visit(page, page.locator('footer a[href="' + href + '"]').last(), href, width < 1024);

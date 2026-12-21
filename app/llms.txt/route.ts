@@ -7,12 +7,6 @@ const llmsText = `# MOVRR
 
 MOVRR serves riders, brands, mobility partners, and cities. The company is based in Rotterdam, Netherlands. The MOVRR rider app is available on the App Store and Google Play. English is the default website language; Dutch pages are available under /nl.
 
-## Machine-readable website
-
-- [Complete English Markdown](${SITE_URL}/machine.md): The entire marketing website in a single AI-optimised Markdown document.
-- [Complete Dutch Markdown](${SITE_URL}/nl/machine.md): The Dutch website in the same machine-readable format.
-- [Rendered Machine View](${SITE_URL}/machine): Accessible, crawlable presentation with one-click Markdown copying.
-
 ## Core product
 
 - [The MOVRR rider app](${SITE_URL}/app): Download links, ride tracking, MOVRR Points, campaigns, and community rides.

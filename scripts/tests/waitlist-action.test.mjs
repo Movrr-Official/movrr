@@ -28,6 +28,7 @@ function makeAction({
   loops = false,
 } = {}) {
   const synced = [];
+  const alerts = [];
   const tasks = [];
   const saved = [];
   const logs = [];
@@ -43,6 +44,10 @@ function makeAction({
     }
   }
   const modules = {
+    "@/lib/waitlist/signup-alerts": {
+      signupInbox: () => "hello@movrr.nl",
+      deliverSignupAlert: async id => alerts.push(id),
+    },
     resend: { Resend },
     "next/server": { after: task => tasks.push(task) },
     "@/lib/waitlist/loops": {
@@ -101,7 +106,7 @@ function makeAction({
     process: { env: { RESEND_API_KEY: apiKey, LOOPS_ENABLED: String(loops) } },
     console: { error: (...args) => logs.push(args) },
   });
-  return { submit: exports.submitWaitlist, saved, logs, sent, synced, tasks };
+  return { submit: exports.submitWaitlist, saved, logs, sent, synced, tasks, alerts };
 }
 
 const applicant = (audience) => ({
@@ -153,7 +158,7 @@ test("successful registration sends confirmation and internal notification", asy
   assert.equal(action.saved[0].source, "movrr_website");
   assert.equal(action.sent.length, 2);
   assert.equal(action.sent[0].to, "test@example.com");
-  assert.equal(action.sent[1].to, "team@movrr.nl");
+  assert.equal(action.sent[1].to, "hello@movrr.nl");
 });
 
 test("invalid audience is rejected without saving or sending email", async () => {
@@ -170,10 +175,19 @@ test("Loops runs after a successful insert and independently of Resend", async (
   const result = await action.submit({ ...applicant("rider"), email: "Test@example.com" });
   assert.equal(result.success, true);
   assert.equal(action.saved[0].email, "test@example.com");
-  assert.equal(action.tasks.length, 1);
+  assert.equal(action.tasks.length, 2);
   assert.equal(action.synced.length, 0);
-  await action.tasks[0]();
+  await Promise.all(action.tasks.map(task => task()));
+  assert.deepEqual(action.alerts, ["new-signup"]);
   assert.deepEqual(action.synced, ["new-signup", undefined]);
+});
+
+test("queued alerts never duplicate the visitor confirmation or internal message", async () => {
+  const action = makeAction({ loops: true, apiKey: "test-key" });
+  await action.submit(applicant("brand"));
+  await Promise.all(action.tasks.map(task => task()));
+  assert.deepEqual(action.sent.map(m => m.to), ["test@example.com"]);
+  assert.deepEqual(action.alerts, ["new-signup"]);
 });
 
 test("duplicates and database errors do not change mailing preferences", async () => {

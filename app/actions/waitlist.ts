@@ -1,6 +1,7 @@
 "use server";
 
 import { after } from "next/server";
+import { deliverSignupAlert, signupInbox } from "@/lib/waitlist/signup-alerts";
 import { registerForUpdates, syncCityUpdate } from "@/lib/waitlist/loops";
 import { Resend } from "resend";
 import { waitlistSchema } from "@/lib/waitlist/schema";
@@ -20,7 +21,6 @@ import { normalizeLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 const FROM = "MOVRR <hello@movrr.nl>";
-const NOTIFY_TO = process.env.MOVRR_NOTIFY_EMAIL ?? "team@movrr.nl";
 
 type ActionResult = { success: true } | { success: false; error: string };
 
@@ -96,6 +96,13 @@ export async function submitWaitlist(
     const id = signupId;
     after(async () => {
       try {
+        await deliverSignupAlert(id);
+      } catch {
+        console.error("[signup-alert] scheduled recovery pending");
+      }
+    });
+    after(async () => {
+      try {
         await syncCityUpdate(id);
         // Help drain due retries between scheduled runs.
         await syncCityUpdate();
@@ -108,6 +115,7 @@ export async function submitWaitlist(
   // Send emails — failure is non-blocking; DB write is the source of truth
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
+    const submittedAt = new Date().toISOString();
     const results = await Promise.all([
       resend.emails.send({
         from: FROM,
@@ -119,13 +127,14 @@ export async function submitWaitlist(
         react: WaitlistConfirmation({ data, locale }),
         text: waitlistConfirmationText({ data, locale }),
       }),
-      resend.emails.send({
+      // When the server registration queue is enabled, the worker owns the alert.
+      ...(signupId ? [] : [resend.emails.send({
         from: FROM,
-        to: NOTIFY_TO,
+        to: signupInbox(),
         subject: `New registration · ${data.audience} · ${data.city}`,
-        react: WaitlistNotification({ data, geo }),
-        text: waitlistNotificationText({ data, geo }),
-      }),
+        react: WaitlistNotification({ data, geo, submittedAt }),
+        text: waitlistNotificationText({ data, geo, submittedAt }),
+      })]),
     ]);
     for (const result of results) {
       if (result.error) {

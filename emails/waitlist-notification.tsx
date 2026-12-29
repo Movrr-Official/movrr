@@ -5,12 +5,13 @@ import type { WaitlistInput } from "@/lib/waitlist/schema";
 import type { GeoData } from "@/lib/geo";
 
 interface Props {
+  submittedAt: string;
   data: WaitlistInput;
   geo: GeoData;
 }
 
-export function WaitlistNotification({ data, geo }: Props) {
-  const timestamp = new Date().toUTCString();
+export function WaitlistNotification({ data, geo, submittedAt }: Props) {
+  const timestamp = new Date(submittedAt).toUTCString();
   const subject = `New ${formatAudience(data.audience)} · ${data.city}`;
 
   const geoLocation = [geo.country_code, geo.geo_region_code, geo.geo_city]
@@ -71,7 +72,7 @@ export function WaitlistNotification({ data, geo }: Props) {
   );
 }
 
-export function waitlistNotificationText({ data, geo }: Props) {
+export function waitlistNotificationText({ data, geo, submittedAt }: Props) {
   const geoLocation = [geo.country_code, geo.geo_region_code, geo.geo_city]
     .filter(Boolean)
     .join(" · ");
@@ -101,7 +102,7 @@ export function waitlistNotificationText({ data, geo }: Props) {
   if (utmLine) lines.push(`UTM: ${utmLine}`);
   if (data.utm_term) lines.push(`Search term: ${data.utm_term}`);
   if (data.referrer) lines.push(`Referrer: ${data.referrer}`);
-  lines.push(`Submitted at: ${new Date().toUTCString()}`);
+  lines.push(`Submitted at: ${new Date(submittedAt).toUTCString()}`);
   lines.push("", "Internal MOVRR notification. Do not reply.");
   return lines.join("\n");
 }

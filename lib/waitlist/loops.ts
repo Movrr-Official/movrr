@@ -8,7 +8,7 @@ type Job = Pick<WaitlistInput, "email" | "audience" | "city"> & {
   attempts: number;
 };
 
-async function database(path: string, method: "POST" | "PATCH", body: object) {
+export async function database(path: string, method: "POST" | "PATCH", body: object) {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!key || !url) throw Error("City Updates database unavailable");
@@ -16,6 +16,7 @@ async function database(path: string, method: "POST" | "PATCH", body: object) {
     method,
     headers: {
       apikey: key,
+      ...(path === "waitlist" ? { "x-movrr-signup-alert": "queue" } : {}),
       ...(method === "PATCH" ? { Prefer: "return=representation" } : {}),
       Authorization: "Bearer " + key,
       "Content-Type": "application/json",
